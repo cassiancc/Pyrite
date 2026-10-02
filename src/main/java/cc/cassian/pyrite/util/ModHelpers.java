@@ -89,6 +89,9 @@ public class ModHelpers {
         else if (path.contains("smooth_stone_stairs")) {
             return List.of("smooth_stone_stairs");
         }
+        else if (path.contains("armadillo_box")) {
+            return List.of("armadillo_box");
+        }
         else if (path.contains("stained_") && (path.contains("door") || path.contains("planks") || path.contains("trapdoor")|| path.contains("chest") || path.contains("cabinet") || path.contains("boat") || path.contains("shelf") || path.contains("stairs") || path.contains("slab") || path.contains("crafting_table") || path.contains("fence") || path.contains("pressure_plate") || path.contains("sign") || path.contains("button"))) {
             requiredOptions.add("dyed_planks");
         }

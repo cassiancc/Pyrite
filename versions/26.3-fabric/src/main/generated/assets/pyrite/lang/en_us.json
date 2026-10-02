@@ -1503,6 +1503,7 @@
   "config.pyrite.changed": "[Pyrite] Config changed successfully, please restart the game to apply your changes.",
   "config.pyrite.disabled": "Disabled by current configuration, requires the following",
   "config.pyrite.enabled": "Enabled by current configuration, requires the following",
+  "container.armadilloBox": "Armadillo Box",
   "container.pyrite_azalea_chest": "Azalea Chest",
   "container.pyrite_azalea_chest.double": "Large Azalea Chest",
   "container.pyrite_black_stained_chest": "Black Stained Chest",

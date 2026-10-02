@@ -41,26 +41,6 @@
       "required": false
     },
     {
-      "id": "pyrite:blue_nether_brick_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_nether_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_nether_brick_wall",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_nether_brick_wall_gate",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_nether_bricks",
-      "required": false
-    },
-    {
       "id": "pyrite:blue_rose",
       "required": false
     },

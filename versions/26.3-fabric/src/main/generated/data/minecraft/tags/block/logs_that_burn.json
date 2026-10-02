@@ -15,6 +15,10 @@
     {
       "id": "pyrite:red_mushroom_stem",
       "required": false
+    },
+    {
+      "id": "#pyrite:azalea_logs",
+      "required": false
     }
   ]
 }

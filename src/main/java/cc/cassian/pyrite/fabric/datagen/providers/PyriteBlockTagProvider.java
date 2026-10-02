@@ -2,6 +2,8 @@
 package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.mru.fabric.datagen.MultiversionedBlockTagsProvider;
+import cc.cassian.mru.util.CommonUtils;
+import cc.cassian.mru.util.Identifiable;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.*;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
@@ -9,6 +11,7 @@ import cc.cassian.pyrite.core.PyriteBlockTags;
 import cc.cassian.mru.util.ItemLikeEntry;
 
 import cc.cassian.pyrite.registry.BlockCreator;
+import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.registry.PyriteItemGroups;
 import cc.cassian.pyrite.util.sets.ColoredSet;
 import cc.cassian.pyrite.util.sets.ResourceBlockSet;
@@ -24,11 +27,11 @@ import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 //~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
-import net.minecraft.tags.BlockItemTagId;
+import cc.cassian.mru.util.BlockItemTagId;
 //~}
 //? if >26.1 {
-import net.minecraft.tags.BlockItemTags;
-//?}
+/*import net.minecraft.tags.BlockItemTags;
+*///?}
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -37,6 +40,9 @@ import net.minecraft.world.level.block.*;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
+
+import static net.minecraft.resources.Identifier.*;
 
 @SuppressWarnings("all")
 public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
@@ -99,12 +105,16 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		optionalBuilder(ConventionalBlockTags.CONCRETES, "concrete");
 		optionalBuilder(ConventionalBlockTags.OBSIDIANS, "obsidian");
 		builder(ConventionalBlockTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES).addTag(PyriteBlockItemTags.CRAFTING_TABLES.block());
-		builder(ConventionalBlockTags.GLASS_BLOCKS_COLORLESS).add(of("framed_glass"));
-		builder(ConventionalBlockTags.GLASS_PANES_COLORLESS).add(of("framed_glass_pane"));
+		tagBuilder(ConventionalBlockTags.GLASS_BLOCKS_COLORLESS).add(PyriteBlocks.FRAMED_GLASS);
+		tagBuilder(ConventionalBlockTags.GLASS_PANES_COLORLESS).add(PyriteBlocks.FRAMED_GLASS_PANE);
 		builder(ConventionalBlockTags.GLASS_BLOCKS).addTag(PyriteBlockItemTags.STAINED_GLASS.block());
 		builder(ConventionalBlockTags.GLASS_BLOCKS_TINTED).addTag(PyriteBlockItemTags.STAINED_GLASS.block()).addTag(PyriteBlockItemTags.STAINED_FRAMED_GLASS.block());
 		optionalBuilder(ConventionalBlockTags.BLACK_DYED, "black_");
-		optionalBuilder(ConventionalBlockTags.BLUE_DYED, "blue_");
+		optionalBuilder(ConventionalBlockTags.BLUE_DYED, get("blue_").stream().filter(c-> {
+			String path = c.identifier().getPath();
+			if (path.contains("nether")) return false;
+			return true;
+		}).toList());
 		optionalBuilder(ConventionalBlockTags.BROWN_DYED, get("brown_").stream().filter(c-> {
 			String path = c.identifier().getPath();
 			if (path.contains("mushroom")) return false;
@@ -145,17 +155,18 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		builder(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).addTag(PyriteBlockItemTags.CARPET.block());
 		builder(BlockTags.DIRT).addAll(get("turf"));
 		builder(BlockTags.DRAGON_IMMUNE).addTag(PyriteBlockItemTags.OBSIDIAN.block());
-		builder(BlockTags.GUARDED_BY_PIGLINS).addTag(PyriteBlockItemTags.CHESTS.block());
-		builder(BlockTags.FLOWER_POTS).addAll(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->s.get().builtInRegistryHolder().key()));
+		tagBuilder(BlockTags.GUARDED_BY_PIGLINS).addTag(PyriteBlockItemTags.CHESTS).add(PyriteBlocks.ARMADILLO_BOX);
+		tagBuilder(BlockTags.FLOWER_POTS).add(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->s.get()));
 		builder(BlockTags.INFINIBURN_END).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_OVERWORLD).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_NETHER).addAll(get("netherrack"));
 		//~ if >26.1 'BlockTags.CONCRETE_POWDER' -> 'BlockItemTags.CONCRETE_POWDERS' {
-		optionalBuilder(BlockItemTags.CONCRETE_POWDERS, "concrete_powder");
+		optionalBuilder(BlockTags.CONCRETE_POWDER, "concrete_powder");
 		//~}
 		//~ if >26.1 'BlockTags' -> 'BlockItemTags' {
-		optionalBuilder(BlockItemTags.LOGS_THAT_BURN, "log");
-		optionalBuilder(BlockItemTags.LOGS_THAT_BURN, "stem");
+		optionalBuilder(BlockTags.LOGS_THAT_BURN, "log");
+		optionalBuilder(BlockTags.LOGS_THAT_BURN, "stem");
+		tagBuilder(BlockTags.LOGS_THAT_BURN).addOptionalTag(PyriteBlockTags.AZALEA_LOGS);
 		//~}
 		builder(BlockTags.NEEDS_DIAMOND_TOOL).addTag(PyriteBlockItemTags.OBSIDIAN.block()).addTag(PyriteBlockItemTags.NETHERITE.block());
 		builder(BlockTags.NEEDS_IRON_TOOL).addTag(PyriteBlockItemTags.GOLD.block()).addTag(PyriteBlockItemTags.DIAMOND.block()).addTag(PyriteBlockItemTags.EMERALD.block());
@@ -166,6 +177,50 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		optionalBuilder(BlockTags.WOOL, "wool");
 		builder(BlockTags.STANDING_SIGNS).addAll(get(PyriteItemGroups.SIGNS).stream().filter(key->!contains(key, "hanging_sign")));
 		builder(BlockTags.WALLS).addAll(get(ModWall.class));
+		optionalBuilder(BlockTags.BARS, "bars");
+		builder(PyriteBlockItemTags.TORCH_LEVERS.block()).addAll(get(TorchLever.class));
+		tagBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
+				.add(stream("concrete"))
+				.add(PyriteBlocks.ARMADILLO_BOX, PyriteBlocks.FRAMED_GLASS, PyriteBlocks.FRAMED_GLASS_PANE)
+				.addOptionalTag(PyriteBlockItemTags.BRICKS)
+				.addOptionalTag(PyriteBlockItemTags.BRICK_SLABS)
+				.addOptionalTag(PyriteBlockItemTags.BRICK_STAIRS)
+				.addOptionalTag(PyriteBlockItemTags.BRICK_WALLS)
+				.addTag(PyriteBlockItemTags.WALL_GATES)
+				.addTag(PyriteBlockItemTags.OBSIDIAN)
+				.addTag(PyriteBlockItemTags.AMETHYST)
+				.addTag(PyriteBlockItemTags.QUARTZ)
+				.addTag(PyriteBlockItemTags.NETHERITE)
+				.addTag(PyriteBlockItemTags.DIAMOND)
+				.addTag(PyriteBlockItemTags.LAPIS)
+				.addTag(PyriteBlockItemTags.EMERALD)
+				.addTag(PyriteBlockItemTags.GOLD)
+				.addTag(PyriteBlockItemTags.IRON)
+				.addTag(PyriteBlockItemTags.COPPER)
+				.addTag(PyriteBlockItemTags.WEATHERED_COPPER)
+				.addTag(PyriteBlockItemTags.OXIDIZED_COPPER)
+				.addTag(PyriteBlockItemTags.EXPOSED_COPPER)
+				.addTag(PyriteBlockItemTags.REDSTONE)
+				.addOptionalTag(PyriteBlockItemTags.METAL_TRAPDOORS)
+				.addOptionalTag(PyriteBlockItemTags.METAL_BUTTONS)
+				.add(PyriteBlocks.SMOOTH_STONE_STAIRS)
+				.addOptionalTag(PyriteBlockItemTags.METAL_BARS)
+				.addOptionalTag(PyriteBlockItemTags.TERRACOTTA)
+				.addOptionalTag(PyriteBlockItemTags.TERRACOTTA_BRICKS)
+				.addOptionalTag(PyriteBlockItemTags.CONCRETE_SLABS)
+				.addOptionalTag(PyriteBlockItemTags.CONCRETE_STAIRS)
+				.addOptionalTag(PyriteBlockItemTags.STAINED_FRAMED_GLASS)
+				.add(parse("pyrite:blue_nether_bricks"))
+				.add(parse("pyrite:charred_nether_bricks"))
+				.add(parse("pyrite:nostalgia_netherrack"))
+				.add(parse("pyrite:nostalgia_cobblestone"))
+				.add(parse("pyrite:nostalgia_mossy_cobblestone"));
+
+		tagBuilder(BlockTags.OVERWORLD_NATURAL_LOGS).add(PyriteBlocks.AZALEA.log());
+		tagBuilder(ConventionalBlockTags.STRIPPED_LOGS).add(PyriteBlocks.AZALEA.strippedLog());
+		tagBuilder(ConventionalBlockTags.NATURAL_WOODS).add(PyriteBlocks.AZALEA.wood());
+		tagBuilder(ConventionalBlockTags.STRIPPED_WOODS).add(PyriteBlocks.AZALEA.strippedWood());
+		tagBuilder(PyriteBlockTags.AZALEA_LOGS).add(PyriteBlocks.AZALEA.logs());
 
 		for (WoodSet woodSet : BlockCreator.WOOD_SETS) {
 			tagBuilder(BlockTags.FENCE_GATES).add(woodSet.fenceGate());
@@ -205,11 +260,11 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		}
 
 		// fd tags
-		optionalBuilder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("farmersdelight", "cabinets/wooden")), "cabinet");
-		optionalBuilder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("farmersdelight", "cabinets")), "cabinet");
+		optionalBuilder(TagKey.create(Registries.BLOCK, CommonUtils.id("farmersdelight", "cabinets/wooden")), "cabinet");
+		optionalBuilder(TagKey.create(Registries.BLOCK, CommonUtils.id("farmersdelight", "cabinets")), "cabinet");
 
 		// quad tags
-		builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("quad", "cats_on_blocks/sit"))).addTag(PyriteBlockItemTags.CHESTS.block());
+		builder(TagKey.create(Registries.BLOCK, CommonUtils.id("quad", "cats_on_blocks/sit"))).addTag(PyriteBlockItemTags.CHESTS.block());
 	}
 
 	private void add(TagKey<Block> woodenDoors, ItemLikeEntry<Block>... blocks) {
@@ -240,39 +295,42 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 
 	//~ if >26.1 'TagAppender<ResourceKey<Block>, Block>' -> 'TagAppender<Block>' {
 
-	private TagAppender<Block> optionalBuilder(TagKey<Block> tag, String id) {
-		TagAppender<Block> builder = builder(tag);
+	private TagAppender<ResourceKey<Block>, Block> optionalBuilder(TagKey<Block> tag, String id) {
+		TagAppender<ResourceKey<Block>, Block> builder = builder(tag);
 		get(id).forEach(builder::addOptional);
 		return builder;
 	}
 
-	private TagAppender<Block> builder(BlockItemTagId fences, Class<? extends Block> aClass) {
+	private TagAppender<ResourceKey<Block>, Block> builder(BlockItemTagId fences, Class<? extends Block> aClass) {
 		return builder(fences.block()).addAll(get(aClass));
 	}
 
-	private TagAppender<Block> builder(BlockItemTagId fences, String id) {
+	private TagAppender<ResourceKey<Block>, Block> builder(BlockItemTagId fences, String id) {
 		return builder(fences.block()).addAll(get(id));
 	}
 
-	private TagAppender<Block> optionalBuilder(BlockItemTagId tag, String id) {
-		TagAppender<Block> builder = builder(tag.block());
+	private TagAppender<ResourceKey<Block>, Block> optionalBuilder(BlockItemTagId tag, String id) {
+		TagAppender<ResourceKey<Block>, Block> builder = builder(tag.block());
 		get(id).forEach(builder::addOptional);
 		return builder;
 	}
 
-	private TagAppender<Block> optionalBuilder(BlockItemTagId tag, Collection<ResourceKey<Block>> id) {
-		TagAppender<Block> builder = builder(tag.block());
+	private TagAppender<ResourceKey<Block>, Block> optionalBuilder(BlockItemTagId tag, Collection<ResourceKey<Block>> id) {
+		TagAppender<ResourceKey<Block>, Block> builder = builder(tag.block());
 		id.forEach(builder::addOptional);
 		return builder;
 	}
 
-	private TagAppender<Block> optionalBuilder(TagKey<Block> tag, Collection<ResourceKey<Block>> id) {
-		TagAppender<Block> builder = builder(tag);
+	private TagAppender<ResourceKey<Block>, Block> optionalBuilder(TagKey<Block> tag, Collection<ResourceKey<Block>> id) {
+		TagAppender<ResourceKey<Block>, Block> builder = builder(tag);
 		id.forEach(builder::addOptional);
 		return builder;
 	}
 	//~}
 
+	private Stream<Identifiable> stream(String id) {
+		return BlockCreator.BLOCKS.stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getPath().contains(id)).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::identifier)).map(i->(Identifiable)i);
+	}
 
 	private List<ResourceKey<Block>> get(String id) {
 		return BlockCreator.BLOCKS.stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getPath().contains(id)).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::identifier)).toList();

@@ -4,11 +4,15 @@ package cc.cassian.pyrite.fabric.client;
 
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.client.PyriteClient;
+import cc.cassian.pyrite.client.screen.ArmadilloBoxScreen;
+import cc.cassian.pyrite.inventory.ArmadilloBoxMenu;
+import cc.cassian.pyrite.registry.PyriteMenus;
 import com.mojang.authlib.minecraft.client.MinecraftClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.player.LocalPlayer;
@@ -50,6 +54,8 @@ public class PyriteFabricClient implements ClientModInitializer {
             registerModelLayer(layer, BoatModel::createChestBoatModel);
             EntityRenderers.register(entityType, (context) -> new BoatRenderer(context, layer));
         });
+
+        MenuScreens.register(PyriteMenus.ARMADILLO_BOX, ArmadilloBoxScreen::new);
 
     }
 }

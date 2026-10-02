@@ -148,8 +148,8 @@ dependencies {
     implementation("cc.cassian.mru:mru-neoforge:${property("deps.mru")}+${property("deps.minecraft")}")
     jarJar("cc.cassian.mru:mru-neoforge:${property("deps.mru")}+${property("deps.minecraft")}")
 
-    implementation("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
-    implementation("maven.modrinth:quad:${property("deps.quad")}")
+    compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
+    compileOnly("maven.modrinth:quad:${property("deps.quad")}")
 
     implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")

@@ -1,0 +1,31 @@
+{
+  "values": [
+    "pyrite:black_torch_lever",
+    "pyrite:blue_torch_lever",
+    "pyrite:brown_torch_lever",
+    "pyrite:copper_torch_lever",
+    "pyrite:cyan_torch_lever",
+    "pyrite:dragon_torch_lever",
+    "pyrite:glow_torch_lever",
+    "pyrite:gray_torch_lever",
+    "pyrite:green_torch_lever",
+    "pyrite:honey_torch_lever",
+    "pyrite:light_blue_torch_lever",
+    "pyrite:light_gray_torch_lever",
+    "pyrite:lime_torch_lever",
+    "pyrite:magenta_torch_lever",
+    "pyrite:nostalgia_torch_lever",
+    "pyrite:orange_torch_lever",
+    "pyrite:pink_torch_lever",
+    "pyrite:poisonous_torch_lever",
+    "pyrite:purple_torch_lever",
+    "pyrite:red_torch_lever",
+    "pyrite:redstone_torch_lever",
+    "pyrite:rose_torch_lever",
+    "pyrite:soul_torch_lever",
+    "pyrite:star_torch_lever",
+    "pyrite:torch_lever",
+    "pyrite:white_torch_lever",
+    "pyrite:yellow_torch_lever"
+  ]
+}

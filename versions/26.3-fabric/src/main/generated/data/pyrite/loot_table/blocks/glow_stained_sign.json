@@ -4,7 +4,7 @@
       "condition": "fabric:registry_contains",
       "registry": "minecraft:block",
       "values": [
-        "pyrite:glow_stained_wall_sign"
+        "pyrite:glow_stained_sign"
       ]
     },
     {

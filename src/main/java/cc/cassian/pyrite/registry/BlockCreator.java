@@ -18,6 +18,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -27,7 +28,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 //~ if >26.1 'BlockEntityType' -> 'BlockEntityTypes' {
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 //~}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,7 +50,7 @@ public class BlockCreator {
     // All blocks and their IDs.
     public static final ArrayList<ItemLikeEntry<Block>> BLOCKS = new ArrayList<>();
     // All blocks without block items and their IDs.
-    public static final LinkedHashMap<String, Block> ITEMLESS_BLOCKS = new LinkedHashMap<>();
+    public static final ArrayList<ItemLikeEntry<Block>> ITEMLESS_BLOCKS = new ArrayList<>();
     // All items and their IDs.
     public static final LinkedHashMap<String, Item> ITEMS = new LinkedHashMap<>();
     public static final ArrayList<BrickSet> BRICK_SETS = new ArrayList<>();
@@ -92,10 +93,10 @@ public class BlockCreator {
             Registry.register(BuiltInRegistries.ITEM, Pyrite.of(blockID), addBlockItem(blockID, block).get());
         }
         //Registers blocks without block items.
-        for (Map.Entry<String, Block> entry : ITEMLESS_BLOCKS.entrySet()) {
-            final Block block = entry.getValue();
-            final String blockID = entry.getKey();
-            Registry.register(BuiltInRegistries.BLOCK, Pyrite.of(blockID), block);
+        for (ItemLikeEntry<Block> entry : ITEMLESS_BLOCKS) {
+            final Block block = entry.value();
+            final ResourceKey<Block> blockID = entry.blockKey();
+            Registry.register(BuiltInRegistries.BLOCK, blockID, block);
         }
         //Registers items.
         for (Map.Entry<String, Item> entry : ITEMS.entrySet()) {
@@ -120,11 +121,25 @@ public class BlockCreator {
     }
 
     //~ if >26.1 'BlockEntityType' -> 'BlockEntityTypes' {
+
+    /// Sets the block ID and any other necessary parameters on the block properties, then adds the block to be registered.
     public static ItemLikeEntry<Block> platformRegister(String blockID, String blockType, BlockBehaviour.Properties blockSettings, WoodType woodType, BlockSetType blockSetType, ParticleOptions particle, Block copyBlock, String group, MapColor color) {
         int power = power(blockID);
         Block newBlock = null;
         blockSettings = blockSettings.setId(registryKeyBlock(blockID));
         boolean burnable = !(blockID.contains("crimson") || blockID.contains("warped"));
+        newBlock = getBlock(blockID, blockType, blockSettings, woodType, blockSetType, particle, copyBlock, group, newBlock, power, burnable);
+        if (newBlock == null)
+            return null;
+		return register(blockID, blockType, copyBlock, group, newBlock, true);
+    }
+
+    public static ItemLikeEntry<Block> platformRegister(String blockID, String blockType, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties blockSettings, Block copyBlock, String group, boolean registerItem) {
+		Block newBlock = blockFactory.apply(blockSettings.setId(registryKeyBlock(blockID)));
+        return register(blockID, blockType, copyBlock, group, newBlock, registerItem);
+    }
+
+    private static Block getBlock(String blockID, String blockType, BlockBehaviour.Properties blockSettings, WoodType woodType, BlockSetType blockSetType, ParticleOptions particle, Block copyBlock, String group, Block newBlock, int power, boolean burnable) {
         switch (blockType.toLowerCase()) {
             case "block", "lamp":
                 if (isCopper(blockID)) {
@@ -132,7 +147,7 @@ public class BlockCreator {
                     var waxedBlock = new ModBlock(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     ItemLikeEntry<ModBlock> waxedItemLikeEntry = Pyrite.entryOf("waxed_"+ blockID, waxedBlock);
                     putBlock(waxedItemLikeEntry);
-                    PyriteItemGroups.match(waxedItemLikeEntry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxedItemLikeEntry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxedItemLikeEntry);
                 }
                 else
@@ -150,12 +165,12 @@ public class BlockCreator {
             case "shelf":
                 // Register Shelf
                 newBlock = new ShelfBlock(blockSettings);
-                ModHelpers.addSupportedBlock(BlockEntityTypes.SHELF, newBlock);
+                ModHelpers.addSupportedBlock(BlockEntityType.SHELF, newBlock);
                 break;
             case "chest":
                 if (ModHelpers.generateChests()) {
-                    newBlock = new ChestBlock(()->BlockEntityTypes.CHEST, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, blockSettings);
-                    ModHelpers.addSupportedBlock(BlockEntityTypes.CHEST, newBlock);
+                    newBlock = new ChestBlock(()->BlockEntityType.CHEST, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, blockSettings);
+                    ModHelpers.addSupportedBlock(BlockEntityType.CHEST, newBlock);
                 }
                 break;
             case "cabinet":
@@ -176,7 +191,7 @@ public class BlockCreator {
                     Block waxed = new ModSlab(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     var waxedEntry =  Pyrite.entryOf("waxed_" + blockID, waxed);
                     putBlock(waxedEntry);
-                    PyriteItemGroups.match(waxedEntry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxedEntry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxedEntry);
                 } else
                     newBlock = new ModSlab(blockSettings, power);
@@ -197,7 +212,7 @@ public class BlockCreator {
                     Block waxed = new ModWall(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     ItemLikeEntry<Block> waxedEntry = Pyrite.entryOf("waxed_" + blockID, waxed);
                     putBlock(waxedEntry);
-                    PyriteItemGroups.match(waxedEntry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxedEntry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxedEntry);
                     // column
                     //? fabric {
@@ -221,7 +236,7 @@ public class BlockCreator {
                     Block waxed = new ModPillar(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     ItemLikeEntry<Block> entry = Pyrite.entryOf("waxed_" + blockID, waxed);
                     putBlock(entry);
-                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), entry);
                 } else
                     newBlock = new ModPillar(blockSettings, power);
@@ -238,7 +253,7 @@ public class BlockCreator {
                     Block waxed = new ModPane(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     var entry =  Pyrite.entryOf("waxed_" + blockID, waxed);
                     putBlock(entry);
-                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), entry);
                 } else {
                     newBlock = new ModPane(blockSettings, power);
@@ -260,9 +275,14 @@ public class BlockCreator {
                 // register flower
                 newBlock = new FlowerBlock(MobEffects.NIGHT_VISION, 5, blockSettings);
                 // register flower pot
-                final FlowerPotBlock FLOWER_POTTED = new FlowerPotBlock(newBlock, flowerPotProperties(registryKeyBlock("potted_"+blockID)));
-                ITEMLESS_BLOCKS.put("potted_"+blockID, FLOWER_POTTED);
-                PyriteItemGroups.POTTED_FLOWERS.put(blockID, Pyrite.entryOf("potted_"+blockID, FLOWER_POTTED));
+                //? fabric
+                final FlowerPotBlock FLOWER_POTTED = new FlowerPotBlock(newBlock, flowerPotProperties(registryKeyBlock("potted_"+ blockID)));
+                //? neoforge {
+                /*Block finalNewBlock = newBlock;
+                final FlowerPotBlock FLOWER_POTTED = new FlowerPotBlock(()-> (FlowerPotBlock) Blocks.FLOWER_POT, () -> finalNewBlock, flowerPotProperties(registryKeyBlock("potted_"+ blockID)));
+                *///?}
+                ITEMLESS_BLOCKS.add(Pyrite.entryOf("potted_"+ blockID, FLOWER_POTTED));
+                PyriteItemGroups.POTTED_FLOWERS.put(blockID, Pyrite.entryOf("potted_"+ blockID, FLOWER_POTTED));
                 break;
             case "fence_gate":
                 newBlock = new FenceGateBlock(woodType, blockSettings);
@@ -273,7 +293,7 @@ public class BlockCreator {
                     Block waxed = new WallGateBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_"+ blockID)));
                     var entry = Pyrite.entryOf("waxed_" + blockID, waxed);
                     putBlock(entry);
-                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(entry, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), entry);
                 } else
                     newBlock = new WallGateBlock(blockSetType, blockSettings);
@@ -281,37 +301,37 @@ public class BlockCreator {
             case "sign":
                 //Sign Blocks
                 newBlock = new PyriteStandingSignBlock(woodType, blockSettings, blockID);
-                ITEMLESS_BLOCKS.put(blockID, newBlock);
+                ITEMLESS_BLOCKS.add(Pyrite.entryOf(blockID, newBlock));
                 //Wall Sign Blocks
-                final WallSignBlock WALL_SIGN = new WallSignBlock(woodType, blockSettings);
-                ITEMLESS_BLOCKS.put(blockID.replace("_sign", "_wall_sign"), WALL_SIGN);
+                final WallSignBlock WALL_SIGN = new WallSignBlock(woodType, blockSettings.overrideLootTable(newBlock.getLootTable()));
+                ITEMLESS_BLOCKS.add(Pyrite.entryOf(blockID.replace("_sign", "_wall_sign"), WALL_SIGN));
                 // Register item for signs.
                 final Item SIGN_ITEM = new ModSignItem(newBlock, WALL_SIGN, newBlockItemSettings(blockID).stacksTo(16));
                 ITEMS.put(blockID, SIGN_ITEM);
                 PyriteItemGroups.SIGNS.add(PyriteItemGroups.SIGNS.size(), Pyrite.entryOf(blockID, SIGN_ITEM));
-                ModHelpers.addSupportedBlock(BlockEntityTypes.SIGN, newBlock);
-                ModHelpers.addSupportedBlock(BlockEntityTypes.SIGN, WALL_SIGN);
+                ModHelpers.addSupportedBlock(BlockEntityType.SIGN, newBlock);
+                ModHelpers.addSupportedBlock(BlockEntityType.SIGN, WALL_SIGN);
                 break;
             case "hanging_sign":
                 //Sign Blocks
                 newBlock = new CeilingHangingSignBlock(woodType, blockSettings);
-                ITEMLESS_BLOCKS.put(blockID, newBlock);
+                ITEMLESS_BLOCKS.add(Pyrite.entryOf(blockID, newBlock));
                 //Wall Sign Blocks
-                final WallHangingSignBlock HANGING_WALL_SIGN = new WallHangingSignBlock(woodType, blockSettings);
-                ITEMLESS_BLOCKS.put(blockID.replace("_sign", "_wall_sign"), HANGING_WALL_SIGN);
+                final WallHangingSignBlock HANGING_WALL_SIGN = new WallHangingSignBlock(woodType, blockSettings.overrideLootTable(newBlock.getLootTable()));
+                ITEMLESS_BLOCKS.add(Pyrite.entryOf(blockID.replace("_sign", "_wall_sign"), HANGING_WALL_SIGN));
                 // Register item for signs.
                 final Item HANGING_SIGN_ITEM = new HangingSignItem(newBlock, HANGING_WALL_SIGN, newBlockItemSettings(blockID).stacksTo(16));
                 ITEMS.put(blockID, HANGING_SIGN_ITEM);
                 PyriteItemGroups.SIGNS.add(Pyrite.entryOf(blockID, HANGING_SIGN_ITEM));
-                ModHelpers.addSupportedBlock(BlockEntityTypes.HANGING_SIGN, newBlock);
-                ModHelpers.addSupportedBlock(BlockEntityTypes.HANGING_SIGN, HANGING_WALL_SIGN);
+                ModHelpers.addSupportedBlock(BlockEntityType.HANGING_SIGN, newBlock);
+                ModHelpers.addSupportedBlock(BlockEntityType.HANGING_SIGN, HANGING_WALL_SIGN);
                 break;
             case "door":
                 if (isCopper(blockID)) {
                     newBlock = new WeatheringCopperDoorBlock(blockSetType, getOxidizationState(blockID), blockSettings.noOcclusion());
                     var waxed = Pyrite.entryOf("waxed_" + blockID, new DoorBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_" + blockID))));
                     putBlock(waxed);
-                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxed);
                 }
                 else
@@ -320,9 +340,9 @@ public class BlockCreator {
             case "trapdoor":
                 if (isCopper(blockID)) {
                     newBlock = new WeatheringCopperTrapDoorBlock(blockSetType, getOxidizationState(blockID), blockSettings.noOcclusion());
-                    var waxed = Pyrite.entryOf("waxed_"+blockID, new TrapDoorBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_" + blockID))));
+                    var waxed = Pyrite.entryOf("waxed_"+ blockID, new TrapDoorBlock(blockSetType, BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_" + blockID))));
                     putBlock(waxed);
-                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxed);
                 }
                 else
@@ -333,7 +353,7 @@ public class BlockCreator {
                     newBlock = new OxidizableButtonBlock(blockSetType, getOxidizationState(blockID), blockSettings);
                     var waxed = Pyrite.entryOf("waxed_" + blockID, new ModWoodenButton(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_" + blockID)), blockSetType));
                     putBlock(waxed);
-                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxed);
                 }
                 else
@@ -344,7 +364,7 @@ public class BlockCreator {
                     newBlock = new OxidizablePressurePlateBlock(blockSetType, getOxidizationState(blockID), blockSettings);
                     var waxed = Pyrite.entryOf("waxed_" + blockID, new ModPressurePlate(BlockBehaviour.Properties.ofFullCopy(newBlock).setId(registryKeyBlock("waxed_" + blockID)), blockSetType));
                     putBlock(waxed);
-                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+group);
+                    PyriteItemGroups.match(waxed, copyBlock, "waxed_"+ group);
                     PyritePlatform.INSTANCE.registerWaxableBlockPair(Pyrite.entryOf(blockID, newBlock), waxed);
                 }
                 else
@@ -357,7 +377,7 @@ public class BlockCreator {
                 newBlock = new ModTorch(blockSettings.noOcclusion(), torchParticle);
                 //? fabric {
                 if (Platform.INSTANCE.isLoaded("totally_lit") && !ModLists.PYRITE_DYES.contains(blockID.replace("_torch", "")))
-                    TotallyLitCompat.registerTorch("unlit_"+blockID, blockSettings.noOcclusion(), "unlit_torch", newBlock);
+                    TotallyLitCompat.registerTorch("unlit_"+ blockID, blockSettings.noOcclusion(), "unlit_torch", newBlock);
                 //?}
                 break;
             case "torch_lever":
@@ -374,14 +394,13 @@ public class BlockCreator {
                 newBlock = new Block(blockSettings);
                 break;
         }
-        if (newBlock == null)
-            return null;
-		return register(blockID, blockType, copyBlock, group, newBlock);
+        return newBlock;
     }
 
-    private static ItemLikeEntry<Block> register(String blockID, String blockType, Block copyBlock, String group, Block newBlock) {
+    /// Final registration method.
+    private static ItemLikeEntry<Block> register(String blockID, String blockType, Block copyBlock, String group, Block newBlock, boolean registerItem) {
         if (!blockType.contains("sign")) {
-            putBlock(Pyrite.entryOf(blockID, newBlock));
+            putBlock(Pyrite.entryOf(blockID, newBlock), registerItem);
         }
         if (blockID.contains("grass")) {
             addGrassBlock();
@@ -394,7 +413,14 @@ public class BlockCreator {
 
     @SuppressWarnings("all")
 	public static void putBlock(ItemLikeEntry<?> entry) {
-        BLOCKS.add((ItemLikeEntry<Block>) entry);
+        putBlock(entry, true);
+    }
+
+    public static void putBlock(ItemLikeEntry<?> entry, boolean registerItem) {
+        if (registerItem)
+            BLOCKS.add((ItemLikeEntry<Block>) entry);
+        else
+            ITEMLESS_BLOCKS.add((ItemLikeEntry<Block>) entry);
     }
 
     public static Block getLastBlock() {
@@ -405,15 +431,11 @@ public class BlockCreator {
         GRASS_BLOCKS.add(getLastBlock());
     }
 
-    public static void generateResourceBlocks() {
-
+    public static ItemLikeEntry<Block> createTorchLever(String blockID, Block baseTorch, ParticleOptions particle) {
+        return sendToRegistry(blockID, "torch_lever", BlockBehaviour.Properties.ofFullCopy(baseTorch), particle, "torch_lever");
     }
-
-    public static void createTorchLever(String blockID, Block baseTorch, ParticleOptions particle) {
-        sendToRegistry(blockID, "torch_lever", BlockBehaviour.Properties.ofFullCopy(baseTorch), particle, "torch_lever");
-    }
-    public static void createTorch(String blockID, ParticleOptions particle) {
-        sendToRegistry(blockID, "torch", BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH), particle, "torch");
+    public static ItemLikeEntry<Block> createTorch(String blockID, ParticleOptions particle) {
+        return sendToRegistry(blockID, "torch", BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH), particle, "torch");
     }
 
     public static void generateVanillaCraftingTables() {
@@ -435,7 +457,7 @@ public class BlockCreator {
         BlockBehaviour.Properties settings = BlockBehaviour.Properties.of().strength(strength).lightLevel(state -> lightLevel).mapColor(color);
         if (Objects.equals(blockType, "obsidian")) {
             //~ if >26.2 '.BLOCK'->'.IMMOVEABLE'
-            return sendToRegistry(blockID, "block", settings.strength(strength, 1200f).pushReaction(PushReaction.IMMOVEABLE), group);
+            return sendToRegistry(blockID, "block", settings.strength(strength, 1200f).pushReaction(PushReaction.BLOCK), group);
         }
         else if (blockType.equals("lamp")) {
             return sendToRegistry(blockID, blockType, settings.sound(SoundType.GLASS), group);
@@ -568,14 +590,16 @@ public class BlockCreator {
         return generateBrickSet(blockID, copyBlock, copyBlock.defaultMapColor());
     }
 
-    public static void generateBrickSet(String blockID, Block copyBlock, MapColor color, boolean generateMossySet, String group) {
-        generateBrickSet(blockID, copyBlock, color, 0, group);
+    public static List<BrickSet> generateBrickSet(String blockID, Block copyBlock, MapColor color, boolean generateMossySet, String group) {
+        var list = new ArrayList<BrickSet>(2);
+        list.add(generateBrickSet(blockID, copyBlock, color, 0, group));
         if (generateMossySet)
-            generateBrickSet("mossy_"+blockID, copyBlock, color, 0, null);
+            list.add(generateBrickSet("mossy_"+blockID, copyBlock, color, 0, null));
+        return list;
     }
 
-    public static void generateBrickSet(String blockID, Block copyBlock, MapColor color, boolean generateMossySet) {
-        generateBrickSet(blockID, copyBlock, color, generateMossySet, blockID);
+    public static List<BrickSet> generateBrickSet(String blockID, Block copyBlock, MapColor color, boolean generateMossySet) {
+        return generateBrickSet(blockID, copyBlock, color, generateMossySet, blockID);
     }
 
     /// Generate a Turf block set - including block and its slab, stair, and carpet variants.
@@ -588,7 +612,9 @@ public class BlockCreator {
     }
 
     /// Generate an entire wood set.
-    public static void createWoodSet(String blockID, MapColor color, int blockLux, String group) {
+    ///
+    /// @return The generated wood set
+    public static WoodSet createWoodSet(String blockID, MapColor color, int blockLux, String group) {
         BlockSetType GENERATED_SET = new BlockSetType(blockID);
         WoodType GENERATED_TYPE = PyritePlatform.INSTANCE.createWoodType(blockID, GENERATED_SET);
 
@@ -652,18 +678,21 @@ public class BlockCreator {
         var chestBoat = registerPyriteItem("%s_chest_boat".formatted(blockID), (prop)-> new BoatItem(chestBoatEntityType, prop.stacksTo(1)));
         PyriteItemGroups.BOATS.add(chestBoat);
 
-        WOOD_SETS.add(new WoodSet(blockID, GENERATED_SET, GENERATED_TYPE, planks, stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button, craftingTable, ladder, sign, hangingSign, shelf, boat, chestBoat, chest, cabinet));
+        WoodSet e = new WoodSet(blockID, GENERATED_SET, GENERATED_TYPE, planks, stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button, craftingTable, ladder, sign, hangingSign, shelf, boat, chestBoat, chest, cabinet);
+        WOOD_SETS.add(e);
+        return e;
     }
 
     /// Generate an entire wood set, alongside Logs, Wood, and Stripped Logs/Wood.
-    public static void createWoodSetWithLog(String blockID, MapColor color, int blockLux) {
+    public static NaturalWoodSet createWoodSetWithLog(String blockID, MapColor color, int blockLux) {
         var log = createPyriteBlock("%s_log".formatted(blockID), "log", Blocks.OAK_LOG, color, blockLux, "wood");
         var strippedLog = createPyriteBlock("stripped_%s_log".formatted(blockID), "log", Blocks.STRIPPED_OAK_LOG, color, blockLux, "wood");
         var wood = createPyriteBlock("%s_wood".formatted(blockID), "wood", Blocks.OAK_WOOD, color, blockLux, "wood");
         var strippedWood = createPyriteBlock("stripped_%s_wood".formatted(blockID), "wood", Blocks.STRIPPED_OAK_WOOD, color, blockLux, "wood");
         PyritePlatform.INSTANCE.registerStrippableBlockPair(log, strippedLog);
         PyritePlatform.INSTANCE.registerStrippableBlockPair(wood, strippedWood);
-        createWoodSet(blockID, color, blockLux, "wood");
+        var set = createWoodSet(blockID, color, blockLux, "wood");
+        return new NaturalWoodSet(log, wood, strippedLog, strippedWood, set);
     }
 
     /// Generate an entire Cut Block set.

@@ -69,15 +69,15 @@ public final class PyriteNeoForge {
     }
 
     // Adds Pyrite's flowers to the flower pot block.
-    @SubscribeEvent
-    public static void commonSetup(FMLCommonSetupEvent event) {
-        FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
-        for (Map.Entry<String, ItemLikeEntry<FlowerPotBlock>> entry : POTTED_FLOWERS.entrySet()) {
-            String flowerID = entry.getKey();
-            Supplier<FlowerPotBlock> flowerPot = ()-> entry.getValue().get();
-            pot.addPlant(Pyrite.of(flowerID), flowerPot);
-        }
-    }
+//    @SubscribeEvent
+//    public static void commonSetup(FMLCommonSetupEvent event) {
+//        FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
+//        for (Map.Entry<String, ItemLikeEntry<FlowerPotBlock>> entry : POTTED_FLOWERS.entrySet()) {
+//            String flowerID = entry.getKey();
+//            Supplier<FlowerPotBlock> flowerPot = ()-> entry.getValue().get();
+//            pot.addPlant(Pyrite.of(flowerID), flowerPot);
+//        }
+//    }
 
     @SubscribeEvent
     private static void onUseWithItem(UseItemOnBlockEvent event) {

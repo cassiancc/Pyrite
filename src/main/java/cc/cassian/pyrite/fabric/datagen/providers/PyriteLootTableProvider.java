@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +21,6 @@ import static cc.cassian.pyrite.util.ModHelpers.getRequiredOptions;
 
 @SuppressWarnings("all")
 public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
-
 
 	public PyriteLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(packOutput, registriesFuture);
@@ -36,8 +36,15 @@ public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
 				String name = id.getPath();
 				try {
 					switch (value.getClass().getSimpleName()) {
-						case "Block", "ModBlock", "ModWood", "ModCraftingTable", "SwitchableGlass", "OxidizableWallBlock", "OxidizablePillarBlock", "ModFacingBlock", "WallHangingSignBlock", "GravelBlock", "OxidizableWallGateBlock", "FenceGateBlock", "ModTorch", "ModCarpet", "TorchLever", "FlowerBlock", "FenceBlock", "ModWoodenButton", "ModPillar", "WallSignBlock", "LadderBlock", "TrapDoorBlock", "ConcretePowderBlock", "WeatheringCopperFullBlock", "ChestBlock", "ModStairs", "WeatheringCopperStairBlock", "ModPressurePlate", "ShelfBlock", "PyriteWallHangingSignBlock", "ModWall", "WallGateBlock", "PyriteWallSignBlock", "CabinetBlock":
+						case "Block", "ModBlock", "ModWood", "ModCraftingTable", "SwitchableGlass", "OxidizableWallBlock", "OxidizablePillarBlock", "ModFacingBlock", "GravelBlock", "OxidizableWallGateBlock", "OxidizableButtonBlock", "OxidizablePressurePlateBlock", "FenceGateBlock", "ModTorch", "ModCarpet", "TorchLever", "FlowerBlock", "FenceBlock", "ModWoodenButton", "ModPillar", "LadderBlock", "TrapDoorBlock", "ConcretePowderBlock", "WeatheringCopperFullBlock", "ChestBlock", "ModStairs", "WeatheringCopperStairBlock", "ModPressurePlate", "ShelfBlock", "ModWall", "WallGateBlock", "CabinetBlock":
 							configuredOutput(id).dropSelf(value); break;
+						case "CeilingHangingSignBlock", "WallHangingSignBlock", "PyriteWallHangingSignBlock", "WallSignBlock", "PyriteWallSignBlock": {
+							configuredOutput(id).dropOther(value, value.asItem());
+							break;
+						}
+						case "ArmadilloBoxBlock":
+							configuredOutput(id).add(value, (b) -> this.createShulkerBoxDrop(b));
+							break;
 						case "ModPane": {
 							if (key.identifier().toString().contains("pane")) dropWhenSilkTouch(value);
 							else configuredOutput(id).dropSelf(value);
@@ -61,7 +68,8 @@ public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
 
 	private BlockLootSubProvider configuredOutput(Identifier id) {
 		List<String> requiredOptions = getRequiredOptions(id);
-		return configuredOutput(requiredOptions).withConditions(ResourceConditions.registryContains(ResourceKey.create(Registries.BLOCK, id)));
+		BlockLootSubProvider blockLootSubProvider = configuredOutput(requiredOptions);
+		return blockLootSubProvider.withConditions(ResourceConditions.registryContains(ResourceKey.create(Registries.BLOCK, id.withPath(p->p.replace("wall_sign", "sign")))));
 	}
 
 	private BlockLootSubProvider configuredOutput(List<String> requiredOptions, String... additionalOptionsArray) {

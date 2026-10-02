@@ -9,6 +9,7 @@ import cc.cassian.pyrite.core.PyriteBlockItemTags;
 import cc.cassian.mru.util.ItemLikeEntry;
 import cc.cassian.pyrite.fabric.datagen.PyriteDataGeneratorUtil;
 import cc.cassian.pyrite.registry.BlockCreator;
+import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.util.sets.*;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
@@ -18,12 +19,12 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
 //~ if >26.1 'criterion' -> 'triggers' {
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.triggers.PlayerTrigger;
+import net.minecraft.advancements.criterion.PlayerTrigger;
 //~}
 //~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.tags.BlockItemTagId;
+import cc.cassian.mru.util.BlockItemTagId;
 //~}
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -32,8 +33,8 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 //? if >26.1 {
-import net.minecraft.tags.BlockItemTags;
- //?}
+/*import net.minecraft.tags.BlockItemTags;
+ *///?}
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -65,15 +66,15 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 	}
 
 	//? if >26.2 {
-	@Override
-	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> bootstrapContext, BootstrapContext<Advancement> bootstrapContext1) {
-		return new RecipeProvider(bootstrapContext, bootstrapContext1) {
-	//?} else {
-
 	/*@Override
+	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+		return new RecipeProvider(recipes, advancements) {
+	*///?} else {
+
+	@Override
 	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
 		return new RecipeProvider(registries, output) {
-	*///?}
+	//?}
 			@Override
 			public void buildRecipes() {
 				// one-off recipes
@@ -105,7 +106,16 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.NETHER_BRICK), has(Items.NETHER_BRICK))
 						.save(configuredOutput(List.of("blue_nether_bricks")));
 
-				shaped(RecipeCategory.REDSTONE, getItem("switchable_glass"), 4)
+				this.shaped(RecipeCategory.DECORATIONS, PyriteBlocks.ARMADILLO_BOX)
+						.define('#', ConventionalItemTags.WOODEN_CHESTS)
+						.define('-', Items.ARMADILLO_SCUTE)
+						.pattern("-")
+						.pattern("#")
+						.pattern("-")
+						.unlockedBy("has_armadillo_scute", this.has(Items.ARMADILLO_SCUTE)).save(configuredOutput(Collections.singletonList("armadillo_box")));
+
+
+				shaped(RecipeCategory.REDSTONE, PyriteBlocks.SWITCHABLE_GLASS, 4)
 						.pattern(" X ")
 						.pattern("X#X")
 						.pattern(" X ")
@@ -277,7 +287,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					// button
 					var buttonId = resourceBlockSet.button();
 					//~ if >26.1 'ItemTags.BUTTONS' -> 'BlockItemTags.BUTTONS.item()' {
-					shapeless(RecipeCategory.REDSTONE, resourceBlockSet.button()).group("button").requires(baseBlock).requires(BlockItemTags.BUTTONS.item()).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(requiredOptions));
+					shapeless(RecipeCategory.REDSTONE, resourceBlockSet.button()).group("button").requires(baseBlock).requires(ItemTags.BUTTONS).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(requiredOptions));
 					//~}
 					// door
 					var door = resourceBlockSet.door();
@@ -304,7 +314,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					};
 				}
 
-				Item baseFramedGlass = getItem(Pyrite.of("framed_glass"));
+				Item baseFramedGlass = PyriteBlocks.FRAMED_GLASS.asItem();
 				Item glowstoneLamp = getItem(Pyrite.of("glowstone_lamp"));
 				List<TagKey<Item>> pyriteDyes = ModLists.PYRITE_DYES.stream().map(s->CommonUtils.itemTag("c", "dyes/"+s)).toList();
 
@@ -327,7 +337,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					shapeless(RecipeCategory.REDSTONE, getItem(torchLeverId)).group("torch_lever").requires(getItem(torchId)).requires(Items.LEVER).unlockedBy(getItemName(Items.TORCH), has(Items.TORCH)).save(configuredOutput(requiredOptions, "torch_levers", "torches"));
 					// wool
 					//? if <26.3 {
-					/*var wool = getItemOrVanilla((dye + "_wool"));
+					var wool = getItemOrVanilla((dye + "_wool"));
 					var woolOptions = new ArrayList<>(requiredOptions);
 					woolOptions.add("wool_stairs_and_slabs");
 					Item woolSlab = getItem(Pyrite.of(dye + "_wool_slab"));
@@ -344,7 +354,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					Item concreteStairs = getItem(Pyrite.of(dye + "_concrete_stairs"));
 					stairs(concreteStairs, concrete, concreteOptions);
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, concreteStairs, concrete, 1, concreteOptions);
-					*///?}
+					//?}
 					// framed glass
 					var framedGlassOptions = new ArrayList<>(requiredOptions);
 					framedGlassOptions.add("framed_glass");

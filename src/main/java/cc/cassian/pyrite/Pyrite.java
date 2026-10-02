@@ -1,9 +1,13 @@
 package cc.cassian.pyrite;
 
 import cc.cassian.mru.Platform;
+import cc.cassian.mru.util.CommonRegistry;
 import cc.cassian.mru.util.CommonUtils;
 import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.mru.util.RegistryUtils;
+import cc.cassian.pyrite.blocks.ArmadilloBoxBlock;
 import cc.cassian.pyrite.config.ModConfig;
+import cc.cassian.pyrite.registry.*;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.util.VanillaConstants;
@@ -12,11 +16,14 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -32,20 +39,21 @@ public class Pyrite {
 	public static final String MOD_ID = "pyrite";
 	public static final Logger LOGGER = LogManager.getLogger("Pyrite");
 	public static final ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", MOD_ID, ModConfig.class);
+	public static final CommonRegistry REGISTRAR = RegistryUtils.registrar(MOD_ID);
 
 	public static void init() {
 		ModLists.populateLinkedHashMaps();
 		// Framed Glass
-		createPyriteBlock("framed_glass","glass", 2.0f, MapColor.NONE, 0, "framed_glass");
+		PyriteBlocks.FRAMED_GLASS = createPyriteBlock("framed_glass","glass", 2.0f, MapColor.NONE, 0, "framed_glass");
 		// Framed Glass Pane
-		createPyriteBlock( "framed_glass_pane","glass_pane", 2.0f, MapColor.NONE, 0, "framed_glass_pane");
+		PyriteBlocks.FRAMED_GLASS_PANE = createPyriteBlock( "framed_glass_pane","glass_pane", 2.0f, MapColor.NONE, 0, "framed_glass_pane");
 		// Switchable Glass
-		createPyriteBlock("switchable_glass", "switchable_glass", Blocks.GLASS, "redstone-group");
+		PyriteBlocks.SWITCHABLE_GLASS = createPyriteBlock("switchable_glass", "switchable_glass", Blocks.GLASS, "redstone-group");
 		// Cobblestone Bricks
-		generateBrickSet("cobblestone_brick", Blocks.COBBLESTONE, MapColor.STONE, true);
-		generateBrickSet("cobbled_deepslate_brick", Blocks.COBBLED_DEEPSLATE, MapColor.STONE, true);
+		PyriteBlocks.COBBLESTONE_BRICKS = generateBrickSet("cobblestone_brick", Blocks.COBBLESTONE, MapColor.STONE, true);
+		PyriteBlocks.COBBLED_DEEPSLATE_BRICKS = generateBrickSet("cobbled_deepslate_brick", Blocks.COBBLED_DEEPSLATE, MapColor.STONE, true);
 		// Smooth Stone Set
-		createPyriteBlock("smooth_stone_stairs", "stairs", Blocks.SMOOTH_STONE, "building_blocks");
+		PyriteBlocks.SMOOTH_STONE_STAIRS = createPyriteBlock("smooth_stone_stairs", "stairs", Blocks.SMOOTH_STONE, "building_blocks");
 		generateBrickSet("smooth_stone_brick", Blocks.SMOOTH_STONE, MapColor.STONE, true);
 		// Granite Bricks
 		generateBrickSet("granite_brick", Blocks.GRANITE, MapColor.DIRT, true);
@@ -64,11 +72,11 @@ public class Pyrite {
 		// Red Sandstone Bricks
 		generateBrickSet("red_sandstone_brick", Blocks.RED_SANDSTONE);
 		// Terracotta Bricks
-		generateBrickSet("terracotta_brick", Blocks.TERRACOTTA);
+		PyriteBlocks.TERRACOTTA_BRICK = generateBrickSet("terracotta_brick", Blocks.TERRACOTTA);
 		// Grass Set
 		generateTurfSets();
 		// Nether Brick Fence Gate
-		createPyriteBlock("nether_brick_fence_gate","fence_gate", Blocks.NETHER_BRICK_FENCE, "building_blocks");
+		PyriteBlocks.NETHER_BRICK_FENCE_GATE = createPyriteBlock("nether_brick_fence_gate","fence_gate", Blocks.NETHER_BRICK_FENCE, "building_blocks");
 		// Resource Blocks
 		for (ItemLikeEntry<?> resourceBlock : VanillaConstants.RESOURCE_BLOCKS) {
 			String block = resourceBlock.getPath();
@@ -78,14 +86,18 @@ public class Pyrite {
 			}
 			createResourceBlockSet(block, (Block) resourceBlock.get());
 		}
+		// Armadillo Boxes
+		//~ if <26.3 'POPPED'->'DESTROY'
+		PyriteBlocks.ARMADILLO_BOX = BlockCreator.platformRegister("armadillo_box", "armadillo_block", p->new ArmadilloBoxBlock(null, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
+		registerPyriteItem("armadillo_box", (i)->new BlockItem(PyriteBlocks.ARMADILLO_BOX.get(), i.stacksTo(1).useBlockDescriptionPrefix()));
 		// Torch Levers
-		createTorchLever("torch_lever", Blocks.TORCH, ParticleTypes.FLAME);
-		createTorchLever("redstone_torch_lever", Blocks.SOUL_TORCH, DustParticleOptions.REDSTONE);
-		createTorchLever("soul_torch_lever", Blocks.SOUL_TORCH, ParticleTypes.SOUL_FIRE_FLAME);
-		createTorchLever("copper_torch_lever", Blocks.COPPER_TORCH, ParticleTypes.COPPER_FIRE_FLAME);
+		PyriteBlocks.TORCH_LEVER = createTorchLever("torch_lever", Blocks.TORCH, ParticleTypes.FLAME);
+		PyriteBlocks.REDSTONE_TORCH_LEVER = createTorchLever("redstone_torch_lever", Blocks.SOUL_TORCH, DustParticleOptions.REDSTONE);
+		PyriteBlocks.SOUL_TORCH_LEVER = createTorchLever("soul_torch_lever", Blocks.SOUL_TORCH, ParticleTypes.SOUL_FIRE_FLAME);
+		PyriteBlocks.COPPER_TORCH_LEVER = createTorchLever("copper_torch_lever", Blocks.COPPER_TORCH, ParticleTypes.COPPER_FIRE_FLAME);
 		// Lamps
-		createPyriteBlock("lit_redstone_lamp", "lamp", Blocks.REDSTONE_LAMP, 15, "functional");
-		createPyriteBlock("glowstone_lamp","lamp", Blocks.GLOWSTONE, 15, "functional");
+		PyriteBlocks.LIT_REDSTONE_LAMP = createPyriteBlock("lit_redstone_lamp", "lamp", Blocks.REDSTONE_LAMP, 15, "functional");
+		PyriteBlocks.GLOWSTONE_LAMP = createPyriteBlock("glowstone_lamp","lamp", Blocks.GLOWSTONE, 15, "functional");
 		// Classic Features
 		createPyriteBlock("glowing_obsidian","obsidian", 50f, MapColor.COLOR_RED, 15, "obsidian");
 		createPyriteBlock("nostalgia_glowing_obsidian","obsidian", 50f, MapColor.COLOR_RED, 15, "obsidian");
@@ -113,13 +125,13 @@ public class Pyrite {
 		}
 		 */
 		// Red Mushroom Wood Set
-		createPyriteBlock("red_mushroom_stem", "log", Blocks.MUSHROOM_STEM, "red_mushroom");
-		createWoodSet("red_mushroom", MapColor.COLOR_RED, 0, "wood");
+		PyriteBlocks.RED_MUSHROOM_STEM = createPyriteBlock("red_mushroom_stem", "log", Blocks.MUSHROOM_STEM, "red_mushroom");
+		PyriteBlocks.RED_MUSHROOM_WOOD = createWoodSet("red_mushroom", MapColor.COLOR_RED, 0, "wood");
 		// Brown Mushroom Wood Set
-		createPyriteBlock("brown_mushroom_stem", "log", Blocks.MUSHROOM_STEM, "brown_mushroom");
-		createWoodSet("brown_mushroom", MapColor.COLOR_BROWN, 0, "wood");
+		PyriteBlocks.BROWN_MUSHROOM_STEM = createPyriteBlock("brown_mushroom_stem", "log", Blocks.MUSHROOM_STEM, "brown_mushroom");
+		PyriteBlocks.BROWN_MUSHROOM_WOOD = createWoodSet("brown_mushroom", MapColor.COLOR_BROWN, 0, "wood");
 		// Azalea Wood Set
-		createWoodSetWithLog("azalea", MapColor.CRIMSON_NYLIUM, 0);
+		PyriteBlocks.AZALEA = createWoodSetWithLog("azalea", MapColor.CRIMSON_NYLIUM, 0);
 		// Autogenerate dye blocks.
         for (int dyeIndex = 0; dyeIndex < DYES.length; dyeIndex++) {
 			String dye = ModLists.DYES[dyeIndex];
@@ -142,7 +154,7 @@ public class Pyrite {
 			}
 
 			//? if >26.2 {
-			if (!VANILLA_DYE) {
+			/*if (!VANILLA_DYE) {
 				// Dyed Concrete Stairs
 				createPyriteBlock(dye+"_concrete_stairs", "stairs", WHITE_CONCRETE.value(), color, blockLux, "concrete_stairs");
 				// Dyed Concrete Slab
@@ -151,15 +163,15 @@ public class Pyrite {
 				ModHelpers.addAlias(dye+"_concrete_slab");
 				ModHelpers.addAlias(dye+"_concrete_stairs");
 			}
-			//?} else {
-			/*// Dyed Concrete Stairs
+			*///?} else {
+			// Dyed Concrete Stairs
 			createPyriteBlock(dye+"_concrete_stairs", "stairs", WHITE_CONCRETE.value(), color, blockLux, "concrete_stairs");
 			// Dyed Concrete Slab
 			createPyriteBlock(dye+"_concrete_slab", "slab", WHITE_WOOL.value(), color, blockLux, "concrete_slab");
-			*///?}
+			//?}
 
 			//? if >26.2 {
-			if (!VANILLA_DYE) {
+			/*if (!VANILLA_DYE) {
 				// Dyed Wool Stairs
 				var woolStairs = createPyriteBlock(dye+"_wool_stairs", "stairs", WHITE_WOOL.value(), color, blockLux, "wool_stairs");
 				// Dyed Wool Slab
@@ -169,13 +181,13 @@ public class Pyrite {
 				ModHelpers.addAlias(dye+"_wool_slab");
 				ModHelpers.addAlias(dye+"_wool_stairs");
 			}
-			//?} else {
-			/*// Dyed Wool Stairs
+			*///?} else {
+			// Dyed Wool Stairs
 			var woolStairs = createPyriteBlock(dye+"_wool_stairs", "stairs", WHITE_WOOL.value(), color, blockLux, "wool_stairs");
 			// Dyed Wool Slab
 			var woolSlab = createPyriteBlock(dye+"_wool_slab", "slab", WHITE_WOOL.value(), color, blockLux, "wool_slab");
 			WOOL_SETS.add(new ColoredSet(dye, Optional.ofNullable(wool), Optional.ofNullable(carpet), woolStairs, woolSlab));
-			*///?}
+			//?}
 
 			//Dyed Planks and plank products
 			createWoodSet(dye + "_stained", color, blockLux, "dyed_wood");
@@ -227,14 +239,18 @@ public class Pyrite {
         addAlias("waxed_exposed_copper_bars");
         addAlias("waxed_weathered_copper_bars");
         addAlias("waxed_oxidized_copper_bars");
+
+		PyriteBlockEntities.init();
+		PyriteStats.init();
+		PyriteMenus.init();
 	}
 
     public static Identifier of(String path) {
-        return CommonUtils.id(MOD_ID, path);
+        return REGISTRAR.id(path);
     }
 
-	public static <T extends ItemLike> ItemLikeEntry<T> entryOf(String columnID, T itemlike) {
-		return new ItemLikeEntry<>(Pyrite.of(columnID), itemlike);
+	public static <T extends ItemLike> ItemLikeEntry<T> entryOf(String id, T itemlike) {
+		return new ItemLikeEntry<>(Pyrite.of(id), itemlike);
 	}
 
 	public static ItemLikeEntry<Block> entryOf(Block vanillaBlock) {

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "pyrite:block/armadillo_box_bottom",
+    "side": "pyrite:block/armadillo_box_side",
+    "top": "pyrite:block/armadillo_box_top"
+  }
+}
