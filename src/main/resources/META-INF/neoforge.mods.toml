@@ -30,6 +30,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.pyrite]]
+modId = "asphodel_api"
+type = "required"
+versionRange = "[1.2.0, ]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pyrite]]
 modId = "lolmcv"
 type = "optional"
 versionRange = "[1.5,)"

@@ -118,8 +118,7 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric-loader")}")
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
-    implementation("cc.cassian.mru:mru-fabric:${property("deps.mru")}+${property("deps.minecraft")}")
-    include("cc.cassian.mru:mru-fabric:${property("deps.mru")}+${property("deps.minecraft")}")
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
     implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
@@ -225,6 +224,7 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
+        requires("asphodel-api")
         if (hasProperty("deps.emi")) {
             optional("emi")
         }
@@ -239,6 +239,7 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
+        requires("asphodel-api")
         if (hasProperty("deps.rrv")) {
             optional("rrv")
         }

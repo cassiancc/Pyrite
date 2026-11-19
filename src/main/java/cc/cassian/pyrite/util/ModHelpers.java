@@ -1,8 +1,8 @@
 package cc.cassian.pyrite.util;
 
-import cc.cassian.mru.Platform;
-import cc.cassian.mru.util.CommonUtils;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.util.CommonUtils;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.PyritePlatform;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.core.PyriteItemTags;

@@ -3,7 +3,7 @@ package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.entity.ModEntities;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.registry.PyriteItemGroups;

@@ -1,7 +1,7 @@
 package cc.cassian.pyrite.registry;
 
-import cc.cassian.mru.util.CommonUtils;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.CommonUtils;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.core.PyriteItemTags;
 import cc.cassian.pyrite.util.ModHelpers;

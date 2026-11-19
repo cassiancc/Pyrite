@@ -1,8 +1,8 @@
 package cc.cassian.pyrite.core;
 
 import net.minecraft.resources.Identifier;
-//~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
-import cc.cassian.mru.util.BlockItemTagId;
+//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
+import cc.cassian.asphodel.tags.BlockItemTagId;
 //~}
 
 import static cc.cassian.pyrite.Pyrite.MOD_ID;

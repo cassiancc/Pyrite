@@ -5,7 +5,7 @@ package cc.cassian.pyrite.neoforge;
 /*import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.compat.PyriteRRVPlugin;
 import cc.cassian.pyrite.condition.PyriteResourceConditions;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.registry.PyriteItemGroups;

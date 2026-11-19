@@ -1,6 +1,6 @@
 package cc.cassian.pyrite.fabric.datagen;
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.sets.ResourceBlockSet;

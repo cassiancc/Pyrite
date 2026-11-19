@@ -1,10 +1,10 @@
 package cc.cassian.pyrite.fabric;
 
 //? fabric {
-import cc.cassian.mru.fabric.VersionedUtil;
+import cc.cassian.asphodel.fabric.VersionedUtil;
 import cc.cassian.pyrite.PyritePlatform;
 import cc.cassian.pyrite.Pyrite;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.resources.Identifier;

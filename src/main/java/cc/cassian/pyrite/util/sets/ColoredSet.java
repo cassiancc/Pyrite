@@ -1,8 +1,8 @@
 package cc.cassian.pyrite.util.sets;
 
-import cc.cassian.mru.util.CommonUtils;
+import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.pyrite.Pyrite;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;

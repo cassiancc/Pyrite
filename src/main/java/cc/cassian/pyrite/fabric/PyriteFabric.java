@@ -2,7 +2,7 @@ package cc.cassian.pyrite.fabric;
 
 //? fabric {
 
-import cc.cassian.mru.Platform;
+import cc.cassian.asphodel.Platform;
 import cc.cassian.pyrite.PyritePlatform;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.compat.*;

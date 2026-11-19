@@ -2,7 +2,7 @@ package cc.cassian.pyrite.compat;
 
 //? if fabric {
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.ModWallMounted;
 import cc.cassian.pyrite.registry.BlockCreator;

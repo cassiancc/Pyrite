@@ -1,12 +1,12 @@
 //? fabric {
 package cc.cassian.pyrite.fabric.datagen.providers;
 
-import cc.cassian.mru.util.CommonUtils;
+import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.ModCraftingTable;
 import cc.cassian.pyrite.condition.PyriteResourceConditions;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.fabric.datagen.PyriteDataGeneratorUtil;
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.registry.PyriteBlocks;
@@ -21,10 +21,10 @@ import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedReso
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.criterion.PlayerTrigger;
 //~}
-//~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
+//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import cc.cassian.mru.util.BlockItemTagId;
+import cc.cassian.asphodel.tags.BlockItemTagId;
 //~}
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;

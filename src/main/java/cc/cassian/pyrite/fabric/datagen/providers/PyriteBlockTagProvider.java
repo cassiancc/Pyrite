@@ -1,13 +1,13 @@
 //? fabric {
 package cc.cassian.pyrite.fabric.datagen.providers;
 
-import cc.cassian.mru.fabric.datagen.MultiversionedBlockTagsProvider;
-import cc.cassian.mru.util.CommonUtils;
+import cc.cassian.asphodel.fabric.datagen.MultiversionedBlockTagsProvider;
+import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.*;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
 import cc.cassian.pyrite.core.PyriteBlockTags;
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.registry.PyriteBlocks;
@@ -24,8 +24,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-//~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
-import cc.cassian.mru.util.BlockItemTagId;
+//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
+import cc.cassian.asphodel.tags.BlockItemTagId;
 //~}
 //? if >26.1 {
 /*import net.minecraft.tags.BlockItemTags;
@@ -153,7 +153,7 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		builder(BlockTags.DIRT).addAll(get("turf"));
 		tagBuilder(BlockTags.DRAGON_IMMUNE).addOptionalTag(PyriteBlockItemTags.OBSIDIAN.block());
 		tagBuilder(BlockTags.GUARDED_BY_PIGLINS).addOptionalTag(PyriteBlockItemTags.CHESTS).addOptionalTag(PyriteBlockItemTags.ARMADILLO_BOXES);
-		builder(BlockTags.FLOWER_POTS).addAll(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->ResourceKey.create(Registries.BLOCK, s.get().mru$identifier())).toList());
+		builder(BlockTags.FLOWER_POTS).addAll(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->ResourceKey.create(Registries.BLOCK, s.get().asphodel$identifier())).toList());
 		builder(BlockTags.INFINIBURN_END).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_OVERWORLD).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_NETHER).addAll(get("netherrack"));

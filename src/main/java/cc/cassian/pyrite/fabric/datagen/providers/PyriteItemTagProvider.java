@@ -1,7 +1,7 @@
 //? fabric {
 package cc.cassian.pyrite.fabric.datagen.providers;
 
-import cc.cassian.mru.fabric.datagen.MultiversionedItemTagsProvider;
+import cc.cassian.asphodel.fabric.datagen.MultiversionedItemTagsProvider;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
 import cc.cassian.pyrite.core.PyriteItemTags;
@@ -17,8 +17,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-//~ if >26.1 'cc.cassian.mru.util' -> 'net.minecraft.tags' {
-import cc.cassian.mru.util.BlockItemTagId;
+//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
+import cc.cassian.asphodel.tags.BlockItemTagId;
 //~}
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -42,27 +42,29 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		copy(PyriteBlockItemTags.AMETHYST);
-		copy(PyriteBlockItemTags.ARMADILLO_BOXES);
-		copy(PyriteBlockItemTags.AZALEA_LOGS);
-		copy(PyriteBlockItemTags.CHESTS);
-		copy(PyriteBlockItemTags.CONCRETE);
-		copy(PyriteBlockItemTags.CONCRETE_SLABS);
-		copy(PyriteBlockItemTags.CONCRETE_STAIRS);
-		copy(PyriteBlockItemTags.CRAFTING_TABLES);
-		copy(PyriteBlockItemTags.DIAMOND);
-		copy(PyriteBlockItemTags.EMERALD);
-		copy(PyriteBlockItemTags.EXPOSED_COPPER);
-		copy(PyriteBlockItemTags.FENCES);
-		copy(PyriteBlockItemTags.GOLD);
-		copy(PyriteBlockItemTags.IRON);
-		copy(PyriteBlockItemTags.LADDERS);
-		copy(PyriteBlockItemTags.LAPIS);
-		copy(PyriteBlockItemTags.MUSHROOM_STEM);
-		copy(PyriteBlockItemTags.NETHERITE);
-		copy(PyriteBlockItemTags.OXIDIZED_COPPER);
-		copy(PyriteBlockItemTags.PLANKS);
-		copy(PyriteBlockItemTags.STAINED_GLASS);
+		copy(
+				PyriteBlockItemTags.AMETHYST,
+				PyriteBlockItemTags.ARMADILLO_BOXES,
+				PyriteBlockItemTags.AZALEA_LOGS,
+				PyriteBlockItemTags.CHESTS,
+				PyriteBlockItemTags.CONCRETE,
+				PyriteBlockItemTags.CONCRETE_SLABS,
+				PyriteBlockItemTags.CONCRETE_STAIRS,
+				PyriteBlockItemTags.CRAFTING_TABLES,
+				PyriteBlockItemTags.DIAMOND,
+				PyriteBlockItemTags.EMERALD,
+				PyriteBlockItemTags.EXPOSED_COPPER,
+				PyriteBlockItemTags.FENCES,
+				PyriteBlockItemTags.GOLD,
+				PyriteBlockItemTags.IRON,
+				PyriteBlockItemTags.LADDERS,
+				PyriteBlockItemTags.LAPIS,
+				PyriteBlockItemTags.MUSHROOM_STEM,
+				PyriteBlockItemTags.NETHERITE,
+				PyriteBlockItemTags.OXIDIZED_COPPER,
+				PyriteBlockItemTags.PLANKS,
+				PyriteBlockItemTags.STAINED_GLASS
+		);
 		copy(PyriteBlockItemTags.STAINED_FRAMED_GLASS);
 		copy(PyriteBlockItemTags.TERRACOTTA);
 		copy(PyriteBlockItemTags.WALL_GATES);

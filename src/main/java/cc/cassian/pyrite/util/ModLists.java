@@ -1,6 +1,6 @@
 package cc.cassian.pyrite.util;
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import java.util.LinkedHashMap;
 import java.util.List;

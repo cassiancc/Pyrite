@@ -1,6 +1,6 @@
 package cc.cassian.pyrite;
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 //? fabric {
 
 import cc.cassian.pyrite.fabric.FabricPlatformImpl;

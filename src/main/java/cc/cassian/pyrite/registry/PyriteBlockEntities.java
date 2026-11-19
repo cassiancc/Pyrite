@@ -1,6 +1,6 @@
 package cc.cassian.pyrite.registry;
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.ArmadilloBoxBlockEntity;
 import net.minecraft.world.level.block.Block;

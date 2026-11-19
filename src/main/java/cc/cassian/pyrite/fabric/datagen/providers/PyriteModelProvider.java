@@ -1,7 +1,7 @@
 //? fabric {
 package cc.cassian.pyrite.fabric.datagen.providers;
 
-import cc.cassian.mru.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.fabric.datagen.PyriteModelTemplates;
 import cc.cassian.pyrite.registry.BlockCreator;

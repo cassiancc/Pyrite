@@ -1,10 +1,10 @@
 package cc.cassian.pyrite;
 
-import cc.cassian.mru.Platform;
-import cc.cassian.mru.util.CommonRegistry;
-import cc.cassian.mru.util.CommonUtils;
-import cc.cassian.mru.util.ItemLikeEntry;
-import cc.cassian.mru.util.RegistryUtils;
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.util.CommonRegistry;
+import cc.cassian.asphodel.util.CommonUtils;
+import cc.cassian.asphodel.util.ItemLikeEntry;
+import cc.cassian.asphodel.util.RegistryUtils;
 import cc.cassian.pyrite.blocks.ArmadilloBoxBlock;
 import cc.cassian.pyrite.config.ModConfig;
 import cc.cassian.pyrite.registry.*;

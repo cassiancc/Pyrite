@@ -31,7 +31,8 @@
     "fabricloader": ">=0.16.2",
     "minecraft": "${minecraft}",
     "java": ">=21",
-    "fabric-api": ">=0.110.0"
+    "fabric-api": ">=0.110.0",
+    "asphodel_api": ">=1.2.0"
   },
   "suggests": {
     "lolmcv": "*"

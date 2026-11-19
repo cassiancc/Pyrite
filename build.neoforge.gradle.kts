@@ -145,8 +145,8 @@ dependencies {
         implementation("maven.modrinth:mcqoy:yHGo6VsD")
     }
 
-    implementation("cc.cassian.mru:mru-neoforge:${property("deps.mru")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.mru:mru-neoforge:${property("deps.mru")}+${property("deps.minecraft")}")
+    implementation("cc.cassian.asphodel:asphodel-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
+    jarJar("cc.cassian.asphodel:asphodel-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
     compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")
@@ -232,6 +232,7 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
+        requires("asphodel-api")
         optional("mcqoy")
         if (stonecutter.eval(mcVersion, "<1.21.4")) {
             optional("emi")
@@ -247,6 +248,7 @@ publishMods {
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
+        requires("asphodel-api")
         if (hasProperty("deps.rrv")) {
             optional("rrv")
         }
