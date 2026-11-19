@@ -1,6 +1,7 @@
 package cc.cassian.pyrite;
 
 import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.events.EventDispatcher;
 import cc.cassian.asphodel.util.CommonRegistry;
 import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.asphodel.util.ItemLikeEntry;
@@ -40,6 +41,7 @@ public class Pyrite {
 	public static final Logger LOGGER = LogManager.getLogger("Pyrite");
 	public static final ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", MOD_ID, ModConfig.class);
 	public static final CommonRegistry REGISTRAR = RegistryUtils.registrar(MOD_ID);
+	public static final EventDispatcher EVENTS = new EventDispatcher(MOD_ID);
 
 	public static void init() {
 		ModLists.populateLinkedHashMaps();
@@ -244,6 +246,7 @@ public class Pyrite {
 		PyriteBlockEntities.init();
 		PyriteStats.init();
 		PyriteMenus.init();
+		PyriteItemGroups.buildContents();
 	}
 
 	public static Identifier of(String path) {

@@ -132,6 +132,7 @@ repositories {
             includeGroupAndSubgroups("org.sinytra")
         }
     }
+    mavenLocal()
 
 
     flatDir { dirs(file("$rootDir/libs")) }

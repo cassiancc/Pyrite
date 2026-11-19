@@ -53,7 +53,6 @@ public class PyriteFabric implements ModInitializer {
         Pyrite.init();
         BlockCreator.register();
         registerFuelBlocks();
-        CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register(PyriteItemGroups::buildContents);
 
         ServerLifecycleEvents.SERVER_STARTING.register(minecraftServer -> ModHelpers.SUPPORTED_BLOCKS.forEach((be, block) -> {
             if (be != null && be.get() != null)

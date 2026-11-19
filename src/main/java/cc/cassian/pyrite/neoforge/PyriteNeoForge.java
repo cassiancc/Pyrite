@@ -56,11 +56,6 @@ public final class PyriteNeoForge {
         }
     }
 
-    @SubscribeEvent
-    private static void buildCreativeGroups(BuildCreativeModeTabContentsEvent event) {
-        PyriteItemGroups.buildContents(event);
-    }
-
     @SubscribeEvent(priority = EventPriority.LOWEST)
     private static void addSupportedBlocks(BlockEntityTypeAddBlocksEvent event) {
         SUPPORTED_BLOCKS.forEach((blockEntityTypeSupplier, block)-> {

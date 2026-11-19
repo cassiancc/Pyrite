@@ -1,5 +1,6 @@
 package cc.cassian.pyrite.registry;
 
+import cc.cassian.asphodel.events.CreativeTabEvent;
 import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
@@ -9,14 +10,9 @@ import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.util.VanillaConstants;
 //? if fabric && <26.1 {
 /*import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 *///?} else if fabric {
-
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-//?} else {
-/*import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-*///?}
+//?}
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -29,6 +25,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 
 import java.util.*;
 
+import static cc.cassian.pyrite.Pyrite.EVENTS;
 import static cc.cassian.pyrite.Pyrite.MOD_ID;
 import static cc.cassian.pyrite.util.ModLists.VANILLA_DYES;
 
@@ -107,18 +104,9 @@ public class PyriteItemGroups {
 
 
     public static void buildContents(
-            //? if fabric && >26
-            CreativeModeTab creativeModeTab, FabricCreativeModeTabOutput event
-            //? if neoforge
-            //BuildCreativeModeTabContentsEvent event
     ) {
         if (Pyrite.CONFIG.addToVanillaItemGroups) {
-            //? neoforge
-            //var key = event.getTabKey();
-            //? fabric
-            var key = BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(creativeModeTab).orElseThrow();
-
-            if (key.equals(CreativeModeTabs.BUILDING_BLOCKS)) {
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.BUILDING_BLOCKS, event-> {
                 addAfter(Items.IRON_BLOCK, IRON_BLOCKS, event);
                 addAfter(Items.GOLD_BLOCK, GOLD_BLOCKS, event);
                 addAfter(Items.EMERALD_BLOCK, (EMERALD_BLOCKS), event);
@@ -150,7 +138,8 @@ public class PyriteItemGroups {
                 addAfter(Blocks.CUT_SANDSTONE_SLAB, getBlockCollectionList(SANDSTONE), event);
                 addMapToItemGroup(event, BUILDING_BLOCKS);
                 addAfter(Items.CHERRY_BUTTON, (WOOD), event);
-			} else if (key.equals(CreativeModeTabs.COLORED_BLOCKS)) {
+			});
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.COLORED_BLOCKS, event-> {
                 addAfter(VanillaConstants.PINK_STAINED_GLASS, getBlockCollectionList(STAINED_GLASS), event);
                 addAfter(VanillaConstants.PINK_STAINED_GLASS_PANE, getBlockCollectionList(STAINED_GLASS_PANES), event);
                 addBefore(Blocks.SHULKER_BOX, getBlockCollectionList(FRAMED_GLASS), event);
@@ -186,7 +175,8 @@ public class PyriteItemGroups {
                     if (!namespace.equals(MOD_ID) || ModHelpers.enabled(stairs.asItem().getDefaultInstance()))
                         addAfter(ModHelpers.getBlock(CommonUtils.id(namespace, concrete)).asItem(), List.of(new ItemStack(stairs), new ItemStack(slab)), event);
                 }
-			} else if (key.equals(CreativeModeTabs.NATURAL_BLOCKS)) {
+            });
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.NATURAL_BLOCKS, event-> {
                 addAfter(Items.WITHER_ROSE, FLOWERS, event);
                 addAfter(Items.DIRT_PATH, DIRT_PATH, event);
                 addAfter(Items.GRASS_BLOCK, NOSTALGIA_GRASS, event);
@@ -196,22 +186,26 @@ public class PyriteItemGroups {
                 addAfter(Items.GRAVEL, GRAVEL, event);
                 addAfter(Items.MUSHROOM_STEM, BROWN_MUSHROOM, event);
                 addAfter(Items.MUSHROOM_STEM, RED_MUSHROOM, event);
-			} else if (key.equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) {
+            });
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.FUNCTIONAL_BLOCKS, event-> {
                 addAfter(Items.WARPED_HANGING_SIGN, SIGNS, event);
                 addAfter(Items.CRAFTING_TABLE, CRAFTING_TABLES, event);
                 addAfter(Items.TORCH, (TORCH), event);
                 addAfter(Items.CRYING_OBSIDIAN, (OBSIDIAN), event);
                 addMapToItemGroup(event, FUNCTIONAL);
-			} else if (key.equals(CreativeModeTabs.REDSTONE_BLOCKS)) {
+            });
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.REDSTONE_BLOCKS, event-> {
                 addAfter(Items.CAULDRON, (REDSTONE_BLOCKS), event);
                 addAfter(Items.REDSTONE_BLOCK, (REDSTONE_RESOURCE_BLOCKS), event);
                 addAfter(Items.LEVER, (TORCH_LEVER), event);
-			} else if (key.equals(CreativeModeTabs.INGREDIENTS)) {
+            });
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.INGREDIENTS, event-> {
                 addAfter(VanillaConstants.PINK_DYE, getItemCollectionList(DYES), event);
-			} else if (key.equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
+            });
+            EVENTS.modifyCreativeTabs(CreativeModeTabs.TOOLS_AND_UTILITIES, event-> {
                 addAfter(Items.PALE_OAK_CHEST_BOAT, getItemCollectionList(BOATS), event);
                 addAfter(Items.SHULKER_BOX, ARMADILLO_BOX, event);
-            }
+            });
         }
     }
 
@@ -436,56 +430,33 @@ public class PyriteItemGroups {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Pyrite.of(id), group);
     }
 
-    //~ if neoforge 'FabricCreativeModeTabOutput' -> 'BuildCreativeModeTabContentsEvent' {
-    private static void addAfter(ItemLike anchor, ArrayList<? extends ItemLikeEntry> blockCollectionList, FabricCreativeModeTabOutput event) {
+    private static void addAfter(ItemLike anchor, ArrayList<? extends ItemLikeEntry> blockCollectionList, CreativeTabEvent.CreativeTabPlacements event) {
         addAfter(anchor, getBlockCollectionList(blockCollectionList), event);
     }
 
-    private static void addAfter(ItemLike anchor, Collection<ItemStack> blockCollectionList, FabricCreativeModeTabOutput event) {
+    private static void addAfter(ItemLike anchor, Collection<ItemStack> blockCollectionList, CreativeTabEvent.CreativeTabPlacements event) {
         for (ItemStack itemStack : blockCollectionList.stream().toList().reversed()) {
             addAfter(anchor, itemStack, event);
         }
     }
 
-    private static void addAfter(ItemLike anchor, ItemStack itemStack, FabricCreativeModeTabOutput event) {
+    private static void addAfter(ItemLike anchor, ItemStack itemStack, CreativeTabEvent.CreativeTabPlacements event) {
         if (anchor.asItem().getDefaultInstance().isEmpty() || itemStack == null) {
             return;
         }
 
-        //? if neoforge {
-        /*event.insertAfter(anchor.asItem().getDefaultInstance(), itemStack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-         *///?} else {
-        event.insertAfter(anchor.asItem().getDefaultInstance(), itemStack);
-         //?}
+        event.addAfter(anchor.asItem().getDefaultInstance(), itemStack);
     }
 
-    private static void addBefore(ItemLike block, Collection<ItemStack> blockCollectionList, FabricCreativeModeTabOutput event) {
-        addBefore(block.asItem(), blockCollectionList, event);
+    private static void addBefore(ItemLike block, Collection<ItemStack> blockCollectionList, CreativeTabEvent.CreativeTabPlacements event) {
+        event.addBefore(block.asItem().getDefaultInstance(), blockCollectionList);
     }
 
-    private static void addBefore(ItemLike anchor, ItemStack itemStack, FabricCreativeModeTabOutput event) {
-        //? if fabric {
-        event.insertBefore(anchor, itemStack);
-         //?} else {
-        /*event.insertBefore(anchor.asItem().getDefaultInstance(), itemStack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-         *///?}
+    private static void addBefore(ItemLike anchor, ItemLike item, CreativeTabEvent.CreativeTabPlacements event) {
+        event.addBefore(anchor, item.asItem().getDefaultInstance());
     }
 
-    private static void addBefore(Item anchor, Collection<ItemStack> blockCollectionList, FabricCreativeModeTabOutput event) {
-        for (ItemStack itemStack : blockCollectionList.stream().toList().reversed()) {
-            addBefore(anchor, itemStack, event);
-        }
-    }
-
-    private static void addBefore(ItemLike anchor, ItemLike item, FabricCreativeModeTabOutput event) {
-        //? if fabric {
-        event.insertBefore(anchor, item);
-         //?} else {
-        /*event.insertBefore(anchor.asItem().getDefaultInstance(), item.asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-         *///?}
-    }
-
-    public static void addMapToItemGroup(FabricCreativeModeTabOutput event, LinkedHashMap<Block, ItemLikeEntry<Block>> map) {
+    public static void addMapToItemGroup(CreativeTabEvent.CreativeTabPlacements event, LinkedHashMap<Block, ItemLikeEntry<Block>> map) {
         for (Map.Entry<Block, ItemLikeEntry<Block>> entry : map.entrySet()) {
             Block anchor = entry.getKey();
             Block value = entry.getValue().get();
@@ -497,11 +468,10 @@ public class PyriteItemGroups {
             }
         }
     }
-    //~}
 
     public static Collection<ItemStack> getBlockCollectionList(Collection<? extends ItemLikeEntry> items) {
         ArrayList<ItemStack> stacks = new ArrayList<>();
-        for (ItemLikeEntry block : items) {
+        for (ItemLike block : items) {
             var stack = block.asItem().getDefaultInstance();
             if (!stack.is(PyriteItemTags.HIDDEN_FROM_RECIPE_VIEWERS) && ModHelpers.enabled(stack)) {
                 stacks.add(stack);
@@ -512,8 +482,8 @@ public class PyriteItemGroups {
 
     public static Collection<ItemStack> getItemCollectionList(ArrayList<ItemLikeEntry<Item>> items) {
         ArrayList<ItemStack> stacks = new ArrayList<>();
-        for (ItemLikeEntry<Item> item : items) {
-            var stack = item.get().getDefaultInstance();
+        for (ItemLike item : items) {
+            var stack = item.asItem().getDefaultInstance();
             if (!stack.is(PyriteItemTags.HIDDEN_FROM_RECIPE_VIEWERS) && ModHelpers.enabled(stack)) {
                 stacks.add(stack);
             }
