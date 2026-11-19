@@ -1,10 +1,28 @@
 {
   "values": [
-    "#pyrite:iron",
-    "#pyrite:lapis",
-    "#pyrite:copper",
-    "#pyrite:exposed_copper",
-    "#pyrite:oxidized_copper",
-    "#pyrite:weathered_copper"
+    {
+      "id": "#pyrite:iron",
+      "required": false
+    },
+    {
+      "id": "#pyrite:lapis",
+      "required": false
+    },
+    {
+      "id": "#pyrite:copper",
+      "required": false
+    },
+    {
+      "id": "#pyrite:exposed_copper",
+      "required": false
+    },
+    {
+      "id": "#pyrite:oxidized_copper",
+      "required": false
+    },
+    {
+      "id": "#pyrite:weathered_copper",
+      "required": false
+    }
   ]
 }

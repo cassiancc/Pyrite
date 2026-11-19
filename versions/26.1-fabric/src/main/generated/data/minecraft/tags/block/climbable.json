@@ -1,5 +1,8 @@
 {
   "values": [
-    "#pyrite:ladders"
+    {
+      "id": "#pyrite:ladders",
+      "required": false
+    }
   ]
 }

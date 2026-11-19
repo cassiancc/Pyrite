@@ -1,6 +1,12 @@
 {
   "values": [
-    "#pyrite:stained_glass",
-    "#pyrite:stained_framed_glass"
+    {
+      "id": "#pyrite:stained_glass",
+      "required": false
+    },
+    {
+      "id": "#pyrite:stained_framed_glass",
+      "required": false
+    }
   ]
 }

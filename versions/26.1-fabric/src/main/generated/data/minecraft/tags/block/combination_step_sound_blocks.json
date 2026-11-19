@@ -1,5 +1,8 @@
 {
   "values": [
-    "#pyrite:carpet"
+    {
+      "id": "#pyrite:carpet",
+      "required": false
+    }
   ]
 }

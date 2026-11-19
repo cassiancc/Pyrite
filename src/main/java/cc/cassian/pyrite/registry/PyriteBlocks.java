@@ -7,6 +7,7 @@ import cc.cassian.pyrite.util.sets.BrickSet;
 import cc.cassian.pyrite.util.sets.WoodSet;
 import net.minecraft.world.level.block.Block;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /// See [Pyrite] for block registration code.
@@ -14,7 +15,7 @@ public class PyriteBlocks {
 
 
 	public static NaturalWoodSet AZALEA;
-	public static ItemLikeEntry<Block> ARMADILLO_BOX;
+	public static List<ItemLikeEntry<Block>> ARMADILLO_BOX = new ArrayList<>();
 	public static ItemLikeEntry<Block> BROWN_MUSHROOM_STEM;
 	public static WoodSet BROWN_MUSHROOM_WOOD;
 	public static List<BrickSet> COBBLESTONE_BRICKS;

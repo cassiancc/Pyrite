@@ -87,9 +87,10 @@ public class Pyrite {
 			createResourceBlockSet(block, (Block) resourceBlock.get());
 		}
 		// Armadillo Boxes
-		//~ if <26.3 'POPPED'->'DESTROY'
-		PyriteBlocks.ARMADILLO_BOX = BlockCreator.platformRegister("armadillo_box", "armadillo_block", p->new ArmadilloBoxBlock(null, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
-		registerPyriteItem("armadillo_box", (i)->new BlockItem(PyriteBlocks.ARMADILLO_BOX.get(), i.stacksTo(1).useBlockDescriptionPrefix()));
+		registerArmadilloBox("armadillo_box");
+		for (String vanillaDye : VANILLA_DYES) {
+			registerArmadilloBox(vanillaDye+"_armadillo_box");
+		}
 		// Torch Levers
 		PyriteBlocks.TORCH_LEVER = createTorchLever("torch_lever", Blocks.TORCH, ParticleTypes.FLAME);
 		PyriteBlocks.REDSTONE_TORCH_LEVER = createTorchLever("redstone_torch_lever", Blocks.SOUL_TORCH, DustParticleOptions.REDSTONE);
@@ -245,7 +246,7 @@ public class Pyrite {
 		PyriteMenus.init();
 	}
 
-    public static Identifier of(String path) {
+	public static Identifier of(String path) {
         return REGISTRAR.id(path);
     }
 

@@ -11,12 +11,13 @@
   "category": "misc",
   "key": {
     "#": "#c:chests/wooden",
-    "-": "minecraft:armadillo_scute"
+    "-": "minecraft:armadillo_scute",
+    "I": "#c:ingots/iron"
   },
   "pattern": [
-    "-",
-    "#",
-    "-"
+    "-I-",
+    "I#I",
+    "---"
   ],
   "result": {
     "id": "pyrite:armadillo_box"

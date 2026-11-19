@@ -1,6 +1,12 @@
 {
   "values": [
-    "#pyrite:chests",
-    "pyrite:armadillo_box"
+    {
+      "id": "#pyrite:chests",
+      "required": false
+    },
+    {
+      "id": "#pyrite:armadillo_boxes",
+      "required": false
+    }
   ]
 }

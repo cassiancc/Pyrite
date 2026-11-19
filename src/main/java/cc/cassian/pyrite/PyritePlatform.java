@@ -16,9 +16,7 @@ public interface PyritePlatform {
 
     //? fabric {
     PyritePlatform INSTANCE = new FabricPlatformImpl();
-
-	//?}
-    //? neoforge {
+	//?} else if neoforge {
     /*PyritePlatform INSTANCE = new NeoForgePlatformImpl();
     *///?}
 

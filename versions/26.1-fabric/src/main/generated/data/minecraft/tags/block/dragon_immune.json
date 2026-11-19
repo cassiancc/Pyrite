@@ -1,5 +1,8 @@
 {
   "values": [
-    "#pyrite:obsidian"
+    {
+      "id": "#pyrite:obsidian",
+      "required": false
+    }
   ]
 }

@@ -43,6 +43,8 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		copy(PyriteBlockItemTags.AMETHYST);
+		copy(PyriteBlockItemTags.ARMADILLO_BOXES);
+		copy(PyriteBlockItemTags.AZALEA_LOGS);
 		copy(PyriteBlockItemTags.CHESTS);
 		copy(PyriteBlockItemTags.CONCRETE);
 		copy(PyriteBlockItemTags.CONCRETE_SLABS);

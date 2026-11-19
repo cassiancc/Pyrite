@@ -34,8 +34,9 @@ import static cc.cassian.pyrite.util.ModLists.VANILLA_DYES;
 
 public class PyriteItemGroups {
     public static final ArrayList<ItemLikeEntry<Block>> REDSTONE_BLOCKS = new ArrayList<>();
-    public static final ArrayList<ItemLikeEntry<Item>> SIGNS = new ArrayList<>();
+    public static final ArrayList<ItemLikeEntry<Block>> ARMADILLO_BOX = new ArrayList<>();
     public static final ArrayList<ItemLikeEntry<Item>> BOATS = new ArrayList<>();
+    public static final ArrayList<ItemLikeEntry<Item>> SIGNS = new ArrayList<>();
     public static final ArrayList<ItemLikeEntry<Block>> CRAFTING_TABLES = new ArrayList<>();
     public static final ArrayList<ItemLikeEntry<Block>> FLOWERS = new ArrayList<>();
     public static final LinkedHashMap<String, ItemLikeEntry<FlowerPotBlock>> POTTED_FLOWERS = new LinkedHashMap<>();
@@ -209,6 +210,7 @@ public class PyriteItemGroups {
                 addAfter(VanillaConstants.PINK_DYE, getItemCollectionList(DYES), event);
 			} else if (key.equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 addAfter(Items.PALE_OAK_CHEST_BOAT, getItemCollectionList(BOATS), event);
+                addAfter(Items.SHULKER_BOX, ARMADILLO_BOX, event);
             }
         }
     }
@@ -411,6 +413,8 @@ public class PyriteItemGroups {
                 WOOL_SLAB.add(newBlock);
             case "concrete_stairs", "concrete_slab":
                 break;
+            case "armadillo_box":
+                ARMADILLO_BOX.add(newBlock);
             default:
                 ModHelpers.log("%s provided group %s".formatted(newBlock.getPath(), group));
         }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#pyrite:planks"
+    {
+      "id": "#pyrite:planks",
+      "required": false
+    }
   ]
 }

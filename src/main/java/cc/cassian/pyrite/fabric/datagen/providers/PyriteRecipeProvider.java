@@ -87,7 +87,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.requires(Items.REDSTONE_LAMP)
 						.requires(Items.REDSTONE_TORCH)
 						.unlockedBy(getHasName(Items.REDSTONE_LAMP), has(Items.REDSTONE_LAMP))
-						.save(configuredOutput(List.of("lit_redstone_lamp")));
+						.save(configuredOutput("lit_redstone_lamp"));
 
 				shaped(RecipeCategory.DECORATIONS, getItem("glowing_obsidian"))
 						.pattern("X#")
@@ -95,8 +95,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.define('X', Items.OBSIDIAN)
 						.define('#', Items.MAGMA_BLOCK)
 						.unlockedBy(getHasName(Items.MAGMA_BLOCK), has(Items.MAGMA_BLOCK))
-						.save(configuredOutput(List.of("glowing_obsidian")));
-				smeltingResultFromBase(getItem("charred_nether_bricks"), Items.NETHER_BRICKS, List.of("charred_nether_bricks"));
+						.save(configuredOutput("glowing_obsidian"));
+				smeltingResultFromBase(getItem("charred_nether_bricks"), Items.NETHER_BRICKS, "charred_nether_bricks");
 
 				shaped(RecipeCategory.DECORATIONS, getItem("blue_nether_bricks"))
 						.pattern("X#")
@@ -104,15 +104,24 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.define('X', Items.WARPED_FUNGUS)
 						.define('#', Items.NETHER_BRICK)
 						.unlockedBy(getHasName(Items.NETHER_BRICK), has(Items.NETHER_BRICK))
-						.save(configuredOutput(List.of("blue_nether_bricks")));
+						.save(configuredOutput("blue_nether_bricks"));
 
-				this.shaped(RecipeCategory.DECORATIONS, PyriteBlocks.ARMADILLO_BOX)
-						.define('#', ConventionalItemTags.WOODEN_CHESTS)
-						.define('-', Items.ARMADILLO_SCUTE)
-						.pattern("-")
-						.pattern("#")
-						.pattern("-")
-						.unlockedBy("has_armadillo_scute", this.has(Items.ARMADILLO_SCUTE)).save(configuredOutput(Collections.singletonList("armadillo_box")));
+
+				for (int i = 0; i < PyriteBlocks.ARMADILLO_BOX.size(); i++) {
+					var box =  PyriteBlocks.ARMADILLO_BOX.get(i);
+					if (i == 0) {
+						this.shaped(RecipeCategory.DECORATIONS, box)
+								.define('#', ConventionalItemTags.WOODEN_CHESTS)
+								.define('-', Items.ARMADILLO_SCUTE)
+								.define('I', ConventionalItemTags.IRON_INGOTS)
+								.pattern("-I-")
+								.pattern("I#I")
+								.pattern("---")
+								.unlockedBy("has_armadillo_scute", this.has(Items.ARMADILLO_SCUTE)).save(configuredOutput("armadillo_box"));
+					} else {
+						shapeless(RecipeCategory.DECORATIONS, box).requires(getDyeTag(box.id().withPath(p->p.replace("_armadillo_box", "")))).requires(ingredientOf(PyriteBlockItemTags.ARMADILLO_BOXES.item())).group("armadillo_box").unlockedBy("has_armadillo_scute", this.has(Items.ARMADILLO_SCUTE)).save(configuredOutput("armadillo_box"), "dye_" + box.id().getPath());
+					}
+				}
 
 
 				shaped(RecipeCategory.REDSTONE, PyriteBlocks.SWITCHABLE_GLASS, 4)
@@ -455,7 +464,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				}
 			}
 
-			private void smeltingResultFromBase(Item result, Item base, List<String> requiredOptions) {
+			private void smeltingResultFromBase(Item result, Item base, String... requiredOptions) {
 				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
 			}
 
@@ -573,8 +582,9 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.save(withConditions(configuredOutput(requiredOptions), new AllModsLoadedResourceCondition(List.of("farmersdelight"))));
 			}
 
-			private Ingredient getDyeTag(Identifier stainedPlanks) {
-                return ingredientOf(CommonUtils.itemTag("c", "dyes/"+stainedPlanks.getPath()));
+			/// @return `c:dyes/${path}`
+			private Ingredient getDyeTag(Identifier path) {
+                return ingredientOf(CommonUtils.itemTag("c", "dyes/"+path.getPath()));
             }
 
 			public void planksFromLogs(final ItemLike result, final TagKey<Item> logs, final int count, List<String> requiredOptions) {
@@ -663,6 +673,10 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			private RecipeOutput configuredOutput(Identifier id) {
 				List<String> requiredOptions = getRequiredOptions(id);
 				return withConditions(configuredOutput(requiredOptions));
+			}
+
+			private RecipeOutput configuredOutput(String... requiredOptions) {
+				return withConditions(output, PyriteResourceConditions.config(requiredOptions));
 			}
 
 			private RecipeOutput configuredOutput(List<String> requiredOptions, String... additionalOptionsArray) {

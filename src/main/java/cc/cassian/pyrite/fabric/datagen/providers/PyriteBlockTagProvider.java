@@ -3,7 +3,6 @@ package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.mru.fabric.datagen.MultiversionedBlockTagsProvider;
 import cc.cassian.mru.util.CommonUtils;
-import cc.cassian.mru.util.Identifiable;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.blocks.*;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
@@ -18,7 +17,6 @@ import cc.cassian.pyrite.util.sets.ResourceBlockSet;
 import cc.cassian.pyrite.util.sets.WoodSet;
 import net.fabricmc.fabric.api.block.v1.BlockFunctionalityTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,7 +38,6 @@ import net.minecraft.world.level.block.*;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Stream;
 
 import static net.minecraft.resources.Identifier.*;
 
@@ -54,7 +51,7 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 	protected void addTags(HolderLookup.Provider provider) {
 		// pyrite tags
 		optionalBuilder(PyriteBlockItemTags.AMETHYST, "amethyst");
-		builder(PyriteBlockItemTags.CARPET, ModCarpet.class);
+		tagBuilder(PyriteBlockItemTags.CARPET, ModCarpet.class);
 		optionalBuilder(PyriteBlockItemTags.CHESTS, "_chest");
 		optionalBuilder(PyriteBlockItemTags.COPPER, get("copper").stream().filter(t->{
 			String string = t.identifier().toString();
@@ -63,30 +60,30 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 			}
 			return true;
 		}).toList());
-		builder(PyriteBlockItemTags.CONCRETE_SLABS, "concrete_slab");
-		builder(PyriteBlockItemTags.CONCRETE_STAIRS, "concrete_stairs");
-		builder(PyriteBlockItemTags.CRAFTING_TABLES, ModCraftingTable.class);
-		builder(PyriteBlockItemTags.FENCES, FenceBlock.class);
+		tagBuilder(PyriteBlockItemTags.CONCRETE_SLABS, "concrete_slab");
+		tagBuilder(PyriteBlockItemTags.CONCRETE_STAIRS, "concrete_stairs");
+		tagBuilder(PyriteBlockItemTags.CRAFTING_TABLES, ModCraftingTable.class);
+		tagBuilder(PyriteBlockItemTags.FENCES, FenceBlock.class);
 		optionalBuilder(PyriteBlockItemTags.DIAMOND, "diamond");
 		optionalBuilder(PyriteBlockItemTags.EMERALD, "emerald");
 		optionalBuilder(PyriteBlockItemTags.EXPOSED_COPPER, "exposed_copper");
 		optionalBuilder(PyriteBlockItemTags.GOLD, "gold");
 		optionalBuilder(PyriteBlockItemTags.IRON, "iron");
-		builder(PyriteBlockItemTags.LADDERS, "ladder");
+		tagBuilder(PyriteBlockItemTags.LADDERS, "ladder");
 		optionalBuilder(PyriteBlockItemTags.LAMPS, "_lamp");
 		optionalBuilder(PyriteBlockItemTags.LAPIS, "lapis");
-		builder(PyriteBlockItemTags.MUSHROOM_STEM, "mushroom_stem");
+		tagBuilder(PyriteBlockItemTags.MUSHROOM_STEM, "mushroom_stem");
 		optionalBuilder(PyriteBlockItemTags.OBSIDIAN, "obsidian");
 		optionalBuilder(PyriteBlockItemTags.PLANKS, "planks");
 		optionalBuilder(PyriteBlockItemTags.QUARTZ, "quartz");
 		optionalBuilder(PyriteBlockItemTags.NETHERITE, "netherite");
 		optionalBuilder(PyriteBlockItemTags.OXIDIZED_COPPER, "oxidized_copper");
 		optionalBuilder(PyriteBlockItemTags.REDSTONE, "redstone");
-		builder(PyriteBlockItemTags.STAINED_GLASS, "stained_glass");
+		tagBuilder(PyriteBlockItemTags.STAINED_GLASS, "stained_glass");
 		builder(PyriteBlockItemTags.STAINED_FRAMED_GLASS.block()).addAll(get("_framed_glass").stream().filter(p->!p.identifier().getPath().contains("pane")));
 		builder(PyriteBlockItemTags.TERRACOTTA.block()).addAll(get("terracotta").stream().filter(p->!p.identifier().getPath().contains("bricks")));
-		builder(PyriteBlockItemTags.TERRACOTTA_BRICKS, "terracotta_bricks");
-		builder(PyriteBlockItemTags.WALL_GATES, "wall_gate")
+		tagBuilder(PyriteBlockItemTags.TERRACOTTA_BRICKS, "terracotta_bricks");
+		tagBuilder(PyriteBlockItemTags.WALL_GATES, "wall_gate")
 				.addOptional(of("holystone_wall_gate"))
 				.addOptional(of("mossy_holystone_wall_gate"))
 				.addOptional(of("holystone_brick_wall_gate"))
@@ -98,17 +95,17 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		optionalBuilder(PyriteBlockItemTags.WEATHERED_COPPER, "weathered_copper");
 
 		// fabric tags
-		builder(BlockFunctionalityTags.CAN_CLIMB_TRAPDOOR_ABOVE).addTag(PyriteBlockItemTags.LADDERS.block());
+		builder(BlockFunctionalityTags.CAN_CLIMB_TRAPDOOR_ABOVE).addOptionalTag(PyriteBlockItemTags.LADDERS.block());
 
 		// conventional tag
-		builder(ConventionalBlockTags.WOODEN_CHESTS).addTag(PyriteBlockItemTags.CHESTS.block());
+		tagBuilder(ConventionalBlockTags.WOODEN_CHESTS).addOptionalTag(PyriteBlockItemTags.CHESTS.block());
 		optionalBuilder(ConventionalBlockTags.CONCRETES, "concrete");
 		optionalBuilder(ConventionalBlockTags.OBSIDIANS, "obsidian");
-		builder(ConventionalBlockTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES).addTag(PyriteBlockItemTags.CRAFTING_TABLES.block());
+		tagBuilder(ConventionalBlockTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES).addOptionalTag(PyriteBlockItemTags.CRAFTING_TABLES.block());
 		tagBuilder(ConventionalBlockTags.GLASS_BLOCKS_COLORLESS).add(PyriteBlocks.FRAMED_GLASS);
 		tagBuilder(ConventionalBlockTags.GLASS_PANES_COLORLESS).add(PyriteBlocks.FRAMED_GLASS_PANE);
-		builder(ConventionalBlockTags.GLASS_BLOCKS).addTag(PyriteBlockItemTags.STAINED_GLASS.block());
-		builder(ConventionalBlockTags.GLASS_BLOCKS_TINTED).addTag(PyriteBlockItemTags.STAINED_GLASS.block()).addTag(PyriteBlockItemTags.STAINED_FRAMED_GLASS.block());
+		tagBuilder(ConventionalBlockTags.GLASS_BLOCKS).addOptionalTag(PyriteBlockItemTags.STAINED_GLASS.block());
+		tagBuilder(ConventionalBlockTags.GLASS_BLOCKS_TINTED).addOptionalTag(PyriteBlockItemTags.STAINED_GLASS.block()).addOptionalTag(PyriteBlockItemTags.STAINED_FRAMED_GLASS.block());
 		optionalBuilder(ConventionalBlockTags.BLACK_DYED, "black_");
 		optionalBuilder(ConventionalBlockTags.BLUE_DYED, get("blue_").stream().filter(c-> {
 			String path = c.identifier().getPath();
@@ -151,12 +148,12 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 			return false;
 		}).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::identifier)));
 		builder(BlockTags.CEILING_HANGING_SIGNS).addAll(get(PyriteItemGroups.SIGNS).stream().filter(key->contains(key, "hanging_sign")));
-		builder(BlockTags.CLIMBABLE).addTag(PyriteBlockItemTags.LADDERS.block());
-		builder(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).addTag(PyriteBlockItemTags.CARPET.block());
+		tagBuilder(BlockTags.CLIMBABLE).addOptionalTag(PyriteBlockItemTags.LADDERS.block());
+		tagBuilder(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).addOptionalTag(PyriteBlockItemTags.CARPET.block());
 		builder(BlockTags.DIRT).addAll(get("turf"));
-		builder(BlockTags.DRAGON_IMMUNE).addTag(PyriteBlockItemTags.OBSIDIAN.block());
-		tagBuilder(BlockTags.GUARDED_BY_PIGLINS).addTag(PyriteBlockItemTags.CHESTS).add(PyriteBlocks.ARMADILLO_BOX);
-		tagBuilder(BlockTags.FLOWER_POTS).add(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->s.get()));
+		tagBuilder(BlockTags.DRAGON_IMMUNE).addOptionalTag(PyriteBlockItemTags.OBSIDIAN.block());
+		tagBuilder(BlockTags.GUARDED_BY_PIGLINS).addOptionalTag(PyriteBlockItemTags.CHESTS).addOptionalTag(PyriteBlockItemTags.ARMADILLO_BOXES);
+		builder(BlockTags.FLOWER_POTS).addAll(PyriteItemGroups.POTTED_FLOWERS.values().stream().map(s->ResourceKey.create(Registries.BLOCK, s.get().mru$identifier())).toList());
 		builder(BlockTags.INFINIBURN_END).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_OVERWORLD).addAll(get("netherrack"));
 		builder(BlockTags.INFINIBURN_NETHER).addAll(get("netherrack"));
@@ -168,10 +165,10 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		optionalBuilder(BlockTags.LOGS_THAT_BURN, "stem");
 		tagBuilder(BlockTags.LOGS_THAT_BURN).addOptionalTag(PyriteBlockTags.AZALEA_LOGS);
 		//~}
-		builder(BlockTags.NEEDS_DIAMOND_TOOL).addTag(PyriteBlockItemTags.OBSIDIAN.block()).addTag(PyriteBlockItemTags.NETHERITE.block());
-		builder(BlockTags.NEEDS_IRON_TOOL).addTag(PyriteBlockItemTags.GOLD.block()).addTag(PyriteBlockItemTags.DIAMOND.block()).addTag(PyriteBlockItemTags.EMERALD.block());
-		builder(BlockTags.NEEDS_STONE_TOOL).addTag(PyriteBlockItemTags.IRON.block()).addTag(PyriteBlockItemTags.LAPIS.block()).addTag(PyriteBlockItemTags.COPPER.block()).addTag(PyriteBlockItemTags.EXPOSED_COPPER.block()).addTag(PyriteBlockItemTags.OXIDIZED_COPPER.block()).addTag(PyriteBlockItemTags.WEATHERED_COPPER.block());
-		builder(BlockTags.PLANKS).addTag(PyriteBlockItemTags.PLANKS.block());
+		tagBuilder(BlockTags.NEEDS_DIAMOND_TOOL).addOptionalTag(PyriteBlockItemTags.OBSIDIAN.block()).addOptionalTag(PyriteBlockItemTags.NETHERITE.block());
+		tagBuilder(BlockTags.NEEDS_IRON_TOOL).addOptionalTag(PyriteBlockItemTags.GOLD.block()).addOptionalTag(PyriteBlockItemTags.DIAMOND.block()).addOptionalTag(PyriteBlockItemTags.EMERALD.block());
+		tagBuilder(BlockTags.NEEDS_STONE_TOOL).addOptionalTag(PyriteBlockItemTags.IRON.block()).addOptionalTag(PyriteBlockItemTags.LAPIS.block()).addOptionalTag(PyriteBlockItemTags.COPPER.block()).addOptionalTag(PyriteBlockItemTags.EXPOSED_COPPER.block()).addOptionalTag(PyriteBlockItemTags.OXIDIZED_COPPER.block()).addOptionalTag(PyriteBlockItemTags.WEATHERED_COPPER.block());
+		tagBuilder(BlockTags.PLANKS).addOptionalTag(PyriteBlockItemTags.PLANKS.block());
 		optionalBuilder(BlockTags.SUPPORTS_BAMBOO, "gravel");
 		builder(BlockTags.WALL_HANGING_SIGNS).addAll(get(PyriteItemGroups.SIGNS).stream().filter(key->contains(key, "hanging_sign")).map(blockResourceKey -> of(blockResourceKey.identifier().withPath(path->path.replace("hanging_sign","hanging_wall_sign")))));
 		optionalBuilder(BlockTags.WOOL, "wool");
@@ -179,28 +176,33 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		builder(BlockTags.WALLS).addAll(get(ModWall.class));
 		optionalBuilder(BlockTags.BARS, "bars");
 		builder(PyriteBlockItemTags.TORCH_LEVERS.block()).addAll(get(TorchLever.class));
+		builder(BlockTags.MINEABLE_WITH_PICKAXE)
+				.addAll(get("concrete"));
+		tagBuilder(PyriteBlockItemTags.ARMADILLO_BOXES.block())
+				.add(PyriteBlocks.ARMADILLO_BOX.stream().map(ItemLikeEntry::get).toArray(Block[]::new));
 		tagBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
-				.add(stream("concrete"))
-				.add(PyriteBlocks.ARMADILLO_BOX, PyriteBlocks.FRAMED_GLASS, PyriteBlocks.FRAMED_GLASS_PANE)
+				.addOptionalTag(PyriteBlockItemTags.ARMADILLO_BOXES)
+				.add(PyriteBlocks.FRAMED_GLASS)
+				.add(PyriteBlocks.FRAMED_GLASS_PANE)
 				.addOptionalTag(PyriteBlockItemTags.BRICKS)
 				.addOptionalTag(PyriteBlockItemTags.BRICK_SLABS)
 				.addOptionalTag(PyriteBlockItemTags.BRICK_STAIRS)
 				.addOptionalTag(PyriteBlockItemTags.BRICK_WALLS)
-				.addTag(PyriteBlockItemTags.WALL_GATES)
-				.addTag(PyriteBlockItemTags.OBSIDIAN)
-				.addTag(PyriteBlockItemTags.AMETHYST)
-				.addTag(PyriteBlockItemTags.QUARTZ)
-				.addTag(PyriteBlockItemTags.NETHERITE)
-				.addTag(PyriteBlockItemTags.DIAMOND)
-				.addTag(PyriteBlockItemTags.LAPIS)
-				.addTag(PyriteBlockItemTags.EMERALD)
-				.addTag(PyriteBlockItemTags.GOLD)
-				.addTag(PyriteBlockItemTags.IRON)
-				.addTag(PyriteBlockItemTags.COPPER)
-				.addTag(PyriteBlockItemTags.WEATHERED_COPPER)
-				.addTag(PyriteBlockItemTags.OXIDIZED_COPPER)
-				.addTag(PyriteBlockItemTags.EXPOSED_COPPER)
-				.addTag(PyriteBlockItemTags.REDSTONE)
+				.addOptionalTag(PyriteBlockItemTags.WALL_GATES)
+				.addOptionalTag(PyriteBlockItemTags.OBSIDIAN)
+				.addOptionalTag(PyriteBlockItemTags.AMETHYST)
+				.addOptionalTag(PyriteBlockItemTags.QUARTZ)
+				.addOptionalTag(PyriteBlockItemTags.NETHERITE)
+				.addOptionalTag(PyriteBlockItemTags.DIAMOND)
+				.addOptionalTag(PyriteBlockItemTags.LAPIS)
+				.addOptionalTag(PyriteBlockItemTags.EMERALD)
+				.addOptionalTag(PyriteBlockItemTags.GOLD)
+				.addOptionalTag(PyriteBlockItemTags.IRON)
+				.addOptionalTag(PyriteBlockItemTags.COPPER)
+				.addOptionalTag(PyriteBlockItemTags.WEATHERED_COPPER)
+				.addOptionalTag(PyriteBlockItemTags.OXIDIZED_COPPER)
+				.addOptionalTag(PyriteBlockItemTags.EXPOSED_COPPER)
+				.addOptionalTag(PyriteBlockItemTags.REDSTONE)
 				.addOptionalTag(PyriteBlockItemTags.METAL_TRAPDOORS)
 				.addOptionalTag(PyriteBlockItemTags.METAL_BUTTONS)
 				.add(PyriteBlocks.SMOOTH_STONE_STAIRS)
@@ -264,7 +266,7 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		optionalBuilder(TagKey.create(Registries.BLOCK, CommonUtils.id("farmersdelight", "cabinets")), "cabinet");
 
 		// quad tags
-		builder(TagKey.create(Registries.BLOCK, CommonUtils.id("quad", "cats_on_blocks/sit"))).addTag(PyriteBlockItemTags.CHESTS.block());
+		builder(TagKey.create(Registries.BLOCK, CommonUtils.id("quad", "cats_on_blocks/sit"))).addOptionalTag(PyriteBlockItemTags.CHESTS.block());
 	}
 
 	private void add(TagKey<Block> woodenDoors, ItemLikeEntry<Block>... blocks) {
@@ -301,11 +303,11 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		return builder;
 	}
 
-	private TagAppender<ResourceKey<Block>, Block> builder(BlockItemTagId fences, Class<? extends Block> aClass) {
+	private TagAppender<ResourceKey<Block>, Block> tagBuilder(BlockItemTagId fences, Class<? extends Block> aClass) {
 		return builder(fences.block()).addAll(get(aClass));
 	}
 
-	private TagAppender<ResourceKey<Block>, Block> builder(BlockItemTagId fences, String id) {
+	private TagAppender<ResourceKey<Block>, Block> tagBuilder(BlockItemTagId fences, String id) {
 		return builder(fences.block()).addAll(get(id));
 	}
 
@@ -327,10 +329,6 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		return builder;
 	}
 	//~}
-
-	private Stream<Identifiable> stream(String id) {
-		return BlockCreator.BLOCKS.stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getPath().contains(id)).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::identifier)).map(i->(Identifiable)i);
-	}
 
 	private List<ResourceKey<Block>> get(String id) {
 		return BlockCreator.BLOCKS.stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getPath().contains(id)).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::identifier)).toList();

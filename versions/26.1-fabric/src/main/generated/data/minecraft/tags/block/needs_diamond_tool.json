@@ -1,6 +1,12 @@
 {
   "values": [
-    "#pyrite:obsidian",
-    "#pyrite:netherite"
+    {
+      "id": "#pyrite:obsidian",
+      "required": false
+    },
+    {
+      "id": "#pyrite:netherite",
+      "required": false
+    }
   ]
 }

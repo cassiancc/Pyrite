@@ -5,6 +5,7 @@ import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.entity.ModEntities;
 import cc.cassian.mru.util.ItemLikeEntry;
 import cc.cassian.pyrite.registry.BlockCreator;
+import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.registry.PyriteItemGroups;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
@@ -79,6 +80,9 @@ public class PyriteLangProvider extends FabricLanguageProvider {
             Identifier id = Pyrite.of(wallId.getPath() + "_gate");
             Item wallGate = getItem(id);
             add(lang, new ItemLikeEntry<>(id, wallGate));
+        }
+        for (ItemLikeEntry<Block> armadilloBox : PyriteBlocks.ARMADILLO_BOX) {
+            add(lang, armadilloBox);
         }
     }
 

@@ -1,7 +1,16 @@
 {
   "values": [
-    "#pyrite:gold",
-    "#pyrite:diamond",
-    "#pyrite:emerald"
+    {
+      "id": "#pyrite:gold",
+      "required": false
+    },
+    {
+      "id": "#pyrite:diamond",
+      "required": false
+    },
+    {
+      "id": "#pyrite:emerald",
+      "required": false
+    }
   ]
 }

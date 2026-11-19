@@ -9,6 +9,7 @@ import static cc.cassian.pyrite.Pyrite.MOD_ID;
 
 public class PyriteBlockItemTags {
     public static final BlockItemTagId AMETHYST = tagKey("amethyst");
+    public static final BlockItemTagId ARMADILLO_BOXES = tagKey("armadillo_boxes");
     public static final BlockItemTagId AZALEA_LOGS = tagKey("azalea_logs");
     public static final BlockItemTagId BRICKS = tagKey("bricks");
     public static final BlockItemTagId BRICK_SLABS = tagKey("brick_slabs");
