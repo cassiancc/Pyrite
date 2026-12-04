@@ -22,6 +22,9 @@
     ],
     "fabric-datagen": [
       "cc.cassian.pyrite.fabric.datagen.PyriteDataGenerator"
+    ],
+    "asphodel_client": [
+      "cc.cassian.pyrite.client.PyriteClient"
     ]
   },
   "mixins": [

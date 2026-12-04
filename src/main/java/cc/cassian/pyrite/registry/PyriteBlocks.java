@@ -15,7 +15,8 @@ public class PyriteBlocks {
 
 
 	public static NaturalWoodSet AZALEA;
-	public static List<ItemLikeEntry<Block>> ARMADILLO_BOX = new ArrayList<>();
+	public static ItemLikeEntry<Block> ARMADILLO_BOX;
+	public static List<ItemLikeEntry<Block>> ARMADILLO_BOXES = new ArrayList<>();
 	public static ItemLikeEntry<Block> BROWN_MUSHROOM_STEM;
 	public static WoodSet BROWN_MUSHROOM_WOOD;
 	public static List<BrickSet> COBBLESTONE_BRICKS;

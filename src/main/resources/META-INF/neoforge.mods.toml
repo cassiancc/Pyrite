@@ -14,6 +14,7 @@ logoFile = "assets/pyrite/icon.png"
 iconFile = "assets/pyrite/icon.png"
 issueTrackerURL = "https://github.com/cassiancc/Pyrite/issues"
 displayURL = "https://pyrite.cassian.cc"
+asphodel_client = "cc.cassian.pyrite.client.PyriteClient"
 
 [[dependencies.pyrite]]
 modId = "neoforge"

@@ -89,7 +89,7 @@ public class Pyrite {
 			createResourceBlockSet(block, (Block) resourceBlock.get());
 		}
 		// Armadillo Boxes
-		registerArmadilloBox("armadillo_box");
+		PyriteBlocks.ARMADILLO_BOX = registerArmadilloBox("armadillo_box");
 		for (String vanillaDye : VANILLA_DYES) {
 			registerArmadilloBox(vanillaDye+"_armadillo_box");
 		}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "pyrite:block/brown_armadillo_box"
+    },
+    "open=true": {
+      "model": "pyrite:block/brown_armadillo_box_open"
+    }
+  }
+}

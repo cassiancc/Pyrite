@@ -17,14 +17,12 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.HoneycombItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NullMarked;
 
@@ -87,7 +85,7 @@ public class PyriteModelProvider extends FabricModelProvider {
         for (BrickSet set : BRICK_SETS) {
             wallGate(set.wallGate().get(), set.base().get());
         }
-        for (var armadilloBox : PyriteBlocks.ARMADILLO_BOX) {
+        for (var armadilloBox : PyriteBlocks.ARMADILLO_BOXES) {
             blockModelGenerators.registerSimpleItemModel(armadilloBox.asItem(), armadilloBox.asphodel$identifier().withPrefix("block/"));
         }
     }

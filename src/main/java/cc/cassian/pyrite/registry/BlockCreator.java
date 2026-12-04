@@ -611,11 +611,12 @@ public class BlockCreator {
         TURF_SETS.add(new TurfSet(blockID, copyBlock, turf, stair, slab, carpet));
     }
 
-    public static void registerArmadilloBox(String id) {
+    public static ItemLikeEntry<Block> registerArmadilloBox(String id) {
         //~ if <26.3 'POPPED'->'DESTROY'
-        var box = BlockCreator.platformRegister(id, "armadillo_block", p->new ArmadilloBoxBlock(null, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
+        var box = BlockCreator.platformRegister(id, "armadillo_block", p->new ArmadilloBoxBlock(p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
         registerPyriteItem(id, (i)->new BlockItem(box.get(), i.stacksTo(1).useBlockDescriptionPrefix()));
-        PyriteBlocks.ARMADILLO_BOX.add(box);
+        PyriteBlocks.ARMADILLO_BOXES.add(box);
+        return box;
     }
 
     /// Generate an entire wood set.

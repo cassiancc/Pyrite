@@ -179,7 +179,7 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		builder(BlockTags.MINEABLE_WITH_PICKAXE)
 				.addAll(get("concrete"));
 		tagBuilder(PyriteBlockItemTags.ARMADILLO_BOXES.block())
-				.add(PyriteBlocks.ARMADILLO_BOX.stream().map(ItemLikeEntry::get).toArray(Block[]::new));
+				.add(PyriteBlocks.ARMADILLO_BOXES.stream().map(ItemLikeEntry::get).toArray(Block[]::new));
 		tagBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
 				.addOptionalTag(PyriteBlockItemTags.ARMADILLO_BOXES)
 				.add(PyriteBlocks.FRAMED_GLASS)

@@ -1,0 +1,6 @@
+{
+  "parent": "pyrite:block/armadillo_box",
+  "textures": {
+    "0": "pyrite:block/lime_armadillo_box"
+  }
+}

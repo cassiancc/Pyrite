@@ -42,18 +42,11 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 	private static final Component DEFAULT_NAME = Component.translatable("container.armadilloBox");
 	private NonNullList<ItemStack> itemStacks;
 	private int openCount;
-	private final @Nullable DyeColor color;
 	private final ContainerOpenersCounter openersCounter;
 
-	public ArmadilloBoxBlockEntity(BlockPos worldPosition, BlockState blockState) {
-		this(Objects.requireNonNullElse(blockState.getBlock() instanceof ArmadilloBoxBlock ArmadilloBoxBlock ? ArmadilloBoxBlock.getColor() : null, null), worldPosition, blockState);
-	}
-
-	public ArmadilloBoxBlockEntity(DyeColor dyeColor, final BlockPos worldPosition, final BlockState blockState) {
+	public ArmadilloBoxBlockEntity(final BlockPos worldPosition, final BlockState blockState) {
 		super(PyriteBlockEntities.ARMADILLO_BOX, worldPosition, blockState);
 		this.itemStacks = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
-
-		this.color = dyeColor;
 		this.openersCounter = new ContainerOpenersCounter() {
 
 			protected void onOpen(Level level, BlockPos pos, BlockState state) {
@@ -193,10 +186,6 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 
 	public boolean canTakeItemThroughFace(final int slot, final ItemStack itemStack, final Direction direction) {
 		return true;
-	}
-
-	public @Nullable DyeColor getColor() {
-		return this.color;
 	}
 
 	protected AbstractContainerMenu createMenu(final int containerId, final Inventory inventory) {

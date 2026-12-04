@@ -34,16 +34,6 @@ public class PyriteFabricClient implements ClientModInitializer {
             BlockColorRegistry.register(PyriteClient.registerColor(), grassBlock);
         }
 
-        if (Pyrite.CONFIG.disabledContentTooltip) {
-            ItemTooltipCallback.EVENT.register(((stack, tooltipContext, tooltipType, lines) -> PyriteClient.addTooltip(lines, stack)));
-        }
-        Pyrite.CONFIG.registerCallback((config)->{
-            LocalPlayer player = Minecraft.getInstance().player;
-            if (player != null) {
-                player.sendSystemMessage(Component.translatable("config.pyrite.changed").withStyle(ChatFormatting.GREEN));
-            }
-        });
-
         BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("boat/" + id), "main");
             registerModelLayer(layer, BoatModel::createBoatModel);

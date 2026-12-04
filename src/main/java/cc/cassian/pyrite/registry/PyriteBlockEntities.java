@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 
 
 public class PyriteBlockEntities {
-	public static final BlockEntityType<ArmadilloBoxBlockEntity> ARMADILLO_BOX = Pyrite.REGISTRAR.registerBlockEntity("armadillo_box", ArmadilloBoxBlockEntity::new, PyriteBlocks.ARMADILLO_BOX.stream().map(ItemLikeEntry::get).toArray(Block[]::new));
+	public static final BlockEntityType<ArmadilloBoxBlockEntity> ARMADILLO_BOX = Pyrite.REGISTRAR.registerBlockEntity("armadillo_box", ArmadilloBoxBlockEntity::new, PyriteBlocks.ARMADILLO_BOXES.stream().map(ItemLikeEntry::get).toArray(Block[]::new));
 
 	public static void init() {
 

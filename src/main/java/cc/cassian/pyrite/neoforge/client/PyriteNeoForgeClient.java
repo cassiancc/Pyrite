@@ -39,11 +39,6 @@ public class PyriteNeoForgeClient {
     }
 
     @SubscribeEvent
-    public static void disabledContentTooltip(ItemTooltipEvent event) {
-        PyriteClient.addTooltip(event.getToolTip(), event.getItemStack());
-    }
-
-    @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("boat/" + id), "main");

@@ -97,7 +97,6 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		copy(BlockTags.DIRT);
 		copy(BlockTags.DOORS);
 		copy(BlockTags.FENCE_GATES);
-		copy(BlockTags.GUARDED_BY_PIGLINS);
 		copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
 		builder(ItemTags.PIGLIN_LOVED).addAll(get("gold"));
 		copy(BlockTags.PLANKS);

@@ -2,8 +2,8 @@
 package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.pyrite.Pyrite;
+import cc.cassian.pyrite.core.PyriteBlockItemTags;
 import cc.cassian.pyrite.entity.ModEntities;
-import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.registry.PyriteItemGroups;
@@ -19,6 +19,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import org.apache.commons.lang3.text.WordUtils;
 
@@ -69,29 +70,30 @@ public class PyriteLangProvider extends FabricLanguageProvider {
                 lang.add(waxedPressurePlate.toLanguageKey("block"), name(waxedPressurePlate.getPath()));
             }
         }
-        for (ItemLikeEntry<Block> entry : PyriteItemGroups.TORCH_LEVER) {
+        for (var entry : PyriteItemGroups.TORCH_LEVER) {
             if (entry.getPath().contains("copper")) {
                 add(lang, entry);
             }
         }
 
         for (Block wall : ModLists.VANILLA_WALLS) {
-            Identifier wallId = wall.properties().blockId().identifier();
+            Identifier wallId = wall.asphodel$identifier();
             Identifier id = Pyrite.of(wallId.getPath() + "_gate");
             Item wallGate = getItem(id);
-            add(lang, new ItemLikeEntry<>(id, wallGate));
+            add(lang, wallGate);
         }
-        for (ItemLikeEntry<Block> armadilloBox : PyriteBlocks.ARMADILLO_BOX) {
+        for (var armadilloBox : PyriteBlocks.ARMADILLO_BOXES) {
             add(lang, armadilloBox);
         }
+        lang.add(PyriteBlockItemTags.ARMADILLO_BOXES.item(), "Armadillo Boxes");
     }
 
     private Item getItem(Identifier id) {
         return BuiltInRegistries.ITEM.getOrThrow(ResourceKey.create(Registries.ITEM, id)).value();
     }
 
-    private void add(TranslationBuilder lang, ItemLikeEntry entry) {
-        lang.add(entry.asItem(), name(entry.getPath()));
+    private void add(TranslationBuilder lang, ItemLike entry) {
+        lang.add(entry.asItem(), name(entry.asItem().asphodel$identifier().getPath()));
 	}
 
     private void add(TranslationBuilder lang, String name) {
