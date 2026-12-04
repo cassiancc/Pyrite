@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#pyrite:obsidian",
+      "required": false
+    },
+    {
+      "id": "#pyrite:netherite",
+      "required": false
+    }
+  ]
+}

@@ -110,7 +110,19 @@ fabricApi {
     configureDataGeneration() {
         client = true
         modId = "pyrite"
+        outputDirectory = file("$rootDir/src/main/datagen/$minecraft")
     }
+}
+
+val versionedResources = when {
+    stonecutter.eval(mcVersion, "=26.3") -> listOf("26.3")
+    stonecutter.eval(mcVersion, "=26.2") -> listOf("26.2")
+    stonecutter.eval(mcVersion, "=26.1") -> listOf("26.1")
+    else -> listOf("1.21.1")
+}
+sourceSets.main {
+    versionedResources.forEach { resources.srcDir(rootProject.file("src/main/versioned/$it")) }
+    resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
 }
 
 dependencies {
