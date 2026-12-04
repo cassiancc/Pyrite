@@ -5,6 +5,7 @@ import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.fabric.datagen.PyriteModelTemplates;
 import cc.cassian.pyrite.registry.BlockCreator;
+import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.registry.PyriteItemGroups;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
@@ -86,7 +87,19 @@ public class PyriteModelProvider extends FabricModelProvider {
         for (BrickSet set : BRICK_SETS) {
             wallGate(set.wallGate().get(), set.base().get());
         }
+        for (var armadilloBox : PyriteBlocks.ARMADILLO_BOX) {
+            blockModelGenerators.registerSimpleItemModel(armadilloBox.asItem(), armadilloBox.asphodel$identifier().withPrefix("block/"));
+        }
     }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        for (var boat : PyriteItemGroups.BOATS) {
+            itemModelGenerators.generateFlatItem(boat.asItem(), ModelTemplates.FLAT_ITEM);
+        }
+
+    }
+
 
     public void wallGate(final Block block, Block texture) {
         TextureMapping mapping = getTextureMapping(texture);
@@ -114,7 +127,7 @@ public class PyriteModelProvider extends FabricModelProvider {
     }
 
     private void sign(WoodSet woodSet) {
-		Block sign = woodSet.sign().value();
+        Block sign = woodSet.sign().value();
         Block wallSign = woodSet.wallSign().get();
         TextureMapping mapping = getTextureMapping(sign, woodSet.planks().get());
         //? if >26.1 {
@@ -126,7 +139,7 @@ public class PyriteModelProvider extends FabricModelProvider {
         MultiVariant wallModel = plainVariant(ModelTemplates.WALL_SIGN.create(wallSign, mapping, blockModelGenerators.modelOutput));
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(wallSign, wallModel).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
         *///?} else {
-        
+
         MultiVariant model = BlockModelGenerators.plainVariant(ModelTemplates.PARTICLE_ONLY.create(sign, mapping, blockModelGenerators.modelOutput));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(sign, model));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(wallSign, model));
@@ -191,11 +204,5 @@ public class PyriteModelProvider extends FabricModelProvider {
         return new Material(id.withPrefix("block/"));
     }
 
-    @Override
-    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        for (ItemLikeEntry<Item> boat : PyriteItemGroups.BOATS) {
-            itemModelGenerators.generateFlatItem(boat.asItem(), ModelTemplates.FLAT_ITEM);
-        }
-    }
 }
 //?}

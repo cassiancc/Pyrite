@@ -32,7 +32,7 @@ side = "BOTH"
 [[dependencies.pyrite]]
 modId = "asphodel_api"
 type = "required"
-versionRange = "[1.2.0, ]"
+versionRange = "[1.4.2, ]"
 ordering = "NONE"
 side = "BOTH"
 

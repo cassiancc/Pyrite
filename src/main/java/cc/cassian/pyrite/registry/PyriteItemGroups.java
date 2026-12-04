@@ -8,11 +8,6 @@ import cc.cassian.pyrite.core.PyriteItemTags;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.util.VanillaConstants;
-//? if fabric && <26.1 {
-/*import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-*///?} else if fabric {
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-//?}
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -415,9 +410,7 @@ public class PyriteItemGroups {
     }
 
     public static void addItemGroup(String id, String icon, ArrayList<ItemLikeEntry<Block>> blocks) {
-        //~ if neoforge 'FabricCreativeModeTab' -> 'CreativeModeTab' {
-        var group = FabricCreativeModeTab.builder()
-        //~}
+        var group = CreativeTabEvent.builder()
                 .icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Pyrite.of(icon))))
                 .title(Component.translatable("itemGroup.pyrite." + id))
                 .displayItems((context, entries) -> {

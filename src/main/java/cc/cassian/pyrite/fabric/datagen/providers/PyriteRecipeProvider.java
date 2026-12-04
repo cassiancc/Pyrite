@@ -111,7 +111,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					var box =  PyriteBlocks.ARMADILLO_BOX.get(i);
 					if (i == 0) {
 						this.shaped(RecipeCategory.DECORATIONS, box)
-								.define('#', ConventionalItemTags.WOODEN_CHESTS)
+								.define('#', ItemTags.BUNDLES)
 								.define('-', Items.ARMADILLO_SCUTE)
 								.define('I', ConventionalItemTags.IRON_INGOTS)
 								.pattern("-I-")

@@ -10,12 +10,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:chests/wooden",
+    "#": "#minecraft:bundles",
     "-": "minecraft:armadillo_scute",
     "I": "#c:ingots/iron"
   },
   "pattern": [
-    "-I-",
+    " I ",
     "I#I",
     "---"
   ],

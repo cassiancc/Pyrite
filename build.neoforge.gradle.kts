@@ -146,14 +146,11 @@ dependencies {
         implementation("maven.modrinth:mcqoy:yHGo6VsD")
     }
 
-    implementation("cc.cassian.asphodel:asphodel-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.asphodel:asphodel-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
     compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     if (hasProperty("deps.rrv"))
         implementation("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${property("deps.rrv")}")
 

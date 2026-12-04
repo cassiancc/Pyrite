@@ -120,9 +120,6 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
     implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
     compileOnly("maven.local:columns:1.12.0")
 
     // YACL

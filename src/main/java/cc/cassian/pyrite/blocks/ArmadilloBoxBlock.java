@@ -44,8 +44,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public class ArmadilloBoxBlock extends BaseEntityBlock {
-	public static final Map<Direction, VoxelShape> SHAPES_OPEN_SUPPORT = Shapes.rotateAll(Block.boxZ(16.0F, 0.0F, 1.0F));
-	public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 	public static final Identifier CONTENTS = Identifier.withDefaultNamespace("contents");
 	private final @Nullable DyeColor color;
@@ -57,7 +55,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 	public ArmadilloBoxBlock(@Nullable DyeColor color, BlockBehaviour.Properties properties) {
 		super(properties);
 		this.color = color;
-		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP).setValue(OPEN, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(OPEN, false));
 	}
 
 	public BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
@@ -87,17 +85,14 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 		if (blockEntity.isClosed()) {
 			return true;
 		} else {
-			AABB lidOpenBoundingBox = Shulker.getProgressDeltaAabb(1.0F, state.getValue(FACING), 0.0F, 0.5F, Vec3.atBottomCenterOf(pos)).deflate(1.0E-6);
+			AABB lidOpenBoundingBox = Shulker.getProgressDeltaAabb(1.0F, Direction.UP, 0.0F, 0.5F, Vec3.atBottomCenterOf(pos)).deflate(1.0E-6);
 			return level.noCollision(lidOpenBoundingBox);
 		}
 	}
 
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		return this.defaultBlockState().setValue(FACING, context.getClickedFace());
-	}
 
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, OPEN);
+		builder.add(OPEN);
 	}
 
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
@@ -135,22 +130,11 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 		Containers.updateNeighboursAfterDestroy(state, level, pos);
 	}
 
-	protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
-		BlockEntity var5 = level.getBlockEntity(pos);
-		VoxelShape var10000;
-		if (var5 instanceof ArmadilloBoxBlockEntity Armadillo) {
-			if (!Armadillo.isClosed()) {
-				var10000 = SHAPES_OPEN_SUPPORT.get(state.getValue(FACING).getOpposite());
-				return var10000;
-			}
-		}
-
-		var10000 = Shapes.block();
-		return var10000;
-	}
-
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return Shapes.block();
+		return Shapes.or(
+				Block.column(10, 0, 10),
+				Block.column(6, 10, 12)
+		);
 	}
 
 	protected boolean propagatesSkylightDown(BlockState state) {
@@ -167,14 +151,6 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 
 	public @Nullable DyeColor getColor() {
 		return this.color;
-	}
-
-	protected BlockState rotate(BlockState state, Rotation rotation) {
-		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-	}
-
-	protected BlockState mirror(BlockState state, Mirror mirror) {
-		return state.rotate(mirror.getRotation(state.getValue(FACING)));
 	}
 
 }
