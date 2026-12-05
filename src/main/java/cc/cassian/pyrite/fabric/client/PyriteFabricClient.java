@@ -7,11 +7,13 @@ import cc.cassian.pyrite.client.PyriteClient;
 import cc.cassian.pyrite.client.screen.ArmadilloBoxScreen;
 import cc.cassian.pyrite.inventory.ArmadilloBoxMenu;
 import cc.cassian.pyrite.registry.PyriteMenus;
-import com.mojang.authlib.minecraft.client.MinecraftClient;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+//? if >=26.4 {
+/*import net.minecraft.core.WritableRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+*///?}
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
@@ -37,15 +39,24 @@ public class PyriteFabricClient implements ClientModInitializer {
         BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("boat/" + id), "main");
             registerModelLayer(layer, BoatModel::createBoatModel);
-            EntityRenderers.register(entityType, (context) -> new BoatRenderer(context, layer));
+            EntityRenderers.register(
+                    //? if >=26.4
+                    //BuiltInClientRegistries.ENTITY_RENDERER,
+                    entityType, (context) -> new BoatRenderer(context, layer));
         });
         CHEST_BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("chest_boat/" + id), "main");
             registerModelLayer(layer, BoatModel::createChestBoatModel);
-            EntityRenderers.register(entityType, (context) -> new BoatRenderer(context, layer));
+            EntityRenderers.register(
+                    //? if >=26.4
+                    //BuiltInClientRegistries.ENTITY_RENDERER,
+                    entityType, (context) -> new BoatRenderer(context, layer));
         });
 
-        MenuScreens.register(PyriteMenus.ARMADILLO_BOX, ArmadilloBoxScreen::new);
+        MenuScreens.register(
+                //? if >=26.4
+                //(WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN,
+                PyriteMenus.ARMADILLO_BOX, ArmadilloBoxScreen::new);
 
     }
 }

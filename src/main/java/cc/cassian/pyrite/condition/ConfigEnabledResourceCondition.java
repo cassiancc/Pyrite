@@ -5,6 +5,7 @@ import java.util.List;
 import cc.cassian.pyrite.util.ModHelpers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.util.ExtraCodecs;
 import org.jspecify.annotations.Nullable;
 
@@ -27,8 +28,14 @@ public record ConfigEnabledResourceCondition(List<String> options) implements Re
         return PyriteResourceConditions.CONFIG;
     }
 
-    @Override
+    //? if >=26.4 {
+    /*@Override
+    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
+        return ModHelpers.enabled(options);
+    }
+    *///?} else {
     public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
         return ModHelpers.enabled(options);
     }
+    //?}
 }

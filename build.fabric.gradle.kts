@@ -114,16 +114,9 @@ fabricApi {
     }
 }
 
-val versionedResources = when {
-    stonecutter.eval(mcVersion, "=26.3") -> listOf("26.3")
-    stonecutter.eval(mcVersion, "=26.2") -> listOf("26.2")
-    stonecutter.eval(mcVersion, "=26.1") -> listOf("26.1")
-    else -> listOf("1.21.1")
-}
-sourceSets.main {
-    versionedResources.forEach { resources.srcDir(rootProject.file("src/main/versioned/$it")) }
-    resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
-}
+//sourceSets.main {
+//    resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
+//}
 
 dependencies {
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
@@ -138,7 +131,6 @@ dependencies {
     if (hasProperty("deps.yacl")) {
         compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
         localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-        localRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
     } else {
         compileOnly("dev.isxander:yet-another-config-lib:3.7.1+1.21.6-neoforge") {
             isTransitive = false
@@ -152,11 +144,11 @@ dependencies {
         compileOnly("com.terraformersmc:modmenu:18.0.0-alpha.8")
     }
 
-    compileOnly("maven.modrinth:farmers-delight-refabricated:${property("deps.fd")}") {
+    compileOnly("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
-    localRuntime("maven.modrinth:farmers-delight-refabricated:${property("deps.fd")}") {
+    localRuntime("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
@@ -184,11 +176,16 @@ stonecutter {
         direction = eval(current.version, ">1.21")
         replace("ResourceLocation", "Identifier")
     }
+    replacements.string {
+        direction = eval(current.version, ">26.3")
+        replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+        replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+    }
 }
 
 tasks {
     processResources {
-        exclude("**/neoforge.mods.toml", "**/mods.toml")
+        exclude("**/neoforge.mods.toml", "**/mods.toml", ".cache/**")
     }
 
     register<Copy>("buildAndCollect") {
@@ -218,7 +215,6 @@ val additionalVersions: List<String> = additionalVersionsStr
 
 publishMods {
     file = tasks.jar.map { it.archiveFile.get() }
-    additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
 
     // one of BETA, ALPHA, STABLE
     type = STABLE
@@ -228,6 +224,7 @@ publishMods {
     modLoaders.add("fabric")
 
     modrinth {
+        additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
         projectId = property("publish.modrinth") as String
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())

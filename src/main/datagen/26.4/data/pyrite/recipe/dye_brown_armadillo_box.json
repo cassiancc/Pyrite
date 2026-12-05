@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "armadillo_box"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "group": "armadillo_box",
+  "ingredients": [
+    "#c:dyes/brown",
+    "#pyrite:armadillo_boxes"
+  ],
+  "result": {
+    "id": "pyrite:brown_armadillo_box"
+  }
+}

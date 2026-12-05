@@ -53,9 +53,8 @@ neoForge {
             sourceSet(sourceSets["main"])
         }
     }
-    sourceSets["main"].resources.srcDir("src/main/generated")
+    sourceSets["main"].resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
 }
-
 
 repositories {
     mavenLocal()

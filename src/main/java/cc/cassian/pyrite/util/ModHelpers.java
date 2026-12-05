@@ -27,9 +27,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+//? if <26.4
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+//? if >=26.4
+//import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -281,6 +284,7 @@ public class ModHelpers {
             case "nostalgia" -> MapColor.COLOR_BROWN;
             case "rose" -> MapColor.FIRE;
             case "poisonous" -> MapColor.COLOR_LIGHT_GREEN;
+            //~ if >=26.4 'DyeColor.valueOf(dye.toUpperCase()).getMapColor();'->'MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.valueOf(dye.toUpperCase()));'
             default -> DyeColor.valueOf(dye.toUpperCase()).getMapColor();
         };
     }
@@ -328,14 +332,20 @@ public class ModHelpers {
 
     public static @NotNull BlockSetType getBlockSetType(String blockID) {
         boolean openByHand = !blockID.equals("emerald") && (!blockID.equals("netherite") && (!blockID.equals("diamond")));
-        SoundType soundGroup = switch (blockID) {
+        var soundGroup = switch (blockID) {
+            //~ if >=26.4 'SoundType.AMETHYST'->'BlockSoundSets.AMETHYST_BLOCK'
             case "amethyst" -> SoundType.AMETHYST;
+            //~ if >=26.4 'SoundType'->'BlockSoundSets' {
             case "copper", "exposed_copper", "weathered_copper", "oxidized_copper" -> SoundType.COPPER;
             case "quartz", "lapis", "diamond", "redstone", "gold" -> SoundType.STONE;
             default -> SoundType.METAL;
         };
+        //~}
 
-        return new BlockSetType(blockID, openByHand, openByHand, openByHand, BlockSetType.PressurePlateSensitivity.EVERYTHING, soundGroup, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+        return new BlockSetType(
+                //? if <26.4
+                blockID,
+                openByHand, openByHand, openByHand, BlockSetType.PressurePlateSensitivity.EVERYTHING, soundGroup, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
     }
 
     public static boolean isCopper(String blockID) {

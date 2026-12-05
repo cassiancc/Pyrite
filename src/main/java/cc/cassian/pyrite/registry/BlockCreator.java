@@ -8,6 +8,7 @@ import cc.cassian.pyrite.blocks.*;
 import cc.cassian.pyrite.compat.*;
 import cc.cassian.pyrite.entity.ModEntities;
 import cc.cassian.pyrite.item.ModSignItem;
+import cc.cassian.pyrite.item.PyriteBoatItem;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.util.sets.TurfSet;
@@ -30,6 +31,10 @@ import net.minecraft.world.level.block.*;
 //~ if >26.1 'BlockEntityType' -> 'BlockEntityTypes' {
 import net.minecraft.world.level.block.entity.BlockEntityType;
 //~}
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -459,12 +464,14 @@ public class BlockCreator {
             //~ if >26.2 '.BLOCK'->'.IMMOVEABLE'
             return sendToRegistry(blockID, "block", settings.strength(strength, 1200f).pushReaction(PushReaction.BLOCK), group);
         }
+        //~ if >=26.4 'SoundType'->'BlockSoundSets' {
         else if (blockType.equals("lamp")) {
             return sendToRegistry(blockID, blockType, settings.sound(SoundType.GLASS), group);
         }
         else {
             return sendToRegistry(blockID, blockType, settings.sound(SoundType.GLASS).noOcclusion().isRedstoneConductor(BlockCreator::never), group);
         }
+        //~}
     }
 
     private static boolean never(BlockState state, BlockGetter world, BlockPos pos) {
@@ -623,7 +630,11 @@ public class BlockCreator {
     ///
     /// @return The generated wood set
     public static WoodSet createWoodSet(String blockID, MapColor color, int blockLux, String group) {
+        //? if >=26.4 {
+        /*BlockSetType GENERATED_SET = BlockSetType.DEFAULT_WOOD;
+        *///?} else {
         BlockSetType GENERATED_SET = new BlockSetType(blockID);
+        //?}
         WoodType GENERATED_TYPE = PyritePlatform.INSTANCE.createWoodType(blockID, GENERATED_SET);
 
         // Planks
@@ -680,10 +691,10 @@ public class BlockCreator {
 
         // Boat
         EntityType<Boat> boatEntityType = ModEntities.registerBoat(blockID, () -> BuiltInRegistries.ITEM.getValue(Pyrite.of("%s_boat".formatted(blockID))));
-        var boat = registerPyriteItem("%s_boat".formatted(blockID), (prop)-> new BoatItem(boatEntityType, prop.stacksTo(1)));
+        var boat = registerPyriteItem("%s_boat".formatted(blockID), (prop)-> new PyriteBoatItem(boatEntityType, prop.stacksTo(1)));
         PyriteItemGroups.BOATS.add(boat);
         EntityType<ChestBoat> chestBoatEntityType = ModEntities.registerChestBoat(blockID, () -> BuiltInRegistries.ITEM.getValue(Pyrite.of("%s_chest_boat".formatted(blockID))));
-        var chestBoat = registerPyriteItem("%s_chest_boat".formatted(blockID), (prop)-> new BoatItem(chestBoatEntityType, prop.stacksTo(1)));
+        var chestBoat = registerPyriteItem("%s_chest_boat".formatted(blockID), (prop)-> new PyriteBoatItem(chestBoatEntityType, prop.stacksTo(1)));
         PyriteItemGroups.BOATS.add(chestBoat);
 
         WoodSet e = new WoodSet(blockID, GENERATED_SET, GENERATED_TYPE, planks, stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button, craftingTable, ladder, sign, hangingSign, shelf, boat, chestBoat, chest, cabinet);

@@ -36,6 +36,7 @@ public class FabricPlatformImpl implements PyritePlatform {
 
     @Override
     public WoodType createWoodType(String blockID, BlockSetType setType) {
+        //~ if >=26.4 'register'->'build'
         return WoodTypeBuilder.copyOf(WoodType.OAK).register(Pyrite.of(blockID), setType);
     }
 

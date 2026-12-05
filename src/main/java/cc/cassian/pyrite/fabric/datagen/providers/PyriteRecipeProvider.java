@@ -18,9 +18,11 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
 //~ if >26.1 'criterion' -> 'triggers' {
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.criterion.PlayerTrigger;
 //~}
 //~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
+import net.minecraft.data.worldgen.BootstrapContext;
 import cc.cassian.asphodel.tags.BlockItemTagId;
 //~}
 import net.minecraft.core.Holder;
@@ -38,6 +40,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
