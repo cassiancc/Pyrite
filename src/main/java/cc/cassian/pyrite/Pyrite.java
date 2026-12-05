@@ -80,7 +80,7 @@ public class Pyrite {
 		// Nether Brick Fence Gate
 		PyriteBlocks.NETHER_BRICK_FENCE_GATE = createPyriteBlock("nether_brick_fence_gate","fence_gate", Blocks.NETHER_BRICK_FENCE, "building_blocks");
 		// Resource Blocks
-		for (ItemLikeEntry<?> resourceBlock : VanillaConstants.RESOURCE_BLOCKS) {
+		for (var resourceBlock : VanillaConstants.RESOURCE_BLOCKS) {
 			String block = resourceBlock.getPath();
 			//If the block provided isn't a wall block, add the wall tag.
 			if (block.contains("block")) {

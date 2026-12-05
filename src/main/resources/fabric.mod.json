@@ -39,5 +39,8 @@
   },
   "suggests": {
     "lolmcv": "*"
+  },
+  "breaks": {
+    "rrv": "<9.0.0"
   }
 }
