@@ -214,7 +214,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					Item waxedBlock = getItemOrVanilla(waxedId);
 					Item rawBlock = getItem(rawId);
 					shapeless(RecipeCategory.BUILDING_BLOCKS, (ItemLike) waxedBlock)
-							.requires(waxedBlock).requires(Items.HONEYCOMB)
+							.requires(rawBlock).requires(Items.HONEYCOMB)
 							.unlockedBy(getHasName(rawBlock), has(rawBlock))
 							.save(output, getConversionRecipeName(waxedBlock, Items.HONEYCOMB));
 				});

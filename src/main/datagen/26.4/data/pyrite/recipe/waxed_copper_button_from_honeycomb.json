@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:waxed_copper_button",
+    "pyrite:copper_button",
     "minecraft:honeycomb"
   ],
   "result": {

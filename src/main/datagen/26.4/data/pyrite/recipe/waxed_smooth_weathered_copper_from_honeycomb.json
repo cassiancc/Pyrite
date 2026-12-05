@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:waxed_smooth_weathered_copper",
+    "pyrite:smooth_weathered_copper",
     "minecraft:honeycomb"
   ],
   "result": {

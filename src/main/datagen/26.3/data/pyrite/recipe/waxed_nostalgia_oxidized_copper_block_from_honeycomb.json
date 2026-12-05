@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:waxed_nostalgia_oxidized_copper_block",
+    "pyrite:nostalgia_oxidized_copper_block",
     "minecraft:honeycomb"
   ],
   "result": {

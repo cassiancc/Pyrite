@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:waxed_copper_pressure_plate",
+    "pyrite:copper_pressure_plate",
     "minecraft:honeycomb"
   ],
   "result": {

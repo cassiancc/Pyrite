@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:waxed_smooth_oxidized_copper_stairs",
+    "pyrite:smooth_oxidized_copper_stairs",
     "minecraft:honeycomb"
   ],
   "result": {
