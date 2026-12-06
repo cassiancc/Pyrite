@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_nether_bricks": {
+    "has_nether_brick": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:nether_bricks"
+            "items": "minecraft:nether_brick"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_nether_bricks"
+      "has_nether_brick"
     ]
   ],
   "rewards": {

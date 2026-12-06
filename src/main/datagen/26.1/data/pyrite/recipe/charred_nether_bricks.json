@@ -7,11 +7,16 @@
       ]
     }
   ],
-  "type": "minecraft:smelting",
-  "category": "blocks",
-  "cookingtime": 200,
-  "experience": 0.1,
-  "ingredient": "minecraft:nether_bricks",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:nether_brick",
+    "X": "minecraft:fire_charge"
+  },
+  "pattern": [
+    "X#",
+    "#X"
+  ],
   "result": {
     "id": "pyrite:charred_nether_bricks"
   }

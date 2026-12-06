@@ -7,15 +7,11 @@
       ]
     }
   ],
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "#": "minecraft:exposed_copper"
-  },
-  "pattern": [
-    "##",
-    "##"
-  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "minecraft:exposed_copper",
   "result": {
     "id": "pyrite:smooth_exposed_copper"
   }

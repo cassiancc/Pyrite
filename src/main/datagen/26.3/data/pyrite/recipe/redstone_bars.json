@@ -12,8 +12,8 @@
     "C": "pyrite:cut_redstone"
   },
   "pattern": [
-    "CCC",
-    "CCC"
+    "C",
+    "C"
   ],
   "result": {
     "count": 32,

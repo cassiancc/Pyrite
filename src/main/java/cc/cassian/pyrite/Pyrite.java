@@ -109,9 +109,9 @@ public class Pyrite {
 		// Classic Flowers
 		generateFlowers();
 		// Blue Nether Bricks
-		generateBrickSet("blue_nether_brick", Blocks.NETHER_BRICKS, MapColor.COLOR_BLUE, 0, "coloured_nether_bricks");
+		PyriteBlocks.BLUE_NETHER_BRICKS = generateBrickSet("blue_nether_brick", Blocks.NETHER_BRICKS, MapColor.COLOR_BLUE, 0, "coloured_nether_bricks");
 		// Charred Nether Bricks
-		generateBrickSet("charred_nether_brick", Blocks.NETHER_BRICKS, MapColor.COLOR_BLACK, 0, "coloured_nether_bricks");
+		PyriteBlocks.CHARRED_NETHER_BRICKS = generateBrickSet("charred_nether_brick", Blocks.NETHER_BRICKS, MapColor.COLOR_BLACK, 0, "coloured_nether_bricks");
 		// Vanilla Crafting Tables
 		generateVanillaCraftingTables();
 		// Modded Crafting Tables

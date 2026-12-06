@@ -14,11 +14,14 @@ import java.util.List;
 public class PyriteBlocks {
 
 
+
 	public static NaturalWoodSet AZALEA;
 	public static ItemLikeEntry<Block> ARMADILLO_BOX;
 	public static List<ItemLikeEntry<Block>> ARMADILLO_BOXES = new ArrayList<>();
+	public static BrickSet BLUE_NETHER_BRICKS;
 	public static ItemLikeEntry<Block> BROWN_MUSHROOM_STEM;
 	public static WoodSet BROWN_MUSHROOM_WOOD;
+	public static BrickSet CHARRED_NETHER_BRICKS;
 	public static List<BrickSet> COBBLESTONE_BRICKS;
 	public static List<BrickSet> COBBLED_DEEPSLATE_BRICKS;
 	public static ItemLikeEntry<Block> COPPER_TORCH_LEVER;

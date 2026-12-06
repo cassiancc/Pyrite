@@ -9,8 +9,8 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "DDD",
-    "DDD"
+    "DD",
+    "DD"
   ],
   "key": {
     "D":  "pyrite:cut_iron"

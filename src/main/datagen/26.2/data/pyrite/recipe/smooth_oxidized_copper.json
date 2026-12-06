@@ -7,15 +7,10 @@
       ]
     }
   ],
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "#": "minecraft:oxidized_copper"
-  },
-  "pattern": [
-    "##",
-    "##"
-  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.1,
+  "ingredient": "minecraft:oxidized_copper",
   "result": {
     "id": "pyrite:smooth_oxidized_copper"
   }

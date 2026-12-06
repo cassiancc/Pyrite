@@ -94,7 +94,14 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.define('#', Items.MAGMA_BLOCK)
 						.unlockedBy(getHasName(Items.MAGMA_BLOCK), has(Items.MAGMA_BLOCK))
 						.save(configuredOutput("glowing_obsidian"));
-				smeltingResultFromBase(getItem("charred_nether_bricks"), Items.NETHER_BRICKS, "charred_nether_bricks");
+				shaped(RecipeCategory.DECORATIONS, getItem("charred_nether_bricks"))
+						.pattern("X#")
+						.pattern("#X")
+						.define('X', Items.FIRE_CHARGE)
+						.define('#', Items.NETHER_BRICK)
+						.unlockedBy(getHasName(Items.NETHER_BRICK), has(Items.NETHER_BRICK))
+						.save(configuredOutput("charred_nether_bricks"));
+
 
 				shaped(RecipeCategory.DECORATIONS, getItem("blue_nether_bricks"))
 						.pattern("X#")
@@ -253,7 +260,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					var smoothBlock = resourceBlockSet.smoothBlocks().block();
 					if (!smoothBlock.isVanilla()) {
 						// smooth
-						twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, smoothBlock, baseBlock, requiredOptions);
+						smeltingResultFromBase(smoothBlock, baseBlock, requiredOptions);
 						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, smoothBlock, baseBlock, 8, requiredOptions);
 						// smooth slab
 						ItemLikeEntry<Block> slab = resourceBlockSet.smoothBlocks().slab();
@@ -315,8 +322,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					if (!bars.isVanilla()) {
 						shaped(RecipeCategory.DECORATIONS, bars, 32)
 								.define('C', cutBlock)
-								.pattern("CCC")
-								.pattern("CCC")
+								.pattern("CC")
+								.pattern("CC")
 								.unlockedBy(getHasName(cutBlock), has(cutBlock)).save(configuredOutput(requiredOptions));
 					};
 				}
@@ -462,11 +469,15 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				}
 			}
 
-			private void smeltingResultFromBase(Item result, Item base, String... requiredOptions) {
+			private void smeltingResultFromBase(ItemLike result, ItemLike base, List<String> requiredOptions) {
 				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
 			}
 
-			private void stoneStonecuttingShortcut(String name, Item bricks, Item stone) {
+			private void smeltingResultFromBase(ItemLike result, ItemLike base, String... requiredOptions) {
+				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
+			}
+
+			private void stoneStonecuttingShortcut(String name, ItemLike bricks, Item stone) {
 				var options = List.of(name+"_bricks");
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, bricks, stone, options);
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, getItem(name +"_brick_stairs"), stone, options);

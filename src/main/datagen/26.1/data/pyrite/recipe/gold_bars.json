@@ -13,8 +13,8 @@
     "C": "pyrite:cut_gold"
   },
   "pattern": [
-    "CCC",
-    "CCC"
+    "C",
+    "C"
   ],
   "result": {
     "count": 32,

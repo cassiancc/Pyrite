@@ -7,15 +7,10 @@
       ]
     }
   ],
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "#": "minecraft:diamond_block"
-  },
-  "pattern": [
-    "##",
-    "##"
-  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.1,
+  "ingredient": "minecraft:diamond_block",
   "result": {
     "id": "pyrite:smooth_diamond"
   }

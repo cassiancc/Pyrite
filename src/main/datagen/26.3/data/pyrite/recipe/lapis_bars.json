@@ -12,8 +12,8 @@
     "C": "pyrite:cut_lapis"
   },
   "pattern": [
-    "CCC",
-    "CCC"
+    "C",
+    "C"
   ],
   "result": {
     "count": 32,
