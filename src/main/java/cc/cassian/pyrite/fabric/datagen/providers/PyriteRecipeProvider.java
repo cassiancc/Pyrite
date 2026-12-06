@@ -231,7 +231,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					var requiredOptions = getRequiredOptions(Pyrite.of(id));
 					Block baseBlock = resourceBlockSet.block();
 					var cutBlock = resourceBlockSet.cutBlocks().block();
-					if (!cutBlock.isVanilla()) { // copper
+					if (!cutBlock.isVanilla()) {
 						// cut
 						cut(RecipeCategory.BUILDING_BLOCKS, cutBlock, baseBlock, requiredOptions);
 						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, cutBlock, baseBlock, 4, requiredOptions);
@@ -319,7 +319,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						pressurePlateBuilder(RecipeCategory.REDSTONE, pressurePlate, Ingredient.of(baseBlock)).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(requiredOptions));
 					};
 					var bars = resourceBlockSet.bars();
-					if (!bars.isVanilla()) {
+					System.out.println(resourceBlockSet.bars());
+					if (!bars.asItem().equals(Items.IRON_BARS) && !bars.getPath().equals("copper_bars")) {
 						shaped(RecipeCategory.DECORATIONS, bars, 32)
 								.define('C', cutBlock)
 								.pattern("CC")

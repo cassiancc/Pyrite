@@ -794,6 +794,8 @@ public class BlockCreator {
                 bars = createPyriteBlock("%s_bars".formatted(blockID),"bars", block, blockID);
                 door = createPyriteBlock("%s_door".formatted(blockID),"door", block, set, blockID);
                 trapdoor = createPyriteBlock("%s_trapdoor".formatted(blockID),"trapdoor", block, set, blockID);
+            } else {
+                bars = Pyrite.entryOf(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(blockID.replace("_block", "") + "_bars")));
             }
             //Create Plates for those that don't already exist (Iron and Gold)
             if (!blockID.equals("gold")) {

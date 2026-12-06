@@ -13,8 +13,8 @@
     "C": "pyrite:cut_amethyst"
   },
   "pattern": [
-    "C",
-    "C"
+    "CC",
+    "CC"
   ],
   "result": {
     "count": 32,

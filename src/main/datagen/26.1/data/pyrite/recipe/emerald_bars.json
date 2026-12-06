@@ -13,8 +13,8 @@
     "C": "pyrite:cut_emerald"
   },
   "pattern": [
-    "C",
-    "C"
+    "CC",
+    "CC"
   ],
   "result": {
     "count": 32,
