@@ -115,7 +115,7 @@ fabricApi {
 }
 
 //sourceSets.main {
-//    resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
+//    resources.srcDir(rootProject.file("src/main/versioned/${minecraft}"))
 //}
 
 dependencies {
