@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "armadillo_box"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "armadillo_box",
+  "ingredients": [
+    {
+      "tag": "c:dyes/pink"
+    },
+    {
+      "tag": "pyrite:armadillo_boxes"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "pyrite:pink_armadillo_box"
+  }
+}

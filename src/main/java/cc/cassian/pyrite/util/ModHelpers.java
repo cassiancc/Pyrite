@@ -12,11 +12,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 //? if >1.21.8
-import net.minecraft.core.particles.PowerParticleOption;
+//import net.minecraft.core.particles.PowerParticleOption;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -55,7 +55,7 @@ public class ModHelpers {
     public static final ArrayList<Block> GRASS_BLOCKS = new ArrayList<>();
     public static final LinkedHashMultimap<Supplier<BlockEntityType<?>>, Block> SUPPORTED_BLOCKS = LinkedHashMultimap.create();
 
-    public static List<String> getRequiredOptions(Identifier itemId) {
+    public static List<String> getRequiredOptions(ResourceLocation itemId) {
         List<String> requiredOptions = new ArrayList<>();
         String path = itemId.getPath();
         // wood types
@@ -200,7 +200,7 @@ public class ModHelpers {
         return true;
     }
 
-    public static boolean enabled(Identifier itemId) {
+    public static boolean enabled(ResourceLocation itemId) {
         return enabled(getRequiredOptions(itemId));
     }
 
@@ -227,8 +227,8 @@ public class ModHelpers {
     public static BlockBehaviour.Properties flowerPotProperties(ResourceKey<Block> blockResourceKey) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT)
                 //? if >1.21.4 {
-                .setId(blockResourceKey)
-                //?}
+                /*.setId(blockResourceKey)
+                *///?}
                 ;
     }
 
@@ -241,11 +241,11 @@ public class ModHelpers {
     }
 
     public static Item.Properties newItemSettings(String id) {
-        return new Item.Properties().setId(registryKeyItem(id));
+        return new Item.Properties();
     }
 
     public static Item.Properties newBlockItemSettings(String id) {
-        return newItemSettings(id).useBlockDescriptionPrefix();
+        return newItemSettings(id);
     }
 
     public static Block getBlock(String id) {
@@ -256,22 +256,22 @@ public class ModHelpers {
         return getItemLikeEntry(of(id));
     }
 
-    public static ItemLikeEntry<Block> getItemLikeEntry(Identifier id) {
+    public static ItemLikeEntry<Block> getItemLikeEntry(ResourceLocation id) {
         return new ItemLikeEntry<>(id, getBlock(id));
     }
 
     public static ItemLikeEntry<Block> getBlockOrVanilla(String id) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Pyrite.of(id));
-        if (BuiltInRegistries.BLOCK.get(key).isPresent()) {
-            return Pyrite.entryOf(id, BuiltInRegistries.BLOCK.getValue(key));
+        if (BuiltInRegistries.BLOCK.getOptional(key).isPresent()) {
+            return Pyrite.entryOf(id, BuiltInRegistries.BLOCK.get(key));
         } else {
-            Identifier location = Identifier.withDefaultNamespace(id);
-            return new ItemLikeEntry<>(location, BuiltInRegistries.BLOCK.getValue(ResourceKey.create(Registries.BLOCK, location)));
+            ResourceLocation location = ResourceLocation.withDefaultNamespace(id);
+            return new ItemLikeEntry<>(location, BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, location)));
         }
     }
 
-    public static Block getBlock(Identifier id) {
-        return BuiltInRegistries.BLOCK.getValue(id);
+    public static Block getBlock(ResourceLocation id) {
+        return BuiltInRegistries.BLOCK.get(id);
     }
 
 
@@ -299,7 +299,7 @@ public class ModHelpers {
 
     public static ParticleOptions getTorchParticle(String dye) {
         return switch (dye) {
-            case "dragon" -> PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1);
+            case "dragon" -> ParticleTypes.DRAGON_BREATH;
             case "glow" -> ParticleTypes.GLOW;
             case "star" -> ParticleTypes.ENCHANT;
             default -> ParticleTypes.SMOKE;
@@ -381,8 +381,8 @@ public class ModHelpers {
 
     public static InteractionResult updateTorchColour(ItemStack stack, BlockState state, Player player, Level world, BlockPos pos) {
         if (stack.is(PyriteItemTags.DYES)) {
-            Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            Block dyedTorch = getBlock(Identifier.fromNamespaceAndPath(MOD_ID, id.getPath().replace("dye", "torch")));
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            Block dyedTorch = getBlock(ResourceLocation.fromNamespaceAndPath(MOD_ID, id.getPath().replace("dye", "torch")));
             if (state.is(Blocks.TORCH)) {
                 world.setBlockAndUpdate(pos, dyedTorch.withPropertiesOf(state));
                 stack.consume(1, player);
@@ -408,7 +408,7 @@ public class ModHelpers {
     public static void addSupportedBlock(BlockEntityType<?> be, Block block) {
         SUPPORTED_BLOCKS.put(()->be, block);
         //? fabric
-        be.addValidBlock(block);
+        be.addSupportedBlock(block);
     }
 
 	public static boolean generateChests() {

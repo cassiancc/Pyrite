@@ -1,8 +1,8 @@
 package cc.cassian.pyrite.fabric.datagen;
 
 import cc.cassian.pyrite.Pyrite;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.data.models.model.ModelTemplate;
+import net.minecraft.data.models.model.TextureSlot;
 
 import java.util.Optional;
 

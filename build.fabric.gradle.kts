@@ -1,7 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-    id("net.fabricmc.fabric-loom")
+    id("net.fabricmc.fabric-loom-remap")
     id("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
     id("maven-publish")
@@ -56,6 +56,7 @@ repositories {
         url = uri("https://maven.terraformersmc.com/releases/")
         content {
             includeGroupAndSubgroups("com.terraformersmc")
+            includeGroupAndSubgroups("dev.emi")
         }
     }
     maven {
@@ -103,6 +104,19 @@ repositories {
         }
     }
     flatDir { dirs(file("$rootDir/libs")) }
+    maven {
+        name = "Parchment Mappings"
+        url = uri("https://maven.parchmentmc.org")
+        content {
+            includeGroupAndSubgroups("org.parchmentmc")
+        }
+    }
+    maven( "https://jitpack.io/") {
+        content {
+            includeGroup("com.github.Chocohead")
+            name = "Jitpack (Fabric ASM)"
+        }
+    }
 }
 
 
@@ -120,47 +134,54 @@ fabricApi {
 
 dependencies {
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
-    implementation("net.fabricmc:fabric-loader:${property("deps.fabric-loader")}")
+    mappings(loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${property("deps.parchment")}@zip")
+    })
+    modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric-loader")}")
 
-    implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
-    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
+    modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
-    compileOnly("maven.local:columns:1.12.0")
+    modCompileOnly("maven.modrinth:columns:${property("deps.columns")}")
 
     // YACL
     if (hasProperty("deps.yacl")) {
-        compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-        localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
+        modCompileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
+        modLocalRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
     } else {
-        compileOnly("dev.isxander:yet-another-config-lib:3.7.1+1.21.6-neoforge") {
+        modCompileOnly("dev.isxander:yet-another-config-lib:3.7.1+1.21.6-neoforge") {
             isTransitive = false
         }
     }
     // Mod Menu
     if (hasProperty("deps.modmenu")) {
-        compileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
-        runtimeOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
+        modCompileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
+        modRuntimeOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
     } else {
-        compileOnly("com.terraformersmc:modmenu:18.0.0-alpha.8")
+        modCompileOnly("com.terraformersmc:modmenu:18.0.0-alpha.8")
     }
 
-    compileOnly("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
+    modCompileOnly("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
-    localRuntime("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
+    modLocalRuntime("vectorwing:FarmersDelight:${property("deps.fd")}+refabricated") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
+    modCompileOnly("dev.emi:emi-fabric:${property("deps.emi")}+${property("deps.minecraft")}:api")
+    modLocalRuntime("dev.emi:emi-fabric:${property("deps.emi")}+${property("deps.minecraft")}")
 
-    implementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}") {
-        isTransitive = false
-    }
-    compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}") {
+    modCompileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}-Fabric") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
-    compileOnly("maven.modrinth:quad:${property("deps.quad")}")
+    modCompileOnly("maven.modrinth:quad:${property("deps.quad")}-Fabric")
+    modImplementation("maven.modrinth:vanillabackport:pdLJZwZ1")
+    modImplementation("maven.modrinth:i6fiqm5y:UBpoaJQa")
+    modCompileOnly("maven.modrinth:totally-lit:${property("deps.totally_lit")}")
+    implementation("org.jspecify:jspecify:1.0.0")
 
 
 }
@@ -173,7 +194,7 @@ configurations.all {
 
 stonecutter {
     replacements.string {
-        direction = eval(current.version, ">1.21")
+        direction = eval(current.version, ">1.21.2")
         replace("ResourceLocation", "Identifier")
     }
     replacements.string {
@@ -202,8 +223,8 @@ loom.runs.named("server") {
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 val additionalVersionsStr = findProperty("publish.additionalVersions") as String?

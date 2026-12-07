@@ -10,7 +10,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -61,10 +60,11 @@ public class SwitchableGlass extends TransparentBlock {
         return state.getValue(DISTANCE) < SIGNAL_DECAY_DISTANCE;
     }
 
-    protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos, final Direction directionToNeighbour, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random) {
-        int distanceFromNeighbor = getDistanceAt(level, pos, neighbourState) + 1;
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        int distanceFromNeighbor = getDistanceAt(level, pos, neighborState) + 1;
         if (distanceFromNeighbor != 1 || state.getValue(DISTANCE) != distanceFromNeighbor) {
-            ticks.scheduleTick(pos, this, TICK_DELAY);
+            level.scheduleTick(pos, this, TICK_DELAY);
         }
 
         return state;

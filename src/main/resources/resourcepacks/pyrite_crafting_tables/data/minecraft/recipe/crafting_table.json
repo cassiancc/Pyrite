@@ -5,7 +5,9 @@
     "DD"
   ],
   "key": {
-   "D": "minecraft:oak_planks"
+   "D": {
+     "item": "minecraft:oak_planks"
+   }
   },
   "result": {
     "id": "minecraft:crafting_table",

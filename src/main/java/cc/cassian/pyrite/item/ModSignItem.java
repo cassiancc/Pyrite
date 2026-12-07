@@ -15,7 +15,7 @@ public class ModSignItem extends SignItem {
 	}
 	*///?} else {
 	public ModSignItem(Block newBlock, WallSignBlock wallSign, Properties properties) {
-		super(newBlock, wallSign, properties);
+		super(properties, newBlock, wallSign);
 	}
 	//?}
 }

@@ -3,14 +3,14 @@ package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.condition.PyriteResourceConditions;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
 
@@ -20,9 +20,9 @@ import java.util.concurrent.CompletableFuture;
 import static cc.cassian.pyrite.util.ModHelpers.getRequiredOptions;
 
 @SuppressWarnings("all")
-public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
+public class PyriteLootTableProvider extends FabricBlockLootTableProvider {
 
-	public PyriteLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+	public PyriteLootTableProvider(FabricDataOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(packOutput, registriesFuture);
 	}
 
@@ -30,9 +30,9 @@ public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
 	public void generate() {
 		BuiltInRegistries.BLOCK.entrySet().forEach(ItemLikeEntry -> {
 			var key = ItemLikeEntry.getKey();
-			if (key.identifier().getNamespace().equals(Pyrite.MOD_ID)) {
+			if (key.asphodel$identifier().getNamespace().equals(Pyrite.MOD_ID)) {
 				var value = ItemLikeEntry.getValue();
-				Identifier id = ItemLikeEntry.getKey().identifier();
+				ResourceLocation id = ItemLikeEntry.getKey().asphodel$identifier();
 				String name = id.getPath();
 				try {
 					switch (value.getClass().getSimpleName()) {
@@ -46,7 +46,7 @@ public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
 							configuredOutput(id).add(value, (b) -> this.createShulkerBoxDrop(b));
 							break;
 						case "ModPane": {
-							if (key.identifier().toString().contains("pane")) dropWhenSilkTouch(value);
+							if (key.asphodel$identifier().toString().contains("pane")) dropWhenSilkTouch(value);
 							else configuredOutput(id).dropSelf(value);
 						} break;
 						case "ModSlab", "WeatheringCopperSlabBlock": add(value, configuredOutput(id).createSlabItemTable(value)); break;
@@ -66,7 +66,7 @@ public class PyriteLootTableProvider extends FabricBlockLootSubProvider {
 		});
 	}
 
-	private BlockLootSubProvider configuredOutput(Identifier id) {
+	private BlockLootSubProvider configuredOutput(ResourceLocation id) {
 		List<String> requiredOptions = getRequiredOptions(id);
 		BlockLootSubProvider blockLootSubProvider = configuredOutput(requiredOptions);
 		return blockLootSubProvider.withConditions(ResourceConditions.registryContains(ResourceKey.create(Registries.BLOCK, id.withPath(p->p.replace("wall_sign", "sign")))));

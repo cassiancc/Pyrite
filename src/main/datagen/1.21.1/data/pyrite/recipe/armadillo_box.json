@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "armadillo_box"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:bundle"
+    },
+    "-": {
+      "item": "minecraft:armadillo_scute"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "-I-",
+    "I#I",
+    "---"
+  ],
+  "result": {
+    "count": 1,
+    "id": "pyrite:armadillo_box"
+  }
+}

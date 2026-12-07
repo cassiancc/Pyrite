@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#c:dyes/dragon",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/poisonous",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/rose",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/honey",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/glow",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/star",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/nostalgia",
+      "required": false
+    }
+  ]
+}

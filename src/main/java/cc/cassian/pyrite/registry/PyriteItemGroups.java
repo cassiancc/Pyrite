@@ -94,7 +94,7 @@ public class PyriteItemGroups {
     public static final LinkedHashMap<Block, ItemLikeEntry<Block>> COLORED_BLOCKS = new LinkedHashMap<>();
     public static final LinkedHashMap<Block, ItemLikeEntry<Block>> NATURAL = new LinkedHashMap<>();
     private static Block get(String id) {
-        return BuiltInRegistries.BLOCK.getValue(Pyrite.of(id));
+        return BuiltInRegistries.BLOCK.get(Pyrite.of(id));
     };
 
 
@@ -198,7 +198,7 @@ public class PyriteItemGroups {
                 addAfter(VanillaConstants.PINK_DYE, getItemCollectionList(DYES), event);
             });
             EVENTS.modifyCreativeTabs(CreativeModeTabs.TOOLS_AND_UTILITIES, event-> {
-                addAfter(Items.PALE_OAK_CHEST_BOAT, getItemCollectionList(BOATS), event);
+                addAfter(Items.CHERRY_CHEST_BOAT, getItemCollectionList(BOATS), event);
                 addAfter(Items.SHULKER_BOX, ARMADILLO_BOX, event);
             });
         }
@@ -411,7 +411,7 @@ public class PyriteItemGroups {
 
     public static void addItemGroup(String id, String icon, ArrayList<ItemLikeEntry<Block>> blocks) {
         var group = CreativeTabEvent.builder()
-                .icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Pyrite.of(icon))))
+                .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(Pyrite.of(icon))))
                 .title(Component.translatable("itemGroup.pyrite." + id))
                 .displayItems((context, entries) -> {
                     for (ItemLikeEntry<?> block : blocks) {

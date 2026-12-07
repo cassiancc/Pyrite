@@ -6,15 +6,14 @@ import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.util.ModHelpers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -27,23 +26,17 @@ public class PyriteClient implements ClientRegisterEvent {
 
 	public ClientEventDispatcher EVENTS = new ClientEventDispatcher(Pyrite.MOD_ID);
 
-	public static List<BlockTintSource> registerColor() {
-		return Collections.singletonList(new BlockTintSource() {
-			public int color(final BlockState state) {
-				return GrassColor.getDefaultColor();
-			}
 
-			public int colorInWorld(final BlockState state, final BlockAndTintGetter level, final BlockPos pos) {
-				return BiomeColors.getAverageGrassColor(level, pos);
-			}
-
-			public int colorAsTerrainParticle(final BlockState state, final BlockAndTintGetter level, final BlockPos pos) {
-				return GrassColor.getDefaultColor();
-			}
-		});
+	public static int registerColor(BlockState state, BlockAndTintGetter view, BlockPos pos, int tintIndex) {
+		if (view == null  || pos == null) return 9551193;
+		return BiomeColors.getAverageGrassColor(view, pos);
 	}
 
-	private static void addRequiredOptions(List<Component> lines, Identifier id) {
+	public static int registerColor(ItemStack stack, int i) {
+		return 9551193;
+	}
+
+	private static void addRequiredOptions(List<Component> lines, ResourceLocation id) {
 		for (String requiredOption : ModHelpers.getRequiredOptions(id)) {
 			var color = ModHelpers.enabled(List.of(requiredOption)) ? ChatFormatting.GREEN : ChatFormatting.RED;
 			lines.add(Component.literal("  - " + requiredOption).withStyle(color));
@@ -55,7 +48,7 @@ public class PyriteClient implements ClientRegisterEvent {
 		EVENTS.modifyItemTooltip(tooltipAccess -> {
 			var stack = tooltipAccess.stack();
 			var lines = tooltipAccess.lines();
-			Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+			ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
 			if ((Pyrite.CONFIG.disabledContentTooltip || Pyrite.CONFIG.enabledContentTooltip) && id.getNamespace().equals(MOD_ID)) {
 				boolean enabled = ModHelpers.enabled(id);
 				if (enabled && Pyrite.CONFIG.enabledContentTooltip) {

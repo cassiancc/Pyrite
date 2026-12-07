@@ -3,7 +3,7 @@ package cc.cassian.pyrite.util;
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -90,12 +90,12 @@ public class VanillaConstants {
 	};
 
 	private static ItemLikeEntry<Block> vanillaBlock(String name) {
-		Identifier id = Identifier.withDefaultNamespace(name);
-		return new ItemLikeEntry<>(id, BuiltInRegistries.BLOCK.getValue(id));
+		ResourceLocation id = ResourceLocation.withDefaultNamespace(name);
+		return new ItemLikeEntry<>(id, BuiltInRegistries.BLOCK.get(id));
 	}
 
 	private static ItemLikeEntry<Item> vanillaItem(String name) {
-		Identifier key = Identifier.withDefaultNamespace(name);
-		return new ItemLikeEntry<>(key, BuiltInRegistries.ITEM.getValue(key));
+		ResourceLocation key = ResourceLocation.withDefaultNamespace(name);
+		return new ItemLikeEntry<>(key, BuiltInRegistries.ITEM.get(key));
 	}
 }

@@ -13,23 +13,22 @@ import cc.cassian.pyrite.registry.PyriteBlocks;
 import cc.cassian.pyrite.util.sets.*;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
+import com.blackgear.vanillabackport.common.registries.items.ModItems;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
-//~ if >26.1 'criterion' -> 'triggers' {
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.criterion.PlayerTrigger;
-//~}
-//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
+import net.minecraft.advancements.critereon.PlayerTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import cc.cassian.asphodel.tags.BlockItemTagId;
-//~}
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 //? if >26.1 {
 /*import net.minecraft.tags.BlockItemTags;
@@ -54,27 +53,22 @@ import java.util.stream.Stream;
 import static cc.cassian.pyrite.fabric.FabricPlatformImpl.WAXABLES;
 import static cc.cassian.pyrite.util.ModHelpers.getRequiredOptions;
 import static cc.cassian.pyrite.registry.BlockCreator.*;
+import static net.minecraft.data.recipes.ShapedRecipeBuilder.shaped;
+import static net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless;
 
 @SuppressWarnings("all")
 public class PyriteRecipeProvider extends FabricRecipeProvider {
 
 
-	public PyriteRecipeProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+	public PyriteRecipeProvider(FabricDataOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(packOutput, registriesFuture);
 	}
 
-	//? if >26.2 {
-	/*@Override
-	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-		return new RecipeProvider(recipes, advancements) {
-	*///?} else {
-
+	RecipeOutput output;
+	
 	@Override
-	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-		return new RecipeProvider(registries, output) {
-	//?}
-			@Override
-			public void buildRecipes() {
+	public void buildRecipes(RecipeOutput output) {
+		this.output = output;
 				// one-off recipes
 				fenceGate(getItem("nether_brick_fence_gate"), Ingredient.of(Items.NETHER_BRICKS), Ingredient.of(Items.NETHER_BRICK), (List.of("nether_brick_fence_gate")));
 
@@ -115,8 +109,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				for (int i = 0; i < PyriteBlocks.ARMADILLO_BOXES.size(); i++) {
 					var box =  PyriteBlocks.ARMADILLO_BOXES.get(i);
 					if (i == 0) {
-						this.shaped(RecipeCategory.DECORATIONS, box)
-								.define('#', ItemTags.BUNDLES)
+						shaped(RecipeCategory.DECORATIONS, box)
+								.define('#', Items.BUNDLE)
 								.define('-', Items.ARMADILLO_SCUTE)
 								.define('I', ConventionalItemTags.IRON_INGOTS)
 								.pattern("-I-")
@@ -184,7 +178,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				}
 
 				for (Block wall : ModLists.VANILLA_WALLS) {
-					Identifier wallId = wall.properties().blockId().identifier();
+					ResourceLocation wallId = wall.asphodel$identifier();
 					Item wallGate = getItem(Pyrite.of(wallId.getPath()+"_gate"));
 					Item base = getItem(wallId.withPath(block -> block.replace("_wall", "").replace("brick", "bricks").replace("tile", "tiles")));
 					wallGate(wallGate, base, wall, List.of("wall_gates"));
@@ -194,7 +188,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				for (String name : List.of(
 						"cobblestone", "cobbled_deepslate", "smooth_stone", "andesite", "diorite", "calcite", "granite", "sandstone", "red_sandstone"
 				)) {
-					Item base = getItem(Identifier.withDefaultNamespace(name));
+					Item base = getItem(ResourceLocation.withDefaultNamespace(name));
 					Item bricks = getItem(name + "_bricks");
 					List<String> options = List.of(name + "_bricks");
 					if (!name.contains("sandstone")) {
@@ -284,7 +278,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, smoothWallGate, smoothBlock, 1, requiredOptions);
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, smoothWallGate, baseBlock, 4, requiredOptions);
 					var brickBlockId = "%s_brick".formatted(id.replace("_block", ""));
-					registries.get(ResourceKey.create(Registries.ITEM, Pyrite.of(brickBlockId + "s"))).map(Holder.Reference::value).ifPresent((brickBlock) -> {
+					BuiltInRegistries.ITEM.getHolder(ResourceKey.create(Registries.ITEM, Pyrite.of(brickBlockId + "s"))).map(Holder.Reference::value).ifPresent((brickBlock) -> {
 						// brick
 						twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, brickBlock, cutBlock, 4, requiredOptions);
 						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, brickBlock, baseBlock, 8, requiredOptions);
@@ -346,9 +340,9 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					if (ModLists.PYRITE_DYES.contains(dye)) {
 						requiredOptions.add("oddities");
 					}
-					Identifier torchId = Pyrite.of(dye + "_torch");
+					ResourceLocation torchId = Pyrite.of(dye + "_torch");
 					shapeless(RecipeCategory.DECORATIONS, getItem(torchId)).group("torch").requires(dyeTag).requires(Items.TORCH).unlockedBy(getItemName(Items.TORCH), has(Items.TORCH)).save(configuredOutput(requiredOptions, "torches"));
-					Identifier torchLeverId = Pyrite.of(dye + "_torch_lever");
+					ResourceLocation torchLeverId = Pyrite.of(dye + "_torch_lever");
 					shapeless(RecipeCategory.REDSTONE, getItem(torchLeverId)).group("torch_lever").requires(getItem(torchId)).requires(Items.LEVER).unlockedBy(getItemName(Items.TORCH), has(Items.TORCH)).save(configuredOutput(requiredOptions, "torch_levers", "torches"));
 					// wool
 					//? if <26.3 {
@@ -403,7 +397,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				shapeless(RecipeCategory.REDSTONE, getItem(Pyrite.of("torch_lever"))).group("torch_lever").requires(Items.TORCH).requires(Items.LEVER).unlockedBy(getItemName(Items.TORCH), has(Items.TORCH)).save(configuredOutput(List.of("torch_levers")));
 				shapeless(RecipeCategory.REDSTONE, getItem(Pyrite.of("redstone_torch_lever"))).group("torch_lever").requires(Items.REDSTONE_TORCH).requires(Items.LEVER).unlockedBy(getItemName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH)).save(configuredOutput(List.of("torch_levers")));
 				shapeless(RecipeCategory.REDSTONE, getItem(Pyrite.of("soul_torch_lever"))).group("torch_lever").requires(Items.SOUL_TORCH).requires(Items.LEVER).unlockedBy(getItemName(Items.SOUL_TORCH), has(Items.SOUL_TORCH)).save(configuredOutput(List.of("torch_levers")));
-				shapeless(RecipeCategory.REDSTONE, getItem(Pyrite.of("copper_torch_lever"))).group("torch_lever").requires(Items.COPPER_TORCH).requires(Items.LEVER).unlockedBy(getItemName(Items.COPPER_TORCH), has(Items.COPPER_TORCH)).save(configuredOutput(List.of("torch_levers")));
+				shapeless(RecipeCategory.REDSTONE, getItem(Pyrite.of("copper_torch_lever"))).group("torch_lever").requires(ModBlocks.COPPER_TORCH.getFirst().get()).requires(Items.LEVER).unlockedBy(getItemName(ModBlocks.COPPER_TORCH.getFirst().get()), has(ModBlocks.COPPER_TORCH.getFirst().get())).save(configuredOutput(List.of("torch_levers")));
 				// framed glass
 				shaped(RecipeCategory.BUILDING_BLOCKS, baseFramedGlass)
 						.group("framed_glass")
@@ -427,7 +421,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.save(configuredOutput(List.of("lamps")));
 
 				for (ItemLikeEntry<Block> entry : BlockCreator.BLOCKS) {
-					Identifier blockId = entry.id();
+					ResourceLocation blockId = entry.id();
 					List<String> requiredOptions = getRequiredOptions(blockId);
 					if (entry.value() instanceof ModCraftingTable) {
 						Item planks = getItemOrVanilla(blockId.withPath(p -> p.replace("crafting_table", "planks")));
@@ -461,7 +455,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 									.pattern("#X#")
 									.pattern("###")
 									.group("planks")
-									.unlockedBy("has_base", has(getItem(Identifier.withDefaultNamespace("oak_planks"))))
+									.unlockedBy("has_base", has(getItem(ResourceLocation.withDefaultNamespace("oak_planks"))))
 									.save(configuredOutput(requiredOptions));
 						}
 					} else if (entry.id().getPath().contains("_wood")) {
@@ -471,11 +465,11 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			}
 
 			private void smeltingResultFromBase(ItemLike result, ItemLike base, List<String> requiredOptions) {
-				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
+				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
 			}
 
 			private void smeltingResultFromBase(ItemLike result, ItemLike base, String... requiredOptions) {
-				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
+				SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, result, 0.1F, 200).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
 			}
 
 			private void stoneStonecuttingShortcut(String name, ItemLike bricks, Item stone) {
@@ -520,13 +514,13 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					}
 
 					if (dyedItem != Items.AIR)
-						shapeless(category, (ItemLike)dyedItem).requires(dye).requires(Ingredient.of(sourceItems)).group(groupName).unlockedBy("has_needed_dye", has(dye)).save(configuredOutput(requiredOptions), "dye_" + getItemName(dyedItem));
+						shapeless(category, (ItemLike)dyedItem).requires(dye).requires(Ingredient.of(sourceItems.toList().toArray(new Item[0]))).group(groupName).unlockedBy("has_needed_dye", has(dye)).save(configuredOutput(requiredOptions), "dye_" + getItemName(dyedItem));
 				}
 
 			}
 
 			private Optional<Item> getOptionalItem(String doorId) {
-                return registries.get(ResourceKey.create(Registries.ITEM, Pyrite.of(doorId))).map(Holder::value);
+                return BuiltInRegistries.ITEM.getHolder(ResourceKey.create(Registries.ITEM, Pyrite.of(doorId))).map(Holder::value);
             }
 
 			public void carpet(final ItemLike result, final ItemLike sourceItem, List<String> requiredOptions) {
@@ -593,7 +587,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			}
 
 			/// @return `c:dyes/${path}`
-			private Ingredient getDyeTag(Identifier path) {
+			private Ingredient getDyeTag(ResourceLocation path) {
                 return ingredientOf(CommonUtils.itemTag("c", "dyes/"+path.getPath()));
             }
 
@@ -610,7 +604,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			}
 
 			private Ingredient ingredientOf(TagKey<Item> planks) {
-                return Ingredient.of(registries.getOrThrow(planks));
+                return Ingredient.of(planks);
             }
 
 			public void coloredBaseBlockFromBaseBlockAndDye(final ItemLike result, final Ingredient dye, ItemLike baseBlock, List<String> requiredOptions, String group) {
@@ -621,7 +615,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.pattern("#X#")
 						.pattern("###")
 						.group(group)
-						.unlockedBy("has_base", has(getItem(Identifier.withDefaultNamespace("oak_planks"))))
+						.unlockedBy("has_base", has(getItem(ResourceLocation.withDefaultNamespace("oak_planks"))))
 						.save(configuredOutput(requiredOptions));
 			}
 
@@ -635,25 +629,29 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.save(configuredOutput(requiredOptions));
 			}
 
+			private RecipeBuilder bricksBuilder(final RecipeCategory category, final ItemLike result, final Ingredient base) {
+				return shaped(category, result, 4).define('#', base).pattern("##").pattern("##");
+			}
 
-			private Item getItem(Identifier id) {
-                return registries.getOrThrow(ResourceKey.create(Registries.ITEM, id)).value();
+
+			private Item getItem(ResourceLocation id) {
+                return BuiltInRegistries.ITEM.getHolderOrThrow(ResourceKey.create(Registries.ITEM, id)).value();
             }
 
 			private Item getItem(String id) {
-				return registries.getOrThrow(ResourceKey.create(Registries.ITEM, Pyrite.of(id))).value();
+				return BuiltInRegistries.ITEM.getHolderOrThrow(ResourceKey.create(Registries.ITEM, Pyrite.of(id))).value();
 			}
 
 			private Item getItemOrVanilla(String id) {
 				ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Pyrite.of(id));
-				if (registries.get(key).isPresent()) {
-					return registries.getOrThrow(key).value();
+				if (BuiltInRegistries.ITEM.getHolder(key).isPresent()) {
+					return BuiltInRegistries.ITEM.getHolderOrThrow(key).value();
 				} else {
-					return registries.getOrThrow(ResourceKey.create(Registries.ITEM, Identifier.withDefaultNamespace(id))).value();
+					return BuiltInRegistries.ITEM.getHolderOrThrow(ResourceKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace(id))).value();
 				}
 			}
 
-			private Item getItemOrVanilla(Identifier id) {
+			private Item getItemOrVanilla(ResourceLocation id) {
 				return getItemOrVanilla(id.getPath());
 			}
 
@@ -680,7 +678,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						.save(configuredOutput(requiredOptions));
 			}
 
-			private RecipeOutput configuredOutput(Identifier id) {
+			private RecipeOutput configuredOutput(ResourceLocation id) {
 				List<String> requiredOptions = getRequiredOptions(id);
 				return withConditions(configuredOutput(requiredOptions));
 			}
@@ -705,7 +703,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			}
 
 			public void hangingSign(final ItemLike result, final ItemLike planks, List<String> requiredOptions) {
-				shaped(RecipeCategory.DECORATIONS, result, 6).group("hanging_sign").define('#', planks).define('X', Items.IRON_CHAIN).pattern("X X").pattern("###").pattern("###").unlockedBy("has_stripped_logs", has(planks)).save(configuredOutput(requiredOptions));
+				shaped(RecipeCategory.DECORATIONS, result, 6).group("hanging_sign").define('#', planks).define('X', Items.CHAIN).pattern("X X").pattern("###").pattern("###").unlockedBy("has_stripped_logs", has(planks)).save(configuredOutput(requiredOptions));
 			}
 
 			public void twoByTwoPacker(final RecipeCategory category, final ItemLike result, final ItemLike ingredient, List<String> requiredOptions) {
@@ -734,8 +732,6 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 			public void cut(final RecipeCategory category, final ItemLike result, final ItemLike base, List<String> requiredOptions) {
 				cutBuilder(category, result, Ingredient.of(base)).unlockedBy(getHasName(base), has(base)).save(configuredOutput(requiredOptions));
 			}
-		};
-	}
 
 	@Override
 	public String getName() {

@@ -6,6 +6,7 @@ import cc.cassian.pyrite.util.ModHelpers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
 import org.jspecify.annotations.Nullable;
 
@@ -28,14 +29,8 @@ public record ConfigEnabledResourceCondition(List<String> options) implements Re
         return PyriteResourceConditions.CONFIG;
     }
 
-    //? if >=26.4 {
-    /*@Override
-    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
+    @Override
+    public boolean test(HolderLookup.@org.jetbrains.annotations.Nullable Provider provider) {
         return ModHelpers.enabled(options);
     }
-    *///?} else {
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
-        return ModHelpers.enabled(options);
-    }
-    //?}
 }

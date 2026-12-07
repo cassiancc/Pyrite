@@ -7,6 +7,7 @@ import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.asphodel.util.RegistryUtils;
 import cc.cassian.pyrite.blocks.ArmadilloBoxBlock;
+import cc.cassian.pyrite.compat.CopperAgeBackportCompat;
 import cc.cassian.pyrite.config.ModConfig;
 import cc.cassian.pyrite.registry.*;
 import cc.cassian.pyrite.util.ModHelpers;
@@ -16,7 +17,7 @@ import cc.cassian.pyrite.util.sets.ColoredSet;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -97,7 +98,7 @@ public class Pyrite {
 		PyriteBlocks.TORCH_LEVER = createTorchLever("torch_lever", Blocks.TORCH, ParticleTypes.FLAME);
 		PyriteBlocks.REDSTONE_TORCH_LEVER = createTorchLever("redstone_torch_lever", Blocks.SOUL_TORCH, DustParticleOptions.REDSTONE);
 		PyriteBlocks.SOUL_TORCH_LEVER = createTorchLever("soul_torch_lever", Blocks.SOUL_TORCH, ParticleTypes.SOUL_FIRE_FLAME);
-		PyriteBlocks.COPPER_TORCH_LEVER = createTorchLever("copper_torch_lever", Blocks.COPPER_TORCH, ParticleTypes.COPPER_FIRE_FLAME);
+		CopperAgeBackportCompat.registerTorch();
 		// Lamps
 		PyriteBlocks.LIT_REDSTONE_LAMP = createPyriteBlock("lit_redstone_lamp", "lamp", Blocks.REDSTONE_LAMP, 15, "functional");
 		PyriteBlocks.GLOWSTONE_LAMP = createPyriteBlock("glowstone_lamp","lamp", Blocks.GLOWSTONE, 15, "functional");
@@ -249,7 +250,7 @@ public class Pyrite {
 		PyriteItemGroups.buildContents();
 	}
 
-	public static Identifier of(String path) {
+	public static ResourceLocation of(String path) {
         return REGISTRAR.id(path);
     }
 

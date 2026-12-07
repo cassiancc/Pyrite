@@ -27,6 +27,18 @@ public class ArmadilloBoxMenu extends AbstractContainerMenu {
 		this.addStandardInventorySlots(inventory, 8, 84);
 	}
 
+	private void addStandardInventorySlots(Inventory playerInventory, int i, int i1) {
+		for(int k = 0; k < 3; ++k) {
+			for(int l = 0; l < 9; ++l) {
+				this.addSlot(new Slot(playerInventory, l + k * 9 + 9, 8 + l * 18, 84 + k * 18));
+			}
+		}
+
+		for(int k = 0; k < 9; ++k) {
+			this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 142));
+		}
+	}
+
 	protected void add3x3GridSlots(final Container container, final int left, final int top) {
 		for(int y = 0; y < 3; ++y) {
 			for(int x = 0; x < 3; ++x) {

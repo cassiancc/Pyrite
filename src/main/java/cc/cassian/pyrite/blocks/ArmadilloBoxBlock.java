@@ -8,7 +8,7 @@ import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -42,7 +43,7 @@ import org.jspecify.annotations.Nullable;
 
 public class ArmadilloBoxBlock extends BaseEntityBlock {
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
-	public static final Identifier CONTENTS = Identifier.withDefaultNamespace("contents");
+	public static final ResourceLocation CONTENTS = ResourceLocation.withDefaultNamespace("contents");
 
 	public MapCodec<ArmadilloBoxBlock> codec() {
 		return null;
@@ -71,7 +72,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 				if (canOpen(state, level, pos, ArmadilloBoxBlockEntity)) {
 					player.openMenu(ArmadilloBoxBlockEntity);
 					player.awardStat(PyriteStats.OPEN_ARMADILLO_BOX);
-					PiglinAi.angerNearbyPiglins(serverLevel, player, true);
+					PiglinAi.angerNearbyPiglins(player, true);
 				}
 			}
 		}
@@ -83,7 +84,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 		if (blockEntity.isClosed()) {
 			return true;
 		} else {
-			AABB lidOpenBoundingBox = Shulker.getProgressDeltaAabb(1.0F, Direction.UP, 0.0F, 0.5F, Vec3.atBottomCenterOf(pos)).deflate(1.0E-6);
+			AABB lidOpenBoundingBox = Shulker.getProgressDeltaAabb(1.0F, Direction.UP,0.0F, 0.5F);
 			return level.noCollision(lidOpenBoundingBox);
 		}
 	}
@@ -97,7 +98,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		if (blockEntity instanceof ArmadilloBoxBlockEntity ArmadilloBoxBlockEntity) {
-			if (!level.isClientSide() && player.preventsBlockDrops() && !ArmadilloBoxBlockEntity.isEmpty()) {
+			if (!level.isClientSide() && !player.isCreative() && !ArmadilloBoxBlockEntity.isEmpty()) {
 				ItemStack itemStack = new ItemStack(state.getBlock());
 				itemStack.applyComponents(blockEntity.collectComponents());
 				ItemEntity entity = new ItemEntity(level, (double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, itemStack);
@@ -126,20 +127,26 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		Containers.updateNeighboursAfterDestroy(state, level, pos);
+	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+		if (!state.is(newState.getBlock())) {
+			BlockEntity blockEntity = level.getBlockEntity(pos);
+			super.onRemove(state, level, pos, newState, movedByPiston);
+			if (blockEntity instanceof ArmadilloBoxBlockEntity) {
+				level.updateNeighbourForOutputSignal(pos, state.getBlock());
+			}
+		}
 	}
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return Shapes.or(
-				Block.column(10, 0, 10),
-				Block.column(6, 10, 12)
+				Block.box(3, 0, 3, 13, 10, 13),
+				Block.box(5, 10, 5, 11, 12, 11)
 		);
 	}
 
 	@Override
-	protected boolean propagatesSkylightDown(BlockState state) {
+	protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
 		return false;
 	}
 
@@ -149,7 +156,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
 		return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
 	}
 

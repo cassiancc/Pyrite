@@ -10,14 +10,14 @@ import cc.cassian.pyrite.core.PyriteItemTags;
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.util.sets.BrickSet;
 import cc.cassian.pyrite.util.sets.ResourceBlockSet;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+
+import com.blackgear.vanillabackport.core.data.tags.ModItemTags;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.tags.TagAppender;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.*;
 import cc.cassian.asphodel.tags.*;
@@ -35,7 +35,7 @@ import java.util.concurrent.CompletableFuture;
 public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 
 
-	public PyriteItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture, @Nullable BlockTagsProvider blockTagsProvider) {
+	public PyriteItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture, @Nullable BlockTagProvider blockTagsProvider) {
 		super(output, registryLookupFuture, blockTagsProvider);
 	}
 
@@ -70,11 +70,11 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		//? if >26.1
 		//copy(BlockItemTags.LOGS_THAT_BURN);
 		//? if <26.1 {
-		/*copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
-		*///?}
+		copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+		//?}
 		tagBuilder(ItemTags.LOGS).addOptionalTag(PyriteBlockItemTags.AZALEA_LOGS);
 
-		builder(PyriteItemTags.BOATS).addAll(get("_boat").stream().filter(p->!p.identifier().getPath().contains("chest")));
+		tagBuilder(PyriteItemTags.BOATS).addAll(get("_boat").stream().filter(p->!p.asphodel$identifier().getPath().contains("chest")));
 		tagBuilder(PyriteItemTags.CHEST_BOATS).addAll(get("chest_boat"));
 
 		// conventional tags
@@ -98,12 +98,12 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		copy(ConventionalBlockTags.YELLOW_DYED);
 
 		// minecraft
-		copy(BlockTags.BARS);
+//		copy(BlockTags.BARS);
 		copy(BlockTags.DIRT);
 		copy(BlockTags.DOORS);
 		copy(BlockTags.FENCE_GATES);
 		copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
-		builder(ItemTags.PIGLIN_LOVED).addAll(get("gold"));
+		tagBuilder(ItemTags.PIGLIN_LOVED).addAll(get("gold"));
 		copy(BlockTags.PLANKS);
 		copy(BlockTags.SIGNS);
 		copy(BlockTags.STAIRS);
@@ -116,13 +116,13 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		copy(BlockTags.WOODEN_SLABS);
 		copy(BlockTags.WOODEN_STAIRS);
 		copy(BlockTags.WOODEN_TRAPDOORS);
-		copy(BlockTags.WOODEN_SHELVES);
+		copy(ModItemTags.WOODEN_SHELVES);
 		copy(BlockTags.WOOL);
 		copy(BlockTags.DAMPENS_VIBRATIONS);
 
 		// fd
-		copy(Identifier.fromNamespaceAndPath("farmersdelight", "cabinets/wooden"));
-		copy(Identifier.fromNamespaceAndPath("farmersdelight", "cabinets"));
+		copy(ResourceLocation.fromNamespaceAndPath("farmersdelight", "cabinets/wooden"));
+		copy(ResourceLocation.fromNamespaceAndPath("farmersdelight", "cabinets"));
 
 		// dyes
 		tagBuilder(PyriteItemTags.DRAGON_DYES).addAll(get("dragon_dye"));
@@ -132,7 +132,7 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		tagBuilder(PyriteItemTags.GLOW_DYES).addAll(get("glow_dye"));
 		tagBuilder(PyriteItemTags.STAR_DYES).addAll(get("star_dye"));
 		tagBuilder(PyriteItemTags.NOSTALGIA_DYES).addAll(get("nostalgia_dye"));
-		builder(ConventionalItemTags.DYES).addTag(PyriteItemTags.DRAGON_DYES).addTag(PyriteItemTags.POISONOUS_DYES).addTag(PyriteItemTags.ROSE_DYES).addTag(PyriteItemTags.HONEY_DYES).addTag(PyriteItemTags.GLOW_DYES).addTag(PyriteItemTags.STAR_DYES).addTag(PyriteItemTags.NOSTALGIA_DYES);
+		tagBuilder(ConventionalItemTags.DYES).addOptionalTag(PyriteItemTags.DRAGON_DYES).addOptionalTag(PyriteItemTags.POISONOUS_DYES).addOptionalTag(PyriteItemTags.ROSE_DYES).addOptionalTag(PyriteItemTags.HONEY_DYES).addOptionalTag(PyriteItemTags.GLOW_DYES).addOptionalTag(PyriteItemTags.STAR_DYES).addOptionalTag(PyriteItemTags.NOSTALGIA_DYES);
 
 		//? if >26.1 {
 		/*for (ResourceBlockSet resourceBlockSet : BlockCreator.RESOURCE_BLOCK_SETS) {
@@ -150,16 +150,16 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
         copy(TagKey.create(Registries.BLOCK, blockTag.location()), TagKey.create(Registries.ITEM, blockTag.location()));
     }
 
-	private void copy(Identifier id) {
+	private void copy(ResourceLocation id) {
 		copy(TagKey.create(Registries.BLOCK, id), TagKey.create(Registries.ITEM, id));
 	}
 
 	private List<ResourceKey<Item>> get(String id) {
-		return BlockCreator.ITEMS.entrySet().stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getKey().contains(id)).map(PyriteItemTagProvider::of).sorted(Comparator.comparing(ResourceKey::identifier)).toList();
+		return BlockCreator.ITEMS.entrySet().stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getKey().contains(id)).map(PyriteItemTagProvider::of).sorted(Comparator.comparing(ResourceKey::asphodel$identifier)).toList();
 	}
 
 	private List<ResourceKey<Item>> get(Class<? extends Item> block) {
-		return BlockCreator.ITEMS.entrySet().stream().filter(ItemLikeEntry -> ItemLikeEntry.getValue().getClass().equals(block)).map(PyriteItemTagProvider::of).sorted(Comparator.comparing(ResourceKey::identifier)).toList();
+		return BlockCreator.ITEMS.entrySet().stream().filter(ItemLikeEntry -> ItemLikeEntry.getValue().getClass().equals(block)).map(PyriteItemTagProvider::of).sorted(Comparator.comparing(ResourceKey::asphodel$identifier)).toList();
 	}
 
 	private static ResourceKey<Item> of(Map.Entry<String, Item> e) {

@@ -1,14 +1,11 @@
 package cc.cassian.pyrite.blocks;
 
-import java.util.Objects;
 import java.util.stream.IntStream;
 
 import cc.cassian.pyrite.registry.PyriteBlockEntities;
 import cc.cassian.pyrite.inventory.ArmadilloBoxMenu;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.Vec3i;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -16,12 +13,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
-import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -30,8 +25,6 @@ import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
@@ -99,7 +92,7 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 
 
 	private void playSound(BlockState state, SoundEvent event) {
-		Vec3i direction = state.getValue(BarrelBlock.FACING).getUnitVec3i();
+		Vec3i direction = state.getValue(BarrelBlock.FACING).getNormal();
 		double x = (double)this.worldPosition.getX() + (double)0.5F + (double)direction.getX() / (double)2.0F;
 		double y = (double)this.worldPosition.getY() + (double)0.5F + (double)direction.getY() / (double)2.0F;
 		double z = (double)this.worldPosition.getZ() + (double)0.5F + (double)direction.getZ() / (double)2.0F;
@@ -109,8 +102,8 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 	public void preRemoveSideEffects(final BlockPos pos, final BlockState state) {
 	}
 
-	public void startOpen(final ContainerUser containerUser) {
-		if (!this.remove && !containerUser.getLivingEntity().isSpectator()) {
+	public void startOpen(final Player containerUser) {
+		if (!this.remove && !containerUser.isSpectator()) {
 			if (this.openCount < 0) {
 				this.openCount = 0;
 			}
@@ -118,7 +111,7 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 			++this.openCount;
 			this.level.blockEvent(this.worldPosition, this.getBlockState().getBlock(), 1, this.openCount);
 			if (this.openCount == 1) {
-				this.level.gameEvent(containerUser.getLivingEntity(), GameEvent.CONTAINER_OPEN, this.worldPosition);
+				this.level.gameEvent(containerUser, GameEvent.CONTAINER_OPEN, this.worldPosition);
 				this.level.playSound(null, this.worldPosition, SoundEvents.SHULKER_BOX_OPEN, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.9F);
 				updateBlockState(getBlockState(), true);
 			}
@@ -126,12 +119,12 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 
 	}
 
-	public void stopOpen(final ContainerUser containerUser) {
-		if (!this.remove && !containerUser.getLivingEntity().isSpectator()) {
+	public void stopOpen(final Player containerUser) {
+		if (!this.remove && !containerUser.isSpectator()) {
 			--this.openCount;
 			this.level.blockEvent(this.worldPosition, this.getBlockState().getBlock(), 1, this.openCount);
 			if (this.openCount <= 0) {
-				this.level.gameEvent(containerUser.getLivingEntity(), GameEvent.CONTAINER_CLOSE, this.worldPosition);
+				this.level.gameEvent(containerUser, GameEvent.CONTAINER_CLOSE, this.worldPosition);
 				this.level.playSound(null, this.worldPosition, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.9F);
 				updateBlockState(getBlockState(), false);
 			}
@@ -147,25 +140,21 @@ public class ArmadilloBoxBlockEntity extends RandomizableContainerBlockEntity im
 		return DEFAULT_NAME;
 	}
 
-	protected void loadAdditional(final ValueInput input) {
-		super.loadAdditional(input);
-		this.loadFromTag(input);
-	}
-
-	protected void saveAdditional(final ValueOutput output) {
-		super.saveAdditional(output);
-		if (!this.trySaveLootTable(output)) {
-			ContainerHelper.saveAllItems(output, this.itemStacks, false);
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (!this.trySaveLootTable(tag)) {
+			ContainerHelper.saveAllItems(tag, this.itemStacks, registries);
 		}
-
 	}
 
-	public void loadFromTag(final ValueInput input) {
+	@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		this.itemStacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		if (!this.tryLoadLootTable(input)) {
-			ContainerHelper.loadAllItems(input, this.itemStacks);
+		if (!this.tryLoadLootTable(tag)) {
+			ContainerHelper.loadAllItems(tag, this.itemStacks, registries);
 		}
-
 	}
 
 	protected NonNullList<ItemStack> getItems() {

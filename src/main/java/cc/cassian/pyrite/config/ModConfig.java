@@ -3,9 +3,9 @@ package cc.cassian.pyrite.config;
 import folk.sisby.kaleido.api.WrappedConfig;
 import folk.sisby.kaleido.lib.quiltconfig.api.annotations.Comment;
 import folk.sisby.kaleido.lib.quiltconfig.api.annotations.DisplayName;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-/// @see cc.cassian.pyrite.util.ModHelpers#getRequiredOptions(Identifier)
+/// @see cc.cassian.pyrite.util.ModHelpers#getRequiredOptions(ResourceLocation)
 public class ModConfig extends WrappedConfig {
 
    @DisplayName("Armadillo Boxes")

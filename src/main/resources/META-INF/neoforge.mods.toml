@@ -20,7 +20,7 @@ asphodel_client = "cc.cassian.pyrite.client.PyriteClient"
 modId = "neoforge"
 type = "required"
 versionRange = "[21,)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.pyrite]]

@@ -7,7 +7,7 @@ import cc.cassian.pyrite.util.sets.ResourceBlockSet;
 import cc.cassian.pyrite.util.sets.ResourceBlockSubSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.level.block.Block;
@@ -42,8 +42,8 @@ public class PyriteDataGeneratorUtil {
 			Optional<BlockState> waxed = HoneycombItem.getWaxed(block.defaultBlockState());
 			if (waxed.isPresent())
 				return Pyrite.entryOf(waxed.get().getBlock());
-			Identifier waxedId = block.id().withPrefix("waxed_");
-			return new ItemLikeEntry<>(waxedId, BuiltInRegistries.BLOCK.getValue(waxedId));
+			ResourceLocation waxedId = block.id().withPrefix("waxed_");
+			return new ItemLikeEntry<>(waxedId, BuiltInRegistries.BLOCK.get(waxedId));
 		} else {
 			return block;
 		}
@@ -53,13 +53,13 @@ public class PyriteDataGeneratorUtil {
 		return getWaxed(Pyrite.entryOf(block)).value();
 	}
 
-	public static ItemLikeEntry<Block> getBlockOrVanilla(Identifier id) {
+	public static ItemLikeEntry<Block> getBlockOrVanilla(ResourceLocation id) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-		if (BuiltInRegistries.BLOCK.get(key).isPresent()) {
-			return new ItemLikeEntry<>(id, BuiltInRegistries.BLOCK.getOrThrow(key).value());
+		if (BuiltInRegistries.BLOCK.getOptional(key).isPresent()) {
+			return new ItemLikeEntry<>(id, BuiltInRegistries.BLOCK.getOrThrow(key));
 		} else {
-			Identifier location = Identifier.withDefaultNamespace(id.getPath());
-			return new ItemLikeEntry<>(location, BuiltInRegistries.BLOCK.getOrThrow(ResourceKey.create(Registries.BLOCK, location)).value());
+			ResourceLocation location = ResourceLocation.withDefaultNamespace(id.getPath());
+			return new ItemLikeEntry<>(location, BuiltInRegistries.BLOCK.getOrThrow(ResourceKey.create(Registries.BLOCK, location)));
 		}
 	}
 }

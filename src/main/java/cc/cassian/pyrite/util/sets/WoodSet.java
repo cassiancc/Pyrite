@@ -2,7 +2,7 @@ package cc.cassian.pyrite.util.sets;
 
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -20,12 +20,12 @@ public record WoodSet(String blockID, BlockSetType blockSetType, WoodType woodTy
 					  ItemLikeEntry<Block> chest, ItemLikeEntry<Block> cabinet) {
 
 	public ItemLikeEntry<Block> wallSign() {
-		Identifier key = sign().id().withPath(p -> p.replace("sign", "wall_sign"));
-		return new ItemLikeEntry<>(key, BuiltInRegistries.BLOCK.getValue(key));
+		ResourceLocation key = sign().id().withPath(p -> p.replace("sign", "wall_sign"));
+		return new ItemLikeEntry<>(key, BuiltInRegistries.BLOCK.get(key));
 	}
 
 	public ItemLikeEntry<Block> hangingWallSign() {
-		Identifier key = hangingSign().id().withPath(p -> p.replace("sign", "wall_sign"));
-		return new ItemLikeEntry<>(key, BuiltInRegistries.BLOCK.getValue(key));
+		ResourceLocation key = hangingSign().id().withPath(p -> p.replace("sign", "wall_sign"));
+		return new ItemLikeEntry<>(key, BuiltInRegistries.BLOCK.get(key));
 	}
 }
