@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_netherite_block": {
+    "has_cut_netherite": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:netherite_block"
+            "items": "pyrite:cut_netherite"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_netherite_block"
+      "has_cut_netherite"
     ]
   ],
   "rewards": {

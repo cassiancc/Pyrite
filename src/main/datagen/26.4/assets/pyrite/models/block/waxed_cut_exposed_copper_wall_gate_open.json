@@ -1,7 +1,7 @@
 {
   "parent": "pyrite:block/template_wall_gate_open",
   "textures": {
-    "particle": "minecraft:block/exposed_copper",
-    "texture": "minecraft:block/exposed_copper"
+    "particle": "minecraft:block/exposed_cut_copper",
+    "texture": "minecraft:block/exposed_cut_copper"
   }
 }

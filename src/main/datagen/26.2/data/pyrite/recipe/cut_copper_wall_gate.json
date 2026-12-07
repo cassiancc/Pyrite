@@ -11,7 +11,7 @@
   "category": "redstone",
   "key": {
     "#": "pyrite:cut_copper_wall",
-    "W": "minecraft:copper_block"
+    "W": "minecraft:cut_copper"
   },
   "pattern": [
     "#W#",

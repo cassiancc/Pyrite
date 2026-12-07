@@ -286,7 +286,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					var brickBlockId = "%s_brick".formatted(id.replace("_block", ""));
 					registries.get(ResourceKey.create(Registries.ITEM, Pyrite.of(brickBlockId + "s"))).map(Holder.Reference::value).ifPresent((brickBlock) -> {
 						// brick
-						twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, brickBlock, baseBlock, requiredOptions);
+						twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, brickBlock, cutBlock, 4, requiredOptions);
 						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, brickBlock, baseBlock, 8, requiredOptions);
 					});
 

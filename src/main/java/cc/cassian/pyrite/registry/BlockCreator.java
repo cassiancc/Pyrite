@@ -717,9 +717,9 @@ public class BlockCreator {
     /// Generate an entire Cut Block set.
     public static ResourceBlockSubSet createCutBlocks(String blockID, Block block) {
         String cutBlockID = "cut_" + blockID;
-        ItemLikeEntry<Block> cutBlock = Pyrite.entryOf(block);
-        ItemLikeEntry<Block> cutStairs = Pyrite.entryOf(block);
-        ItemLikeEntry<Block> cutSlab = Pyrite.entryOf(block);
+        ItemLikeEntry<Block> cutBlock;
+        ItemLikeEntry<Block> cutStairs;
+        ItemLikeEntry<Block> cutSlab;
         if (!blockID.contains("copper")) {
             //Cut Block
             cutBlock = createPyriteBlock(cutBlockID, block, blockID);
@@ -727,6 +727,11 @@ public class BlockCreator {
             cutStairs = createStair(cutBlockID, block, blockID);
             //Cut Slab
             cutSlab = createSlab(cutBlockID, block, blockID);
+        } else {
+            String baseBlockId = blockID.replace("_block", "").replace("copper", "cut_copper");
+            cutBlock = Pyrite.entryOf(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("%s".formatted(baseBlockId))));
+            cutSlab = Pyrite.entryOf(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("%s_slab".formatted(baseBlockId))));
+            cutStairs = Pyrite.entryOf(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("%s_stairs".formatted(baseBlockId))));
         }
         //Cut Wall
         var cutWall = createPyriteBlock("%s_wall".formatted(cutBlockID), "wall", block, blockID);

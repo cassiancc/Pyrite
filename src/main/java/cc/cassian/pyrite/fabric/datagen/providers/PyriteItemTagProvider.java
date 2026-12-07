@@ -2,8 +2,10 @@
 package cc.cassian.pyrite.fabric.datagen.providers;
 
 import cc.cassian.asphodel.fabric.datagen.MultiversionedItemTagsProvider;
+import cc.cassian.asphodel.references.Identifiable;
 import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.core.PyriteBlockItemTags;
+import cc.cassian.pyrite.core.PyriteBlockTags;
 import cc.cassian.pyrite.core.PyriteItemTags;
 import cc.cassian.pyrite.registry.BlockCreator;
 import cc.cassian.pyrite.util.sets.BrickSet;
@@ -17,16 +19,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-//~ if >26.1 'cc.cassian.asphodel.tags' -> 'net.minecraft.tags' {
-import cc.cassian.asphodel.tags.BlockItemTagId;
-//~}
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.*;
+import cc.cassian.asphodel.tags.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -68,9 +67,15 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		copy(PyriteBlockItemTags.STAINED_FRAMED_GLASS);
 		copy(PyriteBlockItemTags.TERRACOTTA);
 		copy(PyriteBlockItemTags.WALL_GATES);
+		//? if >26.1
+		//copy(BlockItemTags.LOGS_THAT_BURN);
+		//? if <26.1 {
+		/*copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+		*///?}
+		tagBuilder(ItemTags.LOGS).addOptionalTag(PyriteBlockItemTags.AZALEA_LOGS);
 
 		builder(PyriteItemTags.BOATS).addAll(get("_boat").stream().filter(p->!p.identifier().getPath().contains("chest")));
-		builder(PyriteItemTags.CHEST_BOATS, "chest_boat");
+		tagBuilder(PyriteItemTags.CHEST_BOATS).addAll(get("chest_boat"));
 
 		// conventional tags
 		copy(ConventionalBlockTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES);
@@ -120,65 +125,34 @@ public class PyriteItemTagProvider extends MultiversionedItemTagsProvider {
 		copy(Identifier.fromNamespaceAndPath("farmersdelight", "cabinets"));
 
 		// dyes
-		builder(PyriteItemTags.DRAGON_DYES).addAll(get("dragon_dye"));
-		builder(PyriteItemTags.POISONOUS_DYES).addAll(get("poisonous_dye"));
-		builder(PyriteItemTags.ROSE_DYES).addAll(get("rose_dye"));
-		builder(PyriteItemTags.HONEY_DYES).addAll(get("honey_dye"));
-		builder(PyriteItemTags.GLOW_DYES).addAll(get("glow_dye"));
-		builder(PyriteItemTags.STAR_DYES).addAll(get("star_dye"));
-		builder(PyriteItemTags.NOSTALGIA_DYES).addAll(get("nostalgia_dye"));
+		tagBuilder(PyriteItemTags.DRAGON_DYES).addAll(get("dragon_dye"));
+		tagBuilder(PyriteItemTags.POISONOUS_DYES).addAll(get("poisonous_dye"));
+		tagBuilder(PyriteItemTags.ROSE_DYES).addAll(get("rose_dye"));
+		tagBuilder(PyriteItemTags.HONEY_DYES).addAll(get("honey_dye"));
+		tagBuilder(PyriteItemTags.GLOW_DYES).addAll(get("glow_dye"));
+		tagBuilder(PyriteItemTags.STAR_DYES).addAll(get("star_dye"));
+		tagBuilder(PyriteItemTags.NOSTALGIA_DYES).addAll(get("nostalgia_dye"));
 		builder(ConventionalItemTags.DYES).addTag(PyriteItemTags.DRAGON_DYES).addTag(PyriteItemTags.POISONOUS_DYES).addTag(PyriteItemTags.ROSE_DYES).addTag(PyriteItemTags.HONEY_DYES).addTag(PyriteItemTags.GLOW_DYES).addTag(PyriteItemTags.STAR_DYES).addTag(PyriteItemTags.NOSTALGIA_DYES);
 
 		//? if >26.1 {
 		/*for (ResourceBlockSet resourceBlockSet : BlockCreator.RESOURCE_BLOCK_SETS) {
-			builder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_FLAT).add(resourceBlockSet.smoothBlocks().block().itemKey()).add(resourceBlockSet.pillar().itemKey()).add(resourceBlockSet.cutBlocks().block().itemKey()).add(resourceBlockSet.bricks().itemKey()).add(resourceBlockSet.chiseled().itemKey());
+			var slowFlat = Arrays.stream(new Identifiable[]{resourceBlockSet.smoothBlocks().block().itemKey(), resourceBlockSet.pillar().itemKey(), resourceBlockSet.cutBlocks().block().itemKey(), resourceBlockSet.bricks().itemKey(), resourceBlockSet.chiseled().itemKey()}).filter(c->c.asphodel$identifier().getNamespace().equals(Pyrite.MOD_ID));
+			tagBuilder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_FLAT).add(slowFlat);
 		}
 		for (BrickSet brickSet : BlockCreator.BRICK_SETS) {
-			builder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY).add(brickSet.base().itemKey());
+			tagBuilder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY).add(brickSet.base().itemKey());
 		}
-		builder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY).addAll(get("nether_bricks")).addAll(get("terracotta_bricks"));
+		tagBuilder(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY).addAll(get("nether_bricks")).addAll(get("terracotta_bricks"));
 		*///?}
 	}
 
-    private void copy(TagKey<Block> blockTag) {
-        copy(blockTag, TagKey.create(Registries.ITEM, blockTag.location()));
+    private void copy(TagKey<?> blockTag) {
+        copy(TagKey.create(Registries.BLOCK, blockTag.location()), TagKey.create(Registries.ITEM, blockTag.location()));
     }
 
 	private void copy(Identifier id) {
 		copy(TagKey.create(Registries.BLOCK, id), TagKey.create(Registries.ITEM, id));
 	}
-
-	public void copy(BlockItemTagId id) {
-		copy(id.block(), id.item());
-	}
-
-	//~ if >26.1 'TagAppender<ResourceKey<Item>, Item>' -> 'TagAppender<Item>' {
-	private TagAppender<ResourceKey<Item>, Item> optionalBuilder(TagKey<Item> tag, String id) {
-		TagAppender<ResourceKey<Item>, Item> builder = builder(tag);
-		get(id).forEach(builder::addOptional);
-		return builder;
-	}
-
-	private TagAppender<ResourceKey<Item>, Item> builder(TagKey<Item> tag, String id) {
-		TagAppender<ResourceKey<Item>, Item> builder = builder(tag);
-		get(id).forEach(builder::add);
-		return builder;
-	}
-
-	private TagAppender<ResourceKey<Item>, Item> builder(BlockItemTagId tag, Class<? extends Item> aClass) {
-		return builder(tag.item()).addAll(get(aClass));
-	}
-
-	private TagAppender<ResourceKey<Item>, Item> builder(BlockItemTagId tag, String id) {
-		return builder(tag.item()).addAll(get(id));
-	}
-
-	private TagAppender<ResourceKey<Item>, Item> optionalBuilder(BlockItemTagId tag, String id) {
-		TagAppender<ResourceKey<Item>, Item> builder = builder(tag.item());
-		get(id).forEach(builder::addOptional);
-		return builder;
-	}
-	//~}
 
 	private List<ResourceKey<Item>> get(String id) {
 		return BlockCreator.ITEMS.entrySet().stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getKey().contains(id)).map(PyriteItemTagProvider::of).sorted(Comparator.comparing(ResourceKey::identifier)).toList();

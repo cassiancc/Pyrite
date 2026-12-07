@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_diamond_block": {
+    "has_cut_diamond": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond_block"
+            "items": "pyrite:cut_diamond"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_diamond_block"
+      "has_cut_diamond"
     ]
   ],
   "rewards": {

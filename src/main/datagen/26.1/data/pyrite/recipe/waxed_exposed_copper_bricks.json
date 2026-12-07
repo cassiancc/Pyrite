@@ -10,13 +10,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "minecraft:waxed_exposed_copper"
+    "#": "minecraft:waxed_exposed_cut_copper"
   },
   "pattern": [
     "##",
     "##"
   ],
   "result": {
+    "count": 4,
     "id": "pyrite:waxed_exposed_copper_bricks"
   }
 }

@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_redstone_block": {
+    "has_cut_redstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:redstone_block"
+            "items": "pyrite:cut_redstone"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_redstone_block"
+      "has_cut_redstone"
     ]
   ],
   "rewards": {

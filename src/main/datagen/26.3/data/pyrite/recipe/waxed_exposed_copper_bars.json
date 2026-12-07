@@ -9,7 +9,7 @@
   ],
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "minecraft:waxed_exposed_copper"
+    "C": "minecraft:waxed_exposed_cut_copper"
   },
   "pattern": [
     "CC",

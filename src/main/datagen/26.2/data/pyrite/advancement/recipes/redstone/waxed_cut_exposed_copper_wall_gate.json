@@ -15,11 +15,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "waxed_exposed_copper": {
+    "waxed_exposed_cut_copper": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:waxed_exposed_copper"
+            "items": "minecraft:waxed_exposed_cut_copper"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "waxed_exposed_copper"
+      "waxed_exposed_cut_copper"
     ]
   ],
   "rewards": {

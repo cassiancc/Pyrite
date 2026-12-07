@@ -15,11 +15,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_waxed_oxidized_copper": {
+    "has_waxed_oxidized_cut_copper": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:waxed_oxidized_copper"
+            "items": "minecraft:waxed_oxidized_cut_copper"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_waxed_oxidized_copper"
+      "has_waxed_oxidized_cut_copper"
     ]
   ],
   "rewards": {

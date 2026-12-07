@@ -9,7 +9,7 @@
   ],
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "minecraft:weathered_copper"
+    "C": "minecraft:weathered_cut_copper"
   },
   "pattern": [
     "CC",

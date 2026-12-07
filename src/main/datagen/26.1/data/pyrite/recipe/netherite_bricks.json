@@ -10,13 +10,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "minecraft:netherite_block"
+    "#": "pyrite:cut_netherite"
   },
   "pattern": [
     "##",
     "##"
   ],
   "result": {
+    "count": 4,
     "id": "pyrite:netherite_bricks"
   }
 }

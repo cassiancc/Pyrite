@@ -10,7 +10,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": "minecraft:waxed_copper_block"
+    "C": "minecraft:waxed_cut_copper"
   },
   "pattern": [
     "CC",

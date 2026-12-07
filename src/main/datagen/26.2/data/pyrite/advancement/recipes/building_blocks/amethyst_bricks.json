@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_amethyst_block": {
+    "has_cut_amethyst": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:amethyst_block"
+            "items": "pyrite:cut_amethyst"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_amethyst_block"
+      "has_cut_amethyst"
     ]
   ],
   "rewards": {

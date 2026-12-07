@@ -10,7 +10,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": "minecraft:exposed_copper"
+    "C": "minecraft:exposed_cut_copper"
   },
   "pattern": [
     "CC",

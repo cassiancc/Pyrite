@@ -11,7 +11,7 @@
   "category": "redstone",
   "key": {
     "#": "pyrite:waxed_cut_oxidized_copper_wall",
-    "W": "minecraft:waxed_oxidized_copper"
+    "W": "minecraft:waxed_oxidized_cut_copper"
   },
   "pattern": [
     "#W#",
