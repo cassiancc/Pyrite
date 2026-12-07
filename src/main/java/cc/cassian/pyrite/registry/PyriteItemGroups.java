@@ -188,6 +188,7 @@ public class PyriteItemGroups {
                 addAfter(Items.TORCH, (TORCH), event);
                 addAfter(Items.CRYING_OBSIDIAN, (OBSIDIAN), event);
                 addMapToItemGroup(event, FUNCTIONAL);
+                addBefore(Items.RESPAWN_ANCHOR, ARMADILLO_BOX.stream().map(ItemLikeEntry::getDefaultInstance).toList(), event);
             });
             EVENTS.modifyCreativeTabs(CreativeModeTabs.REDSTONE_BLOCKS, event-> {
                 addAfter(Items.CAULDRON, (REDSTONE_BLOCKS), event);
@@ -199,7 +200,6 @@ public class PyriteItemGroups {
             });
             EVENTS.modifyCreativeTabs(CreativeModeTabs.TOOLS_AND_UTILITIES, event-> {
                 addAfter(Items.CHERRY_CHEST_BOAT, getItemCollectionList(BOATS), event);
-                addAfter(Items.SHULKER_BOX, ARMADILLO_BOX, event);
             });
         }
     }
@@ -404,6 +404,7 @@ public class PyriteItemGroups {
                 break;
             case "armadillo_box":
                 ARMADILLO_BOX.add(newBlock);
+                break;
             default:
                 ModHelpers.log("%s provided group %s".formatted(newBlock.getPath(), group));
         }
