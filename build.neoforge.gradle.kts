@@ -54,6 +54,7 @@ neoForge {
         }
     }
     sourceSets["main"].resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
+    sourceSets["main"].resources.srcDir(rootProject.file("src/main/versioned/${minecraft}"))
 }
 
 repositories {
@@ -146,6 +147,7 @@ dependencies {
     }
 
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
+    interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
     compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")

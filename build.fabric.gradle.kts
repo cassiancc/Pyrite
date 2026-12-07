@@ -114,9 +114,9 @@ fabricApi {
     }
 }
 
-//sourceSets.main {
-//    resources.srcDir(rootProject.file("src/main/versioned/${minecraft}"))
-//}
+sourceSets.main {
+    resources.srcDir(rootProject.file("src/main/versioned/${minecraft}"))
+}
 
 dependencies {
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
