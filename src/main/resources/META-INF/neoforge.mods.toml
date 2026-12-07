@@ -38,6 +38,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.pyrite]]
+modId = "vanillabackport"
+type = "required"
+versionRange = "[1.2, ]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pyrite]]
 modId = "lolmcv"
 type = "optional"
 versionRange = "[1.5,)"

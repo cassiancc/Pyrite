@@ -98,7 +98,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		if (blockEntity instanceof ArmadilloBoxBlockEntity ArmadilloBoxBlockEntity) {
-			if (!level.isClientSide() && !player.isCreative() && !ArmadilloBoxBlockEntity.isEmpty()) {
+			if (!level.isClientSide() && player.isCreative() && !ArmadilloBoxBlockEntity.isEmpty()) {
 				ItemStack itemStack = new ItemStack(state.getBlock());
 				itemStack.applyComponents(blockEntity.collectComponents());
 				ItemEntity entity = new ItemEntity(level, (double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, itemStack);
@@ -160,4 +160,7 @@ public class ArmadilloBoxBlock extends BaseEntityBlock {
 		return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
 	}
 
+	protected RenderShape getRenderShape(BlockState state) {
+		return RenderShape.MODEL;
+	}
 }

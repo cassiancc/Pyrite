@@ -296,7 +296,6 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		return blocks;
     }
 
-	//~ if >26.1 'TagAppender<ResourceKey<Block>, Block>' -> 'TagAppender<Block>' {
 
 	private FabricTagProvider<Block>.FabricTagBuilder optionalBuilder(TagKey<Block> tag, String id) {
 		var builder = getOrCreateTagBuilder(tag);
@@ -329,7 +328,6 @@ public class PyriteBlockTagProvider extends MultiversionedBlockTagsProvider {
 		id.forEach(builder::addOptional);
 		return builder;
 	}
-	//~}
 
 	private List<ResourceKey<Block>> get(String id) {
 		return BlockCreator.BLOCKS.stream().filter(stringItemLikeEntry -> stringItemLikeEntry.getPath().contains(id)).map(ItemLikeEntry::blockKey).sorted(Comparator.comparing(ResourceKey::asphodel$identifier)).toList();

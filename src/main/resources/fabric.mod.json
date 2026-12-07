@@ -25,6 +25,9 @@
     ],
     "asphodel_client": [
       "cc.cassian.pyrite.client.PyriteClient"
+    ],
+    "emi": [
+      "cc.cassian.pyrite.compat.PyriteEmiPlugin"
     ]
   },
   "mixins": [

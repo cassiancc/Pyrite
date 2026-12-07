@@ -173,11 +173,11 @@ dependencies {
     modCompileOnly("dev.emi:emi-fabric:${property("deps.emi")}+${property("deps.minecraft")}:api")
     modLocalRuntime("dev.emi:emi-fabric:${property("deps.emi")}+${property("deps.minecraft")}")
 
-    modCompileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}-Fabric") {
+    modImplementation("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}-Fabric") {
         exclude(group = "net.fabricmc")
         exclude(group = "me.shedaniel")
     }
-    modCompileOnly("maven.modrinth:quad:${property("deps.quad")}-Fabric")
+    modImplementation("maven.modrinth:quad:${property("deps.quad")}-Fabric")
     modImplementation("maven.modrinth:vanillabackport:pdLJZwZ1")
     modImplementation("maven.modrinth:i6fiqm5y:UBpoaJQa")
     modCompileOnly("maven.modrinth:totally-lit:${property("deps.totally_lit")}")
@@ -211,7 +211,7 @@ tasks {
 
     register<Copy>("buildAndCollect") {
         group = "build"
-        from(jar.map { it.archiveFile })
+        from(remapJar.map { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
         dependsOn("build")
     }
@@ -235,7 +235,7 @@ val additionalVersions: List<String> = additionalVersionsStr
     ?: emptyList()
 
 publishMods {
-    file = tasks.jar.map { it.archiveFile.get() }
+    file = tasks.remapJar.map { it.archiveFile.get() }
 
     // one of BETA, ALPHA, STABLE
     type = STABLE
@@ -245,19 +245,15 @@ publishMods {
     modLoaders.add("fabric")
 
     modrinth {
-        additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
+        additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("remapSourcesJar").map { it.archiveFile.get() })
         projectId = property("publish.modrinth") as String
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
         requires("asphodel-api")
-        if (hasProperty("deps.emi")) {
-            optional("emi")
-        }
-        if (hasProperty("deps.rrv")) {
-            optional("rrv")
-        }
+        requires("vanillabackport")
+        optional("emi")
     }
 
     curseforge {
@@ -267,9 +263,8 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
         requires("asphodel-api")
-        if (hasProperty("deps.rrv")) {
-            optional("rrv")
-        }
+        requires("vanillabackport")
+        optional("emi")
         client = true
         server = true
     }

@@ -77,6 +77,7 @@ repositories {
         url = uri("https://maven.terraformersmc.com/releases/")
         content {
             includeGroupAndSubgroups("com.terraformersmc")
+            includeGroupAndSubgroups("dev.emi")
         }
     }
     maven {
@@ -142,7 +143,6 @@ dependencies {
     // YACL
     if (hasProperty("deps.yacl")) {
         implementation("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-neoforge")
-        implementation("maven.modrinth:mcqoy:yHGo6VsD")
     }
 
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
@@ -150,18 +150,21 @@ dependencies {
     compileOnly("maven.modrinth:more-chest-variants-lieonlion:${property("deps.lolmcv")}")
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")
 
-    if (hasProperty("deps.rrv"))
-        implementation("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${property("deps.rrv")}")
-
     compileOnly("maven.modrinth:farmers-delight:${property("deps.fd")}")
 
-    compileOnly("maven.local:columns:1.12.0")
-    implementation("org.sinytra.forgified-fabric-api:fabric-resource-conditions-api-v1:6.1.0+9c23ee634c")
-    jarJar("org.sinytra.forgified-fabric-api:fabric-resource-conditions-api-v1:6.1.0+9c23ee634c")
-    implementation("org.sinytra.forgified-fabric-api:fabric-api-base:2.0.3+b11575294c")
-    jarJar("org.sinytra.forgified-fabric-api:fabric-api-base:2.0.3+b11575294c")
-    implementation("org.sinytra:forgified-fabric-loader:2.5.75+0.18.4+26.1")
-    jarJar("org.sinytra:forgified-fabric-loader:2.5.75+0.18.4+26.1")
+    implementation("dev.emi:emi-neoforge:${property("deps.emi")}+${property("deps.minecraft")}")
+
+    implementation("maven.modrinth:vanillabackport:mGS7BxD4")
+    implementation("maven.modrinth:i6fiqm5y:rh4p4ixM")
+
+    implementation("org.sinytra.forgified-fabric-api:fabric-resource-conditions-api-v1:4.3.0+5bdd099819")
+    jarJar("org.sinytra.forgified-fabric-api:fabric-resource-conditions-api-v1:4.3.0+5bdd099819")
+    implementation("org.sinytra.forgified-fabric-api:fabric-api-base:0.4.42+d1308ded19")
+    jarJar("org.sinytra.forgified-fabric-api:fabric-api-base:0.4.42+d1308ded19")
+    implementation("org.sinytra:forgified-fabric-loader:2.5.68+0.18.4+1.21.1:full")
+    jarJar("org.sinytra:forgified-fabric-loader:2.5.68+0.18.4+1.21.1:full")
+    implementation("org.jspecify:jspecify:1.0.0")
+
 }
 
 
@@ -224,14 +227,8 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("asphodel-api")
-        optional("mcqoy")
-        if (stonecutter.eval(mcVersion, "<1.21.4")) {
-            optional("emi")
-            optional("vanillabackport")
-            optional("backport-copper-age")
-        } else {
-            optional("rrv")
-        }
+        requires("vanillabackport")
+        optional("emi")
     }
 
     curseforge {
@@ -240,9 +237,8 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("asphodel-api")
-        if (hasProperty("deps.rrv")) {
-            optional("rrv")
-        }
+        requires("vanillabackport")
+        optional("emi")
         client = true
         server = true
     }
