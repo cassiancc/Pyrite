@@ -41,14 +41,6 @@
       "required": false
     },
     {
-      "id": "pyrite:red_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:red_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:red_framed_glass",
       "required": false
     },
@@ -146,14 +138,6 @@
     },
     {
       "id": "pyrite:red_torch_lever",
-      "required": false
-    },
-    {
-      "id": "pyrite:red_wool_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:red_wool_stairs",
       "required": false
     }
   ]

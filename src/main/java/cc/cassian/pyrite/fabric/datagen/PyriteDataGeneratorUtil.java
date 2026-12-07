@@ -2,6 +2,7 @@ package cc.cassian.pyrite.fabric.datagen;
 
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.Pyrite;
+import cc.cassian.pyrite.util.DeferredItemLikeEntry;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.sets.ResourceBlockSet;
 import cc.cassian.pyrite.util.sets.ResourceBlockSubSet;
@@ -44,6 +45,18 @@ public class PyriteDataGeneratorUtil {
 				return Pyrite.entryOf(waxed.get().getBlock());
 			ResourceLocation waxedId = block.id().withPrefix("waxed_");
 			return new ItemLikeEntry<>(waxedId, BuiltInRegistries.BLOCK.get(waxedId));
+		} else {
+			return block;
+		}
+	}
+
+	public static DeferredItemLikeEntry<Block> getWaxed(DeferredItemLikeEntry<Block> block) {
+		if (block.getPath().contains("copper") && !block.getPath().contains("waxed")) {
+			Optional<BlockState> waxed = HoneycombItem.getWaxed(block.defaultBlockState());
+			if (waxed.isPresent())
+				return new DeferredItemLikeEntry<>(BuiltInRegistries.BLOCK, waxed.get().getBlock().asphodel$identifier());
+			ResourceLocation waxedId = block.id().withPrefix("waxed_");
+			return new DeferredItemLikeEntry<>(BuiltInRegistries.BLOCK, waxedId);
 		} else {
 			return block;
 		}

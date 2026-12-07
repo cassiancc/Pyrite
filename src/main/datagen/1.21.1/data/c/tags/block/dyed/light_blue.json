@@ -21,14 +21,6 @@
       "required": false
     },
     {
-      "id": "pyrite:light_blue_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:light_blue_framed_glass",
       "required": false
     },
@@ -122,14 +114,6 @@
     },
     {
       "id": "pyrite:light_blue_torch_lever",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_wool_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_wool_stairs",
       "required": false
     }
   ]

@@ -42,8 +42,8 @@ public class PyriteModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         this.blockModelGenerators = blockModelGenerators;
-        //~ if >26.2 'DYES'->'PYRITE_DYES'
-        for (String dye : ModLists.DYES) {
+        //~ if >1.21.1 'DYES'->'PYRITE_DYES'
+        for (String dye : ModLists.PYRITE_DYES) {
             var wool = getBlockOrVanilla(Pyrite.of(dye + "_wool"));
 			ItemLikeEntry<Block> stairs = getItemLikeEntry(Pyrite.of(dye+"_wool_stairs"));
 			ItemLikeEntry<Block> slab = getItemLikeEntry(Pyrite.of(dye+"_wool_slab"));

@@ -1,38 +1,6 @@
 {
   "values": [
     {
-      "id": "pyrite:black_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:black_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:brown_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:brown_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:cyan_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:cyan_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:dragon_concrete",
       "required": false
     },
@@ -65,22 +33,6 @@
       "required": false
     },
     {
-      "id": "pyrite:gray_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:green_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:green_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:honey_concrete",
       "required": false
     },
@@ -94,38 +46,6 @@
     },
     {
       "id": "pyrite:honey_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_gray_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:lime_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:lime_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:magenta_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:magenta_concrete_stairs",
       "required": false
     },
     {
@@ -145,22 +65,6 @@
       "required": false
     },
     {
-      "id": "pyrite:orange_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:orange_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:pink_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:pink_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:poisonous_concrete",
       "required": false
     },
@@ -174,22 +78,6 @@
     },
     {
       "id": "pyrite:poisonous_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:purple_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:purple_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:red_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:red_concrete_stairs",
       "required": false
     },
     {
@@ -222,22 +110,6 @@
     },
     {
       "id": "pyrite:star_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:white_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:white_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "pyrite:yellow_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:yellow_concrete_stairs",
       "required": false
     }
   ]

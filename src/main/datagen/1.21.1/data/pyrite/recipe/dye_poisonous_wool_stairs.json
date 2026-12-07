@@ -16,43 +16,10 @@
     },
     [
       {
-        "item": "pyrite:white_wool_stairs"
-      },
-      {
-        "item": "pyrite:light_gray_wool_stairs"
-      },
-      {
-        "item": "pyrite:gray_wool_stairs"
-      },
-      {
-        "item": "pyrite:black_wool_stairs"
-      },
-      {
-        "item": "pyrite:brown_wool_stairs"
-      },
-      {
-        "item": "pyrite:red_wool_stairs"
-      },
-      {
-        "item": "pyrite:orange_wool_stairs"
-      },
-      {
         "item": "pyrite:honey_wool_stairs"
       },
       {
-        "item": "pyrite:yellow_wool_stairs"
-      },
-      {
-        "item": "pyrite:lime_wool_stairs"
-      },
-      {
-        "item": "pyrite:green_wool_stairs"
-      },
-      {
         "item": "pyrite:glow_wool_stairs"
-      },
-      {
-        "item": "pyrite:cyan_wool_stairs"
       },
       {
         "item": "pyrite:nostalgia_wool_stairs"
@@ -61,25 +28,10 @@
         "item": "pyrite:star_wool_stairs"
       },
       {
-        "item": "pyrite:light_blue_wool_stairs"
-      },
-      {
-        "item": "pyrite:blue_wool_stairs"
-      },
-      {
-        "item": "pyrite:purple_wool_stairs"
-      },
-      {
         "item": "pyrite:dragon_wool_stairs"
       },
       {
-        "item": "pyrite:magenta_wool_stairs"
-      },
-      {
         "item": "pyrite:rose_wool_stairs"
-      },
-      {
-        "item": "pyrite:pink_wool_stairs"
       }
     ]
   ],

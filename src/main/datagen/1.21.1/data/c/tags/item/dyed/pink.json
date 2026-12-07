@@ -21,14 +21,6 @@
       "required": false
     },
     {
-      "id": "pyrite:pink_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:pink_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:pink_daisy",
       "required": false
     },
@@ -130,14 +122,6 @@
     },
     {
       "id": "pyrite:pink_torch_lever",
-      "required": false
-    },
-    {
-      "id": "pyrite:pink_wool_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:pink_wool_stairs",
       "required": false
     }
   ]

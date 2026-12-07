@@ -21,14 +21,6 @@
       "required": false
     },
     {
-      "id": "pyrite:blue_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:blue_framed_glass",
       "required": false
     },
@@ -129,14 +121,6 @@
       "required": false
     },
     {
-      "id": "pyrite:blue_wool_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:blue_wool_stairs",
-      "required": false
-    },
-    {
       "id": "pyrite:light_blue_brick_slab",
       "required": false
     },
@@ -154,14 +138,6 @@
     },
     {
       "id": "pyrite:light_blue_bricks",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_concrete_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_concrete_stairs",
       "required": false
     },
     {
@@ -258,14 +234,6 @@
     },
     {
       "id": "pyrite:light_blue_torch_lever",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_wool_slab",
-      "required": false
-    },
-    {
-      "id": "pyrite:light_blue_wool_stairs",
       "required": false
     }
   ]

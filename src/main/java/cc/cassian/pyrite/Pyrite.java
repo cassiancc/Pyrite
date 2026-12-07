@@ -157,8 +157,7 @@ public class Pyrite {
 				createPyriteBlock(dye+"_concrete_powder", "concrete_powder", WHITE_CONCRETE_POWDER.value(), color, blockLux, "concrete_powder");
 			}
 
-			//? if >26.2 {
-			/*if (!VANILLA_DYE) {
+			if (!VANILLA_DYE) {
 				// Dyed Concrete Stairs
 				createPyriteBlock(dye+"_concrete_stairs", "stairs", WHITE_CONCRETE.value(), color, blockLux, "concrete_stairs");
 				// Dyed Concrete Slab
@@ -167,15 +166,8 @@ public class Pyrite {
 				ModHelpers.addAlias(dye+"_concrete_slab");
 				ModHelpers.addAlias(dye+"_concrete_stairs");
 			}
-			*///?} else {
-			// Dyed Concrete Stairs
-			createPyriteBlock(dye+"_concrete_stairs", "stairs", WHITE_CONCRETE.value(), color, blockLux, "concrete_stairs");
-			// Dyed Concrete Slab
-			createPyriteBlock(dye+"_concrete_slab", "slab", WHITE_WOOL.value(), color, blockLux, "concrete_slab");
-			//?}
 
-			//? if >26.2 {
-			/*if (!VANILLA_DYE) {
+			if (!VANILLA_DYE) {
 				// Dyed Wool Stairs
 				var woolStairs = createPyriteBlock(dye+"_wool_stairs", "stairs", WHITE_WOOL.value(), color, blockLux, "wool_stairs");
 				// Dyed Wool Slab
@@ -185,13 +177,6 @@ public class Pyrite {
 				ModHelpers.addAlias(dye+"_wool_slab");
 				ModHelpers.addAlias(dye+"_wool_stairs");
 			}
-			*///?} else {
-			// Dyed Wool Stairs
-			var woolStairs = createPyriteBlock(dye+"_wool_stairs", "stairs", WHITE_WOOL.value(), color, blockLux, "wool_stairs");
-			// Dyed Wool Slab
-			var woolSlab = createPyriteBlock(dye+"_wool_slab", "slab", WHITE_WOOL.value(), color, blockLux, "wool_slab");
-			WOOL_SETS.add(new ColoredSet(dye, Optional.ofNullable(wool), Optional.ofNullable(carpet), woolStairs, woolSlab));
-			//?}
 
 			//Dyed Planks and plank products
 			createWoodSet(dye + "_stained", color, blockLux, "dyed_wood");

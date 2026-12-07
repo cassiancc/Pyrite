@@ -345,8 +345,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					ResourceLocation torchLeverId = Pyrite.of(dye + "_torch_lever");
 					shapeless(RecipeCategory.REDSTONE, getItem(torchLeverId)).group("torch_lever").requires(getItem(torchId)).requires(Items.LEVER).unlockedBy(getItemName(Items.TORCH), has(Items.TORCH)).save(configuredOutput(requiredOptions, "torch_levers", "torches"));
 					// wool
-					//? if <26.3 {
-					var wool = getItemOrVanilla((dye + "_wool"));
+					//? if =26.1 {
+					/*var wool = getItemOrVanilla((dye + "_wool"));
 					var woolOptions = new ArrayList<>(requiredOptions);
 					woolOptions.add("wool_stairs_and_slabs");
 					Item woolSlab = getItem(Pyrite.of(dye + "_wool_slab"));
@@ -363,7 +363,7 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					Item concreteStairs = getItem(Pyrite.of(dye + "_concrete_stairs"));
 					stairs(concreteStairs, concrete, concreteOptions);
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, concreteStairs, concrete, 1, concreteOptions);
-					//?}
+					*///?}
 					// framed glass
 					var framedGlassOptions = new ArrayList<>(requiredOptions);
 					framedGlassOptions.add("framed_glass");

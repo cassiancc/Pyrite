@@ -11,6 +11,7 @@ import cc.cassian.pyrite.entity.backport.PyriteBoat;
 import cc.cassian.pyrite.entity.backport.PyriteChestBoat;
 import cc.cassian.pyrite.item.ModSignItem;
 import cc.cassian.pyrite.item.PyriteBoatItem;
+import cc.cassian.pyrite.util.DeferredItemLikeEntry;
 import cc.cassian.pyrite.util.ModHelpers;
 import cc.cassian.pyrite.util.ModLists;
 import cc.cassian.pyrite.util.sets.TurfSet;
@@ -773,7 +774,7 @@ public class BlockCreator {
         ItemLikeEntry<Block> bricks = Pyrite.entryOf(Blocks.QUARTZ_BRICKS);
         ItemLikeEntry<Block> chiseled = Pyrite.entryOf(Blocks.CHISELED_QUARTZ_BLOCK);
         ItemLikeEntry<Block> pillar = Pyrite.entryOf(Blocks.QUARTZ_PILLAR);
-        ItemLikeEntry<Block> bars = Pyrite.entryOf(Blocks.IRON_BARS);
+        DeferredItemLikeEntry<Block> bars = new DeferredItemLikeEntry<>(BuiltInRegistries.BLOCK, ResourceLocation.withDefaultNamespace("iron_bars"));
         ItemLikeEntry<Block> door = Pyrite.entryOf(Blocks.IRON_DOOR);
         ItemLikeEntry<Block> trapdoor = Pyrite.entryOf(Blocks.IRON_TRAPDOOR);
         ItemLikeEntry<Block> pressurePlate = Pyrite.entryOf(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE);
@@ -797,11 +798,11 @@ public class BlockCreator {
             //createPyriteBlock("%s_bars".formatted(blockID),"bars", block, blockID);
             //Disable Copper doors in 1.21+
             if (!blockID.contains("copper")) {
-                bars = createPyriteBlock("%s_bars".formatted(blockID),"bars", block, blockID);
+                bars = new DeferredItemLikeEntry<>(createPyriteBlock("%s_bars".formatted(blockID),"bars", block, blockID));
                 door = createPyriteBlock("%s_door".formatted(blockID),"door", block, set, blockID);
                 trapdoor = createPyriteBlock("%s_trapdoor".formatted(blockID),"trapdoor", block, set, blockID);
             } else {
-                bars = Pyrite.entryOf(BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(blockID.replace("_block", "") + "_bars")));
+                bars = new DeferredItemLikeEntry<>(BuiltInRegistries.BLOCK, ResourceLocation.withDefaultNamespace(blockID.replace("_block", "") + "_bars"));
             }
             //Create Plates for those that don't already exist (Iron and Gold)
             if (!blockID.equals("gold")) {
