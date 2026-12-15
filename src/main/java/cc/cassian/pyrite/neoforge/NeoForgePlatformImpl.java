@@ -33,7 +33,8 @@ public class NeoForgePlatformImpl implements PyritePlatform {
     @Override
     public WoodType createWoodType(String blockID, BlockSetType setType) {
         WoodType woodType = new WoodType(Pyrite.of(blockID).toString(), setType);
-		WoodType.register(woodType);
+        //? if <26.4
+		//WoodType.register(woodType);
 		return woodType;
     }
 

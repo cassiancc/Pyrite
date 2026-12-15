@@ -25,7 +25,7 @@ import static cc.cassian.pyrite.Pyrite.MOD_ID;
 
 public class PyriteClient implements ClientRegisterEvent {
 
-	public ClientEventDispatcher EVENTS = new ClientEventDispatcher(Pyrite.MOD_ID);
+	public static ClientEventDispatcher EVENTS = new ClientEventDispatcher(Pyrite.MOD_ID);
 
 	public static List<BlockTintSource> registerColor() {
 		return Collections.singletonList(new BlockTintSource() {

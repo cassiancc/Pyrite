@@ -43,12 +43,12 @@ public class PyriteNeoForgeClient {
         BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("boat/" + id), "main");
             event.registerLayerDefinition(layer, BoatModel::createBoatModel);
-            EntityRenderers.register(entityType, (context) -> new BoatRenderer(context, layer));
+            PyriteClient.EVENTS.registerEntity(entityType, (context) -> new BoatRenderer(context, layer));
         });
 		CHEST_BOATS.forEach((id, entityType) -> {
 			var layer = new ModelLayerLocation(Pyrite.of("chest_boat/" + id), "main");
 			event.registerLayerDefinition(layer, BoatModel::createChestBoatModel);
-			EntityRenderers.register(entityType, (context) -> new BoatRenderer(context, layer));
+			PyriteClient.EVENTS.registerEntity(entityType, (context) -> new BoatRenderer(context, layer));
 		});
     }
 
