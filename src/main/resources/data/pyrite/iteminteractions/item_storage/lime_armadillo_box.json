@@ -1,0 +1,9 @@
+{
+  "type": "iteminteractions:container",
+  "equipment_slots": "any",
+  "interaction_permissions": "always",
+  "inventory_height": 3,
+  "inventory_width": 3,
+  "supported_items": "pyrite:lime_armadillo_box",
+  "background_color": "lime"
+}

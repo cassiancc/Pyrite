@@ -212,7 +212,8 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				// mossy tuff
 				mossRecipe("mossy_tuff_bricks", Items.TUFF_BRICKS);
 				// mossy calcite
-				mossRecipe("mossy_calcite_bricks", Items.POLISHED_CALCITE_BRICKS);
+				//? if >=26.4
+				//mossRecipe("mossy_calcite_bricks", Items.POLISHED_CALCITE_BRICKS);
 				// shortcuts
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_cobblestone_bricks"), Items.MOSSY_COBBLESTONE, 4, List.of("cobblestone_bricks"));
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, getItem("cobbled_deepslate_bricks"), Items.DEEPSLATE, 1, List.of("cobbled_deepslate_bricks"));

@@ -162,7 +162,7 @@ dependencies {
     }
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")
     compileOnly("fuzs.iteminteractions:iteminteractions-fabric:${property("deps.iteminteractions")}")
-
+    localRuntime("fuzs.iteminteractions:iteminteractions-fabric:${property("deps.iteminteractions")}")
 
 }
 
