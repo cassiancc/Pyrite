@@ -3,14 +3,14 @@
     {
       "condition": "pyrite:config",
       "options": [
-        "calcite_bricks"
+        "mossy_calcite_bricks"
       ]
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pyrite:calcite_bricks",
+    "minecraft:polished_calcite_bricks",
     "minecraft:vine"
   ],
   "result": {

@@ -161,7 +161,7 @@ dependencies {
         exclude(group = "me.shedaniel")
     }
     compileOnly("maven.modrinth:quad:${property("deps.quad")}")
-    implementation("fuzs.iteminteractions:iteminteractions-fabric:${property("deps.iteminteractions")}")
+    compileOnly("fuzs.iteminteractions:iteminteractions-fabric:${property("deps.iteminteractions")}")
 
 
 }

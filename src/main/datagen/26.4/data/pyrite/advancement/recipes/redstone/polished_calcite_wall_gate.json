@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "wall_gates"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "pyrite:polished_calcite_wall_gate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "polished_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:polished_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "polished_calcite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pyrite:polished_calcite_wall_gate"
+    ]
+  }
+}

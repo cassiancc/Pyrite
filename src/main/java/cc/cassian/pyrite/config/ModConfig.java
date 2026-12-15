@@ -28,9 +28,11 @@ public class ModConfig extends WrappedConfig {
    @Comment("Enable a block set for Blue Nether Bricks.")
    public boolean blue_nether_bricks = true;
 
+   //? if <26.4 {
    @DisplayName("Calcite Bricks")
    @Comment("Enable a block set for Calcite Bricks.")
    public boolean calcite_bricks = true;
+   //?}
 
    @DisplayName("Charred Nether Bricks")
    @Comment("Enable a block set for Charred Nether Bricks.")
@@ -115,6 +117,12 @@ public class ModConfig extends WrappedConfig {
    @DisplayName("Lit Redstone Lamp")
    @Comment("Enable Lit Redstone Lamps.")
    public boolean lit_redstone_lamp = true;
+
+   //? if >=26.4 {
+   /*@DisplayName("Mossy Calcite Bricks")
+   @Comment("Enable a block set for Mossy Calcite Bricks.")
+   public boolean mossy_calcite_bricks = true;
+   *///?}
 
    @DisplayName("Mossy Deepslate Bricks")
    @Comment("Enable a block set for Mossy Deepslate Bricks.")

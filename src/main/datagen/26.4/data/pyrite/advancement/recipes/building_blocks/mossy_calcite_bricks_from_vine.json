@@ -3,17 +3,17 @@
     {
       "condition": "pyrite:config",
       "options": [
-        "calcite_bricks"
+        "mossy_calcite_bricks"
       ]
     }
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_calcite": {
+    "has_polished_calcite_bricks": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:calcite"
+            "items": "minecraft:polished_calcite_bricks"
           }
         ]
       },
@@ -29,7 +29,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_calcite"
+      "has_polished_calcite_bricks"
     ]
   ],
   "rewards": {

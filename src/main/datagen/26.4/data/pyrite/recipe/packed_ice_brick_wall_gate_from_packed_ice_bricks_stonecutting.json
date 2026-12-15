@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "wall_gates"
+      ]
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:packed_ice_bricks",
+  "result": {
+    "id": "pyrite:packed_ice_brick_wall_gate"
+  }
+}

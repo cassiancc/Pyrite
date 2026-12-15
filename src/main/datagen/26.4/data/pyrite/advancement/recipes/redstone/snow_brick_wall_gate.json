@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "pyrite:config",
+      "options": [
+        "wall_gates"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "pyrite:snow_brick_wall_gate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "snow_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:snow_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "snow_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pyrite:snow_brick_wall_gate"
+    ]
+  }
+}

@@ -2,6 +2,7 @@ package cc.cassian.pyrite;
 
 import cc.cassian.asphodel.Platform;
 import cc.cassian.asphodel.events.EventDispatcher;
+import cc.cassian.asphodel.references.Identifiable;
 import cc.cassian.asphodel.util.CommonRegistry;
 import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.asphodel.util.ItemLikeEntry;
@@ -64,7 +65,15 @@ public class Pyrite {
 		// Diorite Bricks
 		generateBrickSet("diorite_brick", Blocks.DIORITE, MapColor.QUARTZ, true);
 		// Calcite Bricks
+		//? if <26.4
 		generateBrickSet("calcite_brick", Blocks.CALCITE, MapColor.QUARTZ, true);
+		//? if >=26.4 {
+		/*addAlias("calcite_bricks", Blocks.POLISHED_CALCITE_BRICKS);
+		addAlias("calcite_brick_stairs", Blocks.POLISHED_CALCITE_BRICK_STAIRS);
+		addAlias("calcite_brick_slab", Blocks.POLISHED_CALCITE_BRICK_SLAB);
+		addAlias("calcite_brick_wall", Blocks.POLISHED_CALCITE_BRICK_WALL);
+		generateBrickSet("mossy_calcite_brick", Blocks.CALCITE);
+		*///?}
 		// Mossy Tuff Bricks
 		generateBrickSet("mossy_tuff_brick", Blocks.TUFF_BRICKS);
 		// Mossy Deepslate Bricks

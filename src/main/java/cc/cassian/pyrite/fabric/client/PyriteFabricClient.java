@@ -39,18 +39,12 @@ public class PyriteFabricClient implements ClientModInitializer {
         BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("boat/" + id), "main");
             registerModelLayer(layer, BoatModel::createBoatModel);
-            EntityRenderers.register(
-                    //? if >=26.4
-                    //BuiltInClientRegistries.ENTITY_RENDERER,
-                    entityType, (context) -> new BoatRenderer(context, layer));
+            PyriteClient.EVENTS.registerEntity(entityType, (context) -> new BoatRenderer(context, layer));
         });
         CHEST_BOATS.forEach((id, entityType) -> {
             var layer = new ModelLayerLocation(Pyrite.of("chest_boat/" + id), "main");
             registerModelLayer(layer, BoatModel::createChestBoatModel);
-            EntityRenderers.register(
-                    //? if >=26.4
-                    //BuiltInClientRegistries.ENTITY_RENDERER,
-                    entityType, (context) -> new BoatRenderer(context, layer));
+            PyriteClient.EVENTS.registerEntity(entityType, (context) -> new BoatRenderer(context, layer));
         });
 
         MenuScreens.register(
