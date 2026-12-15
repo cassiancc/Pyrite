@@ -11,7 +11,7 @@
       "condition": "pyrite:config",
       "options": [
         "wall_gates",
-        "calcite_bricks"
+        "mossy_calcite_bricks"
       ]
     }
   ],

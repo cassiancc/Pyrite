@@ -3,7 +3,7 @@
     {
       "condition": "pyrite:config",
       "options": [
-        "calcite_bricks"
+        "mossy_calcite_bricks"
       ]
     }
   ],

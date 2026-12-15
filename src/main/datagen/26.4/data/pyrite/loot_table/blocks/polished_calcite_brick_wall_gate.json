@@ -10,8 +10,7 @@
     {
       "condition": "pyrite:config",
       "options": [
-        "wall_gates",
-        "calcite_bricks"
+        "wall_gates"
       ]
     }
   ],
