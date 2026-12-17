@@ -5,7 +5,9 @@ package cc.cassian.pyrite.neoforge.client;
 /*import cc.cassian.pyrite.Pyrite;
 import cc.cassian.pyrite.client.PyriteClient;
 import cc.cassian.pyrite.client.renderer.PyriteBoatRenderer;
+import cc.cassian.pyrite.client.screen.ArmadilloBoxScreen;
 import cc.cassian.pyrite.item.PyriteBoatItem;
+import cc.cassian.pyrite.registry.PyriteMenus;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -20,7 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 import static cc.cassian.pyrite.Pyrite.MOD_ID;
 import static cc.cassian.pyrite.entity.ModEntities.BOATS;
@@ -61,6 +63,11 @@ public class PyriteNeoForgeClient {
 			EntityRenderers.register(entityType, (context) -> new PyriteBoatRenderer(context, true, layer));
 		});
     }
+
+	@SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+		event.register(PyriteMenus.ARMADILLO_BOX, ArmadilloBoxScreen::new);
+	}
 
 }
 

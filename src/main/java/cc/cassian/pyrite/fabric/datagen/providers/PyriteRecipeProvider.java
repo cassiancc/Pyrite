@@ -186,7 +186,10 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 				}
 
 				for (String name : List.of(
-						"cobblestone", "cobbled_deepslate", "smooth_stone", "andesite", "diorite", "calcite", "granite", "sandstone", "red_sandstone"
+						"cobblestone", "cobbled_deepslate", "smooth_stone", "andesite", "diorite",
+						//? if <26.4
+						"calcite",
+						"granite", "sandstone", "red_sandstone"
 				)) {
 					Item base = getItem(ResourceLocation.withDefaultNamespace(name));
 					Item bricks = getItem(name + "_bricks");
@@ -199,11 +202,12 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 					stoneStonecuttingShortcut(name, bricks, base);
 				}
 				// mossy deepslate
-				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_deepslate_bricks")).requires(Items.DEEPSLATE_BRICKS).requires(Items.MOSS_BLOCK).unlockedBy(getHasName(Items.DEEPSLATE_BRICKS), has(Items.DEEPSLATE_BRICKS)).save(configuredOutput(List.of("mossy_deepslate_bricks")), "mossy_deepslate_bricks_from_moss");
-				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_deepslate_bricks")).requires(Items.DEEPSLATE_BRICKS).requires(Items.VINE).unlockedBy(getHasName(Items.DEEPSLATE_BRICKS), has(Items.DEEPSLATE_BRICKS)).save(configuredOutput(List.of("mossy_deepslate_bricks")), "mossy_deepslate_bricks_from_vine");
+				mossRecipe("mossy_deepslate_bricks", Items.DEEPSLATE_BRICKS);
 				// mossy tuff
-				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_tuff_bricks")).requires(Items.TUFF_BRICKS).requires(Items.MOSS_BLOCK).unlockedBy(getHasName(Items.TUFF_BRICKS), has(Items.TUFF_BRICKS)).save(configuredOutput(List.of("mossy_tuff_bricks")), "mossy_tuff_bricks_from_moss");
-				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_tuff_bricks")).requires(Items.TUFF_BRICKS).requires(Items.VINE).unlockedBy(getHasName(Items.TUFF_BRICKS), has(Items.TUFF_BRICKS)).save(configuredOutput(List.of("mossy_tuff_bricks")), "mossy_tuff_bricks_from_vine");
+				mossRecipe("mossy_tuff_bricks", Items.TUFF_BRICKS);
+				// mossy calcite
+				//? if >=26.4
+				//mossRecipe("mossy_calcite_bricks", Items.POLISHED_CALCITE_BRICKS);
 				// shortcuts
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, getItem("mossy_cobblestone_bricks"), Items.MOSSY_COBBLESTONE, 4, List.of("cobblestone_bricks"));
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, getItem("cobbled_deepslate_bricks"), Items.DEEPSLATE, 1, List.of("cobbled_deepslate_bricks"));
@@ -313,7 +317,6 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						pressurePlateBuilder(RecipeCategory.REDSTONE, pressurePlate, Ingredient.of(baseBlock)).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(requiredOptions));
 					};
 					var bars = resourceBlockSet.bars();
-					System.out.println(resourceBlockSet.bars());
 					if (!bars.asItem().equals(Items.IRON_BARS) && !bars.getPath().equals("copper_bars")) {
 						shaped(RecipeCategory.DECORATIONS, bars, 32)
 								.define('C', cutBlock)
@@ -462,6 +465,11 @@ public class PyriteRecipeProvider extends FabricRecipeProvider {
 						woodFromLogs(entry.value(), getItem(Pyrite.of(entry.getPath().replace("wood", "log"))), requiredOptions);
 					}
 				}
+			}
+
+			private void mossRecipe(String mossyBlock, Item baseBlock) {
+				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem(mossyBlock)).requires(baseBlock).requires(Items.MOSS_BLOCK).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(List.of(mossyBlock)), mossyBlock + "_from_moss");
+				shapeless(RecipeCategory.BUILDING_BLOCKS, getItem(mossyBlock)).requires(baseBlock).requires(Items.VINE).unlockedBy(getHasName(baseBlock), has(baseBlock)).save(configuredOutput(List.of(mossyBlock)), mossyBlock+ "_from_vine");
 			}
 
 			private void smeltingResultFromBase(ItemLike result, ItemLike base, List<String> requiredOptions) {

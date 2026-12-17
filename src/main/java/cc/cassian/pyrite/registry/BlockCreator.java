@@ -20,6 +20,7 @@ import com.blackgear.vanillabackport.common.level.blocks.ShelfBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,6 +30,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 //~ if >26.1 'BlockEntityType' -> 'BlockEntityTypes' {
@@ -622,8 +624,8 @@ public class BlockCreator {
 
     public static ItemLikeEntry<Block> registerArmadilloBox(String id) {
         //~ if <26.3 'POPPED'->'DESTROY'
-        var box = BlockCreator.platformRegister(id, "armadillo_block", p->new ArmadilloBoxBlock(p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
-        registerPyriteItem(id, (i)->new BlockItem(box.get(), i.stacksTo(1)));
+        var box = BlockCreator.platformRegister(id, "armadillo_block", ArmadilloBoxBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion().pushReaction(PushReaction.DESTROY), Blocks.SHULKER_BOX, "armadillo_box", false);
+        registerPyriteItem(id, (i)->new BlockItem(box.get(), i.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)));
         PyriteBlocks.ARMADILLO_BOXES.add(box);
         return box;
     }

@@ -119,6 +119,13 @@ public class ModLists {
             Blocks.CINNABAR_BRICK_WALL,
             Blocks.POLISHED_CINNABAR_WALL,
             *///?}
+            //? if >=26.4 {
+            /*Blocks.CALCITE_WALL,
+            Blocks.POLISHED_CALCITE_WALL,
+            Blocks.POLISHED_CALCITE_BRICK_WALL,
+            Blocks.PACKED_ICE_BRICK_WALL,
+            Blocks.SNOW_BRICK_WALL,
+            *///?}
     };
 
     public static final Map<String, Block> TURF_SETS = Map.of(

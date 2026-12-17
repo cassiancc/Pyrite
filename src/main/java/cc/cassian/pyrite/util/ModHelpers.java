@@ -1,6 +1,7 @@
 package cc.cassian.pyrite.util;
 
 import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.references.Identifiable;
 import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.pyrite.PyritePlatform;
@@ -137,9 +138,15 @@ public class ModHelpers {
         else if (path.contains("charred_nether_brick")) {
             requiredOptions.add("charred_nether_bricks");
         }
+        //? if <26.4 {
         else if (path.contains("calcite_brick")) {
             requiredOptions.add("calcite_bricks");
         }
+        //?} else {
+        /*else if (path.contains("mossy_calcite_brick")) {
+            requiredOptions.add("mossy_calcite_bricks");
+        }
+        *///?}
         else if (path.contains("granite_brick")) {
             requiredOptions.add("granite_bricks");
         }
@@ -398,6 +405,12 @@ public class ModHelpers {
     public static void addAlias(String id) {
         BuiltInRegistries.BLOCK.addAlias(Pyrite.of(id), CommonUtils.id("minecraft", id));
         BuiltInRegistries.ITEM.addAlias(Pyrite.of(id), CommonUtils.id("minecraft", id));
+    }
+
+
+    public static void addAlias(String id, Identifiable block) {
+        BuiltInRegistries.BLOCK.addAlias(Pyrite.of(id), block.asphodel$identifier());
+        BuiltInRegistries.ITEM.addAlias(Pyrite.of(id), block.asphodel$identifier());
     }
 
     @SuppressWarnings("all")
