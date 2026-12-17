@@ -140,12 +140,6 @@ repositories {
 
 dependencies {
 
-    // YACL
-    if (hasProperty("deps.yacl")) {
-        implementation("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-neoforge")
-        implementation("maven.modrinth:mcqoy:yHGo6VsD")
-    }
-
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
     interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
